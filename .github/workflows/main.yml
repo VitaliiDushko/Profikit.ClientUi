@@ -23,7 +23,7 @@ jobs:
     
     - name: Verify Certificate in Trust Store
       run: |
-        cat /etc/ssl/certs | grep 'registry-dev-profikit'
+        ls -l /usr/local/share/ca-certificates/ | grep 'registry-dev-profikit'
 
     - name: Test Docker Registry with Curl
       run: |
