@@ -17,10 +17,17 @@ jobs:
     
     - name: Add Docker Registry Certificate to Trust Store
       run: |
-        echo "${{ secrets.DOCKER_REGISTRY_CERTIFICATE }}" | base64 --decode > registry.dev.profikit.com.crt
-        sudo mkdir -p /usr/local/share/ca-certificates/registry-dev-profikit-com
-        sudo mv registry.dev.profikit.com.crt /usr/local/share/ca-certificates/registry-dev-profikit-com/
+        echo "${{ secrets.DOCKER_REGISTRY_CERTIFICATE }}" | base64 -d > registry-dev-profikit.crt
+        sudo cp registry-dev-profikit.crt /usr/local/share/ca-certificates/registry-dev-profikit.crt
         sudo update-ca-certificates
+    
+    - name: Verify Certificate in Trust Store
+      run: |
+        cat /etc/ssl/certs | grep 'registry-dev-profikit'
+
+    - name: Test Docker Registry with Curl
+      run: |
+        curl --cacert registry-dev-profikit.crt https://registry.dev.profikit.com/v2/
 
     - name: Set up Docker Buildx
       uses: docker/setup-buildx-action@v1
