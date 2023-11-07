@@ -14,7 +14,14 @@ jobs:
     steps:
     - name: Check Out Repo
       uses: actions/checkout@v3
-      
+    
+    - name: Add Docker Registry Certificate to Trust Store
+      run: |
+        echo "${{ secrets.DOCKER_REGISTRY_CERTIFICATE }}" | base64 --decode > registry.dev.profikit.com.crt
+        sudo mkdir -p /usr/local/share/ca-certificates/registry-dev-profikit-com
+        sudo mv registry.dev.profikit.com.crt /usr/local/share/ca-certificates/registry-dev-profikit-com/
+        sudo update-ca-certificates
+
     - name: Set up Docker Buildx
       uses: docker/setup-buildx-action@v1
 
