@@ -21,6 +21,11 @@ jobs:
         sudo cp registry-dev-profikit.crt /usr/local/share/ca-certificates/registry-dev-profikit.crt
         sudo update-ca-certificates
     
+    - name: Add Registry Cert to Docker Certs Directory
+      run: |
+        sudo mkdir -p /etc/docker/certs.d/registry.dev.profikit.com
+        echo "${{ secrets.DOCKER_REGISTRY_CERTIFICATE }}" | base64 -d | sudo tee /etc/docker/certs.d/registry.dev.profikit.com/ca.crt
+
     - name: Verify Certificate in Trust Store
       run: |
         ls -l /usr/local/share/ca-certificates/ | grep 'registry-dev-profikit'
@@ -32,7 +37,7 @@ jobs:
     - name: Restart Docker Service
       run: |
         sudo service docker restart
-        
+
     - name: Set up Docker Buildx
       uses: docker/setup-buildx-action@v1
 
