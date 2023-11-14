@@ -1,0 +1,40 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: profikit-clientui-ingress
+  namespace: default
+  annotations:
+ spec:
+  rules:
+  - host: dev.profikit.com
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: profikit-clientui-service
+            port:
+              number: 80
+
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: profikit-clientui-ingress
+  # namespace: default
+  annotations:
+    # Use this annotation if you have a specific ingress-class (e.g., nginx)
+    # kubernetes.io/ingress.class: "nginx"
+    # Add other annotations as needed
+spec:
+  rules:
+  - host: dev.profikit.com
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: profikit-clientui-service
+            port:
+              number: 80
