@@ -1,5 +1,5 @@
 # Stage 1: Build the Angular application
-FROM node:18.18-alpine3.17 AS build-stage
+FROM node:20-alpine3.17 AS build-stage
 
 # Set the build argument for environment, with a default value
 ARG build_env=production
