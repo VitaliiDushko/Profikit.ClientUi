@@ -3,8 +3,8 @@ import { RouterModule, RouterOutlet } from '@angular/router';
 import { routes } from '../../app.routes';
 import { SharedModule } from '../../shared/shared.module';
 import { CommonModule } from '@angular/common';
-// import { KeycloakProfile } from 'keycloak-js';
-// import { KeycloakService } from 'keycloak-angular';
+import { KeycloakProfile } from 'keycloak-js';
+import { KeycloakService } from 'keycloak-angular';
 
 @Component({
   selector: 'app-root',
@@ -17,23 +17,23 @@ export class AppComponent {
   title = 'profikit-clientui';
 
   public isLoggedIn = false;
-  public userProfile: any | null = null;
+  public userProfile: KeycloakProfile | null = null;
 
-  constructor() {}//private readonly keycloak: KeycloakService) {}
+  constructor(private readonly keycloak: KeycloakService) {}
 
   public async ngOnInit() {
-    //this.isLoggedIn = await this.keycloak.isLoggedIn();
+    this.isLoggedIn = await this.keycloak.isLoggedIn();
 
-    // if (this.isLoggedIn) {
-    //   this.userProfile = await this.keycloak.loadUserProfile();
-    // }
+    if (this.isLoggedIn) {
+      this.userProfile = await this.keycloak.loadUserProfile();
+    }
   }
 
   public login() {
-    //this.keycloak.login();
+    this.keycloak.login();
   }
 
   public logout() {
-    //this.keycloak.logout();
+    this.keycloak.logout();
   }
 }

@@ -3,13 +3,12 @@ import { provideRouter } from '@angular/router';
 
 import { routes } from './app.routes';
 import { KeycloakOptions } from 'keycloak-angular';
-//import { AuthModule } from './auth/auth.module';
+import { AuthModule } from './auth/auth.module';
 
 export const appConfig: ApplicationConfig = {
-  providers: [provideRouter(routes)]
-  // providers: [provideRouter(routes), importProvidersFrom(
-  //   AuthModule
-  // )]
+  providers: [provideRouter(routes), importProvidersFrom(
+    AuthModule
+  )]
 };
 
 export interface EnvironmentConfig {
