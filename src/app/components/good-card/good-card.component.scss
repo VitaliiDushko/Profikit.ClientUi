@@ -1,0 +1,173 @@
+// /* good-card.component.css */
+// .good-card {
+//     width: 300px;
+//     height: 200px;
+//     background-color: #f5f5f5;
+//   }
+  
+//   .good-header h3 {
+
+//   }
+  
+//   .good-prices, .good-client-price, .good-meta, .good-category-brand {
+
+//   }
+  
+//   .good-prices div, .good-client-price div, .good-meta div {
+
+//   }
+  
+//   .good-client-price div {
+
+//   }
+  
+//   .good-category-brand div {
+
+//   }
+  
+//   .good-meta div:first-child, .good-prices div:first-child {
+  
+//   }
+
+.good-card {
+    // max-width: 400px;
+    margin: 1px 1px;
+    padding: 1px 25px;
+    display: grid;
+    // grid-template-columns: repeat(3, 1fr);
+    grid-template-areas:
+    'title title title image'
+    'category brand brand image'
+    'minmaxprice ranking ranking minmaxpricevalue'
+    'clientprice ranking ranking clientpricevalue'
+    'lastcheck lastcheck lastcheckvalue lastcheckvalue'
+    'lastpricech lastpricech lastpricechvalue lastpricechvalue';
+    grid-template-columns: 28% 28% 28% 16%;
+    grid-template-rows: 80px 30px 40px 40px 40px 40px;
+    // column-gap: 10px;
+    // row-gap: 10px;
+    background-color: #f5f5f5;
+    border-radius: 10px;
+    gap: 1px;
+    // align-items: end; /* stretch  to fill all */
+    // justify-content: space-around;
+    // grid-auto-rows: minmax(200px, auto);
+    // grid-auto-rows: repeat(3, 1fr);
+    // grid-template-rows: repeat(3, 1fr);
+}
+
+.good-title {
+    grid-area: title;
+}
+.good-image {
+    grid-area: image;
+    margin-top: 20px;
+}
+.good-category {
+    grid-area: category;
+    background-color: #a7a7a7;
+    border-radius: 7px;
+    color: white;
+    text-align: center;
+    align-self: baseline;
+    padding: 4px;
+    max-width: 110px;
+}
+.good-brand {
+    grid-area: brand;
+    background-color: #a7a7a7;
+    border-radius: 7px;
+    color: white;
+    text-align: center;
+    align-self: baseline;
+    padding: 4px;
+    max-width: 110px;
+    margin-left: 20px;
+}
+.good-minmaxprice {
+    grid-area: minmaxprice;
+}
+
+.good-ranking {
+    grid-area: ranking;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+}
+
+.good-minmaxpricevalue {
+    grid-area: minmaxpricevalue;
+    text-align: right;
+    margin-left: -35px;
+}
+
+.good-clientprice {
+    grid-area: clientprice;
+}
+
+.good-clientpricevalue {
+    grid-area: clientpricevalue;
+    text-align: right;
+}
+
+.good-lastcheck {
+    grid-area: lastcheck;
+}
+
+.good-lastcheckvalue {
+    grid-area: lastcheckvalue;
+    text-align: right;
+}
+
+.good-lastpricech {
+    grid-area: lastpricech;
+}
+
+.good-lastpricechvalue {
+    grid-area: lastpricechvalue;
+    text-align: right;
+}
+
+.good-part {
+    // background: steelblue;
+    // color: #fff;
+    // font-size: 20px;
+    // padding: 20px;
+    // border: skyblue 1px solid;
+}
+
+// .item:nth-of-type(1) {
+
+//     background: #000;
+//     // grid-column-start: 1;
+//     // grid-column-end: 3;
+
+//     // grid-column: 1/3;
+
+//     grid-column: 1 / span 2;
+
+//     // height: 100px;
+//     // width: 50px;
+
+//     // align-self: center;
+//     // justify-self: center;
+// }
+
+
+// .item:nth-of-type(3) {
+
+//     background: #333;
+//     grid-row: 2 / 4;
+// }
+
+// .item:nth-of-type(4) {
+
+//     background: #333;
+//     grid-row: 2 / 4;
+// }
+
+@media(max-width: 500px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,31 +1,31 @@
+import { Injectable } from '@angular/core';
+import { ActivatedRouteSnapshot, RouterStateSnapshot, Router, UrlTree } from '@angular/router';
+import { KeycloakAuthGuard, KeycloakService } from 'keycloak-angular';
 
-// import { Injectable } from '@angular/core';
-// import { ActivatedRouteSnapshot, RouterStateSnapshot, UrlTree, Router } from '@angular/router';
-// import { KeycloakAuthGuard, KeycloakService } from 'keycloak-angular';
+@Injectable({
+  providedIn: 'root'
+})
+export class AuthGuard extends KeycloakAuthGuard {
 
-// @Injectable({
-//   providedIn: 'root'
-// })
-// export class AuthGuard extends KeycloakAuthGuard {
+  constructor(
+    router: Router,
+    protected readonly keycloak: KeycloakService
+  ) {
+    super(router, keycloak);
+  }
   
-//   constructor(
-//     router: Router,
-//     protected readonly keycloak: KeycloakService
-//   ) {
-//     super(router, keycloak);
-//   }
-  
-//   async isAccessAllowed(
-//     route: ActivatedRouteSnapshot,
-//     state: RouterStateSnapshot): Promise<boolean | UrlTree> {
-//     debugger;
-//     console.log("HERE HRER HRERE ")
-//     if (!this.authenticated) {
-//       await this.keycloak.login({
-//         redirectUri: window.location.origin + state.url,
-//       });
-//     }
-
-//     return this.authenticated;
-//   }
-// }
+  async isAccessAllowed(
+    route: ActivatedRouteSnapshot,
+    state: RouterStateSnapshot
+  ): Promise<boolean | UrlTree> {
+    // If the user is not authenticated, we redirect to the landing page.
+    debugger;
+    if (!this.authenticated) {
+      // Redirect the user to the landing page
+      return this.router.createUrlTree(['/landing']);
+    }
+    
+    // Allow the user to access the route if they are authenticated.
+    return this.authenticated;
+  }
+}

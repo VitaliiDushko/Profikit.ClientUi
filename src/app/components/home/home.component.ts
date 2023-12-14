@@ -1,13 +1,41 @@
 import { Component } from '@angular/core';
 import { SharedModule } from '../../shared/shared.module';
+import { KeycloakProfile } from 'keycloak-js';
+import { KeycloakService } from 'keycloak-angular';
+import { SidebarComponent } from '../sidebar/sidebar.component';
+import { GoodCardComponent } from '../good-card/good-card.component';
+import { Good } from '../good-card/good-card.model';
+import { TestCompComponent } from '../test-comp/test-comp.component';
+import { GoodsGridComponent } from '../goods-grid/goods-grid.component';
 
 @Component({
   selector: 'home',
   standalone: true,
-  imports: [SharedModule],
+  imports: [SharedModule, SidebarComponent, GoodCardComponent, TestCompComponent, GoodsGridComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
 })
 export class HomeComponent {
+  title = 'profikit-clientui';
 
+  public isLoggedIn = false;
+  public userProfile: KeycloakProfile | null = null;
+
+  constructor(private readonly keycloak: KeycloakService) {}
+
+  public async ngOnInit() {
+    this.isLoggedIn = await this.keycloak.isLoggedIn();
+
+    if (this.isLoggedIn) {
+      this.userProfile = await this.keycloak.loadUserProfile();
+    }
+  }
+
+  public login() {
+    this.keycloak.login();
+  }
+
+  public logout() {
+    this.keycloak.logout();
+  }
 }

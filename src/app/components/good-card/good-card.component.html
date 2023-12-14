@@ -1,0 +1,40 @@
+<div class="good-card">
+    <h3 class="good-title">
+      {{ good?.name }}
+    </h3>
+    <img class="good-image" src="assets/images/iphone.jpg" />
+    <div class="good-category">{{ good?.category }}</div>
+    <div class="good-brand">{{ good?.brand }}</div>
+    <div class="good-minmaxprice">Min / max</div>
+    <div class="good-ranking">{{good?.ranking}}/{{good?.numberOfGoods}}</div>
+    <div class="good-minmaxpricevalue">{{good?.minPrice}}/{{good?.maxPrice}}</div>
+    <div class="good-clientprice">Your price</div>
+    <div class="good-clientpricevalue">{{good?.clientPrice}}</div>
+    <div class="good-lastcheck">Last check</div>
+    <div class="good-lastcheckvalue">{{good?.lastCheck | date}}</div>
+    <div class="good-lastpricech">Last price changing</div> 
+    <div class="good-lastpricechvalue">{{good?.lastPriceChanged | date}}</div> 
+    <!-- <div class="good-header">
+      <h3>{{ good?.name }}</h3>
+    </div>
+    <div class="good-prices">
+      <div>Min / Max</div>
+      <div>{{ good?.minPrice }} / {{ good?.maxPrice }}</div>
+    </div>
+    <div class="good-client-price">
+      <div>Your price</div>
+      <div>{{ good?.clientPrice }}</div>
+    </div>
+    <div class="good-meta">
+      <div>Last check</div>
+      <div>{{ good?.lastCheck | date:'short' }}</div>
+    </div>
+    <div class="good-meta">
+      <div>Last price changing</div>
+      <div>{{ good?.lastPriceChanged | date:'short' }}</div>
+    </div>
+    <div class="good-category-brand">
+      <div>{{ good?.category }}</div>
+      <div>{{ good?.brand }}</div>
+    </div> -->
+  </div>
