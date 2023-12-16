@@ -6,14 +6,18 @@
     <div class="good-category">{{ good?.category }}</div>
     <div class="good-brand">{{ good?.brand }}</div>
     <div class="good-minmaxprice">Min / max</div>
-    <div class="good-ranking">{{good?.ranking}}/{{good?.numberOfGoods}}</div>
-    <div class="good-minmaxpricevalue">{{good?.minPrice}}/{{good?.maxPrice}}</div>
+    <div class="good-ranking">
+      <div class="ranking-box">
+        <span class="first-ranking-number">{{good?.ranking}}</span><span class="delimiter-ranking-number">/</span><span class="second-ranking-number">{{good?.numberOfGoods}}</span>
+      </div>
+    </div>
+    <div class="good-minmaxpricevalue"><span id="g-mmp-v-min">{{good?.minPrice}}</span> <span id="g-mmp-v-del">&nbsp;/&nbsp;</span> <span id="g-mmp-v-max">{{good?.maxPrice}}</span></div>
     <div class="good-clientprice">Your price</div>
     <div class="good-clientpricevalue">{{good?.clientPrice}}</div>
     <div class="good-lastcheck">Last check</div>
-    <div class="good-lastcheckvalue">{{good?.lastCheck | date}}</div>
+    <div class="good-lastcheckvalue" [innerHTML]="good?.lastCheck | dateCustomFormat"></div>
     <div class="good-lastpricech">Last price changing</div> 
-    <div class="good-lastpricechvalue">{{good?.lastPriceChanged | date}}</div> 
+    <div class="good-lastpricechvalue" [innerHTML]="good?.lastPriceChanged | dateCustomFormat"></div> 
     <!-- <div class="good-header">
       <h3>{{ good?.name }}</h3>
     </div>

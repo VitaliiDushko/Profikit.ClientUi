@@ -19,7 +19,6 @@ export class AuthGuard extends KeycloakAuthGuard {
     state: RouterStateSnapshot
   ): Promise<boolean | UrlTree> {
     // If the user is not authenticated, we redirect to the landing page.
-    debugger;
     if (!this.authenticated) {
       // Redirect the user to the landing page
       return this.router.createUrlTree(['/landing']);
