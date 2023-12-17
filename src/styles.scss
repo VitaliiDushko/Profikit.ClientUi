@@ -1,5 +1,8 @@
 /* You can add global styles to this file, and also import other style files */
+@import './shared.scss';
 
 .date-pipe-style {
-    color: #a7a7a7; font-size: 15px;
+    color: $dark-gray-background; 
+    font-family: 'Baloo2-Medium';
+    font-size: 13px;
 }

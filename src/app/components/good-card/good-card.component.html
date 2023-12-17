@@ -7,11 +7,11 @@
     <div class="good-brand">{{ good?.brand }}</div>
     <div class="good-minmaxprice">Min / max</div>
     <div class="good-ranking">
-      <div class="ranking-box">
-        <span class="first-ranking-number">{{good?.ranking}}</span><span class="delimiter-ranking-number">/</span><span class="second-ranking-number">{{good?.numberOfGoods}}</span>
+      <div>
+        <span class="ranking-number-first">{{good?.ranking}}</span><span class="ranking-number-delimiter">/</span><span class="ranking-number-second">{{good?.numberOfGoods}}</span>
       </div>
     </div>
-    <div class="good-minmaxpricevalue"><span id="g-mmp-v-min">{{good?.minPrice}}</span> <span id="g-mmp-v-del">&nbsp;/&nbsp;</span> <span id="g-mmp-v-max">{{good?.maxPrice}}</span></div>
+    <div class="good-minmaxpricevalue"><span>{{good?.minPrice}}</span> <span>&nbsp;/&nbsp;</span> <span>{{good?.maxPrice}}</span></div>
     <div class="good-clientprice">Your price</div>
     <div class="good-clientpricevalue">{{good?.clientPrice}}</div>
     <div class="good-lastcheck">Last check</div>
