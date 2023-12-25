@@ -4,7 +4,6 @@ import { KeycloakProfile } from 'keycloak-js';
 import { KeycloakService } from 'keycloak-angular';
 import { SidebarComponent } from '../sidebar/sidebar.component';
 import { GoodCardComponent } from '../good-card/good-card.component';
-import { Good } from '../good-card/good-card.model';
 import { TestCompComponent } from '../test-comp/test-comp.component';
 import { GoodsGridComponent } from '../goods-grid/goods-grid.component';
 
@@ -29,6 +28,10 @@ export class HomeComponent {
     if (this.isLoggedIn) {
       this.userProfile = await this.keycloak.loadUserProfile();
     }
+
+    debugger;
+    var token = await this.keycloak.getToken();
+    console.log(token);
   }
 
   public login() {

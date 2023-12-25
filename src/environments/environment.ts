@@ -1,5 +1,6 @@
 import { KeycloakOptions } from "keycloak-angular";
 import { EnvironmentConfig } from "../app/app.config";
+import { ProfikitUrls } from "../app/models/profikit-urls.model";
 
 export const environment: EnvironmentConfig = {
     production: true,
@@ -14,7 +15,10 @@ export const environment: EnvironmentConfig = {
             silentCheckSsoRedirectUri:
               window.location.origin + '/assets/silent-check-sso.html'
         }
-    } as KeycloakOptions
+    } as KeycloakOptions,
+    urls: {
+        getProducts: '/api/v1/products'
+    } as ProfikitUrls
 };
 
 

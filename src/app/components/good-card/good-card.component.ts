@@ -1,7 +1,7 @@
 import { Component, Input  } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Good } from './good-card.model';
 import { DateCustomFormatPipe } from '../../directives/date-custom-format.pipe';
+import { Good } from '../../models/good.model';
 
 @Component({
   selector: 'good-card',

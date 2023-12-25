@@ -4,14 +4,25 @@ import { provideRouter } from '@angular/router';
 import { routes } from './app.routes';
 import { KeycloakOptions } from 'keycloak-angular';
 import { AuthModule } from './auth/auth.module';
+import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { AuthInterceptorService } from './auth/auth-interceptor.service';
+import { ProfikitUrls } from './models/profikit-urls.model';
 
 export const appConfig: ApplicationConfig = {
-  providers: [provideRouter(routes), importProvidersFrom(
-    AuthModule
-  )]
+  providers: [
+    provideRouter(routes), 
+    importProvidersFrom(
+      AuthModule
+    ),
+    provideHttpClient(
+      withInterceptorsFromDi(),
+    ),
+    { provide: HTTP_INTERCEPTORS, useClass: AuthInterceptorService, multi: true }
+  ]
 };
 
 export interface EnvironmentConfig {
   production: boolean;
   auth: KeycloakOptions;
+  urls: ProfikitUrls;
 }

@@ -5,8 +5,9 @@ export interface Good {
     category: string;
     brand: string;
     lastCheck: Date;
-    lastPriceChanged: Date;
+    lastPriceChanged: Date; //
     name: string;
     numberOfGoods: number;
-    ranking: number;
+    ranking: number; // by price (1st is cheapest)
+    linkToImage: string;
   }

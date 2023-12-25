@@ -1,5 +1,6 @@
 import { KeycloakOptions } from "keycloak-angular";
 import { EnvironmentConfig } from "../app/app.config";
+import { ProfikitUrls } from "../app/models/profikit-urls.model";
 
 export const environment: EnvironmentConfig = {
     production: false,
@@ -13,5 +14,8 @@ export const environment: EnvironmentConfig = {
             onLoad: 'login-required',
             checkLoginIframe: false
         }
-    } as KeycloakOptions
+    } as KeycloakOptions,
+    urls: {
+        getProducts: '/api/v1/products'
+    } as ProfikitUrls
 };

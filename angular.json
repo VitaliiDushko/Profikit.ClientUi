@@ -72,7 +72,8 @@
               "buildTarget": "profikit-clientui:build:production"
             },
             "development": {
-              "buildTarget": "profikit-clientui:build:development"
+              "buildTarget": "profikit-clientui:build:development",
+              "proxyConfig": "src/proxy.conf.json"
             }
           },
           "defaultConfiguration": "development"
