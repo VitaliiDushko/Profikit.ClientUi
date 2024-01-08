@@ -20,7 +20,7 @@ export class GoodsGridComponent implements OnInit {
 
   ngOnInit(): void {
     this.productsService.getProducts().subscribe(goods => {
-      debugger;
+      
       this.goods = goods;
     })
   }

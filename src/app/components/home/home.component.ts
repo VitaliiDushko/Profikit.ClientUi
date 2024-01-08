@@ -29,7 +29,7 @@ export class HomeComponent {
       this.userProfile = await this.keycloak.loadUserProfile();
     }
 
-    debugger;
+    
     var token = await this.keycloak.getToken();
     console.log(token);
   }

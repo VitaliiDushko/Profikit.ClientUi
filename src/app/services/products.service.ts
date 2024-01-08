@@ -17,7 +17,7 @@ export class ProductsService {
   }
 
   getProducts(): Observable<Good[]> {
-    debugger;
+    
     return this.http.get(this.urls.getProducts).pipe(map(res => {
       return mapGoods(res);
     }));
