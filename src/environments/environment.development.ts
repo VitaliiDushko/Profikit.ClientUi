@@ -16,6 +16,7 @@ export const environment: EnvironmentConfig = {
         }
     } as KeycloakOptions,
     urls: {
-        getProducts: '/api/v1/products'
+        getProducts: '/api/v1/products',
+        getCompetitorsProductsList: '/api/v1/products/competitors-products-list'
     } as ProfikitUrls
 };

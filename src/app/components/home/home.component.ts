@@ -6,11 +6,12 @@ import { SidebarComponent } from '../sidebar/sidebar.component';
 import { GoodCardComponent } from '../good-card/good-card.component';
 import { TestCompComponent } from '../test-comp/test-comp.component';
 import { GoodsGridComponent } from '../goods-grid/goods-grid.component';
+import { RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'home',
   standalone: true,
-  imports: [SharedModule, SidebarComponent, GoodCardComponent, TestCompComponent, GoodsGridComponent],
+  imports: [SharedModule, SidebarComponent, GoodCardComponent, TestCompComponent, GoodsGridComponent, RouterOutlet],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
 })

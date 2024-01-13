@@ -1,3 +1,4 @@
+import { CompetitorsProduct } from "../models/competitors-product.model";
 import { Good } from "../models/good.model";
 
 export function mapGoods(goods: any): Good[] {
@@ -7,4 +8,12 @@ export function mapGoods(goods: any): Good[] {
         good.lastPriceChanged = new Date(good.lastPriceChanged);
     })
     return goods;
+}
+
+export function mapCompetitorsProducts(products: any): CompetitorsProduct[] {
+    (products as CompetitorsProduct[]).forEach(product => {
+        product.lastCheck = new Date(product.lastCheck);
+        product.lastPriceChanged = new Date(product.lastPriceChanged);
+    })
+    return products;
 }

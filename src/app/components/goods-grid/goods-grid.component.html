@@ -1,5 +1,5 @@
 <div class="goods-container">
-    <div class="goods-item" *ngFor="let good of goods;">
+    <div class="goods-item" *ngFor="let good of goods;" (click)="onCardClick(good)">
         <good-card [good]="good"></good-card>
     </div>
 </div>

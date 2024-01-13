@@ -1,4 +1,5 @@
 export interface Good {
+    id: string,
     minPrice: number;
     maxPrice: number;
     clientPrice: number;

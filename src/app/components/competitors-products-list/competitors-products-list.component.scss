@@ -1,0 +1,35 @@
+.table {
+    display: grid;
+    grid-template-columns: minmax(100px, auto) minmax(150px, auto) minmax(120px, auto) minmax(120px, auto) minmax(150px, auto) 110px 100px;
+    gap: 1rem;
+    align-items: center;
+}
+  
+.table-header,
+.table-row {
+    display: contents;
+}
+  
+.header-item,
+.row-item {
+    display: flex;
+    align-items: center;
+    padding: 0.5rem;
+    background-color: #f8f9fa; /* Light grey background */
+    border-bottom: 1px solid #dee2e6; /* Light border for rows */
+}
+  
+.table-header .header-item {
+    font-weight: bold;
+    cursor: pointer;
+}
+  
+  /* Styling for indicating delivery status */
+  .delivery-yes {
+  /* Style for positive delivery status */
+  }
+  
+  .delivery-no {
+  /* Style for negative delivery status */
+  }
+  
