@@ -1,6 +1,7 @@
 <!-- Assuming 'data' is the array of objects you're iterating over -->
 <div class="table">
     <div class="table-header">
+      <div class="header-item"></div>
       <div class="header-item" (click)="sortData('position')">Position</div>
       <div class="header-item" (click)="sortData('competitor')">Competitor</div>
       <div class="header-item" (click)="sortData('price')">Price</div>
@@ -10,9 +11,12 @@
       <div class="header-item">Actions</div>
     </div>
   
-    <div class="table-row" *ngFor="let item of data">
-      <div class="row-item">{{ item.position }}</div>
-      <div class="row-item">{{ item.competitorName }}</div>
+    <div class="table-row" *ngFor="let item of data; let i = index;">
+      <div class="row-item row-item-left" [ngClass]="{'0': 'marker-light-green', '1': 'marker-light-yellow', '2': 'marker-light-red'}[i]">    
+        <img class="good-image" style="margin-left: 10px;" src="assets/images/smile_green.png" />
+      </div>
+      <div class="row-item row-item-position">{{ item.position }}</div>
+      <div class="row-item row-item-competitor-name">{{ item.competitorName }}</div>
       <div class="row-item">{{ item.price }}</div>
       <div class="row-item">{{ item.clientDifference }}% / {{ item.averageDifference }}%</div>
       <div class="row-item" [innerHTML]="item?.lastCheck | dateCustomFormat"></div>
@@ -20,7 +24,7 @@
       <div class="row-item">
         <span [class]="item.isFreeDelivery ? 'delivery-yes' : 'delivery-no'">{{item.isFreeDelivery ? 'v' : '-'}}</span>
       </div>
-      <div class="row-item">
+      <div class="row-item row-item-right">
         <!-- Placeholder for actions (e.g., buttons, menus) -->
         <button (click)="performAction(item)">...</button>
       </div>

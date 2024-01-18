@@ -1,8 +1,11 @@
+@import '../../../shared.scss';
+
 .table {
     display: grid;
-    grid-template-columns: minmax(100px, auto) minmax(150px, auto) minmax(120px, auto) minmax(120px, auto) minmax(150px, auto) 110px 100px;
-    gap: 1rem;
+    grid-template-columns: 75px 60px minmax(150px, auto) minmax(120px, auto) minmax(120px, auto) minmax(150px, auto) 110px 100px;
+    gap: 15px 0px;
     align-items: center;
+    // grid-auto-rows: 90px; 
 }
   
 .table-header,
@@ -10,13 +13,83 @@
     display: contents;
 }
   
-.header-item,
+.header-item {
+    color: $dark-gray-color;
+    font-family: 'Baloo2-SemiBold';
+    font-size: 14px;
+    text-align: center;
+}
+
 .row-item {
     display: flex;
     align-items: center;
-    padding: 0.5rem;
-    background-color: #f8f9fa; /* Light grey background */
-    border-bottom: 1px solid #dee2e6; /* Light border for rows */
+    // padding: 0.5rem;
+    background-color: $light-gray-background;
+    // border-bottom: 1px solid #dee2e6; /* Light border for rows */
+    height: 70px;
+    text-align: center;
+    justify-content: center;
+}
+
+.row-item.row-item-position {
+    font-family: 'Baloo2-SemiBold';
+    color: black;
+    font-size: 16px;
+}
+
+.row-item.row-item-competitor-name {
+    font-family: 'Baloo2-SemiBold';
+    color: $font-link-color;
+    font-size: 14px;
+}
+
+
+.row-item.row-item-left {
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+    position: relative;
+    overflow: hidden;
+}
+
+.row-item.marker-light-green::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 10px; /* Width of the colored side */
+    background: $marker-light-green; /* Color of the side */
+    border-top-left-radius: 10px; /* Match the border-radius of the div */
+    border-bottom-left-radius: 10px; /* Match the border-radius of the div */
+}
+
+.row-item.marker-light-yellow::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 10px; /* Width of the colored side */
+    background: $marker-light-yellow; /* Color of the side */
+    border-top-left-radius: 10px; /* Match the border-radius of the div */
+    border-bottom-left-radius: 10px; /* Match the border-radius of the div */
+}
+
+.row-item.marker-light-red::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 10px; /* Width of the colored side */
+    background: $marker-light-red; /* Color of the side */
+    border-top-left-radius: 10px; /* Match the border-radius of the div */
+    border-bottom-left-radius: 10px; /* Match the border-radius of the div */
+}
+
+.row-item.row-item-right {
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
 }
   
 .table-header .header-item {
