@@ -4,11 +4,12 @@ import { ActivatedRoute } from '@angular/router';
 import { ProductsService } from '../../services/products.service';
 import { CompetitorsProduct } from '../../models/competitors-product.model';
 import { DateCustomFormatPipe } from '../../directives/date-custom-format.pipe';
+import { DateDifferencePipe } from '../../directives/date-difference.directive';
 
 @Component({
   selector: 'app-competitors-products-list',
   standalone: true,
-  imports: [CommonModule, DateCustomFormatPipe],
+  imports: [CommonModule, DateCustomFormatPipe, DateDifferencePipe],
   templateUrl: './competitors-products-list.component.html',
   styleUrl: './competitors-products-list.component.scss'
 })

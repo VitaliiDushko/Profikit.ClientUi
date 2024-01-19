@@ -15,5 +15,6 @@ export function mapCompetitorsProducts(products: any): CompetitorsProduct[] {
         product.lastCheck = new Date(product.lastCheck);
         product.lastPriceChanged = new Date(product.lastPriceChanged);
     })
+    debugger;
     return products;
 }

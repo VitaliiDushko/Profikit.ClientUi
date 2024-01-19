@@ -17,7 +17,17 @@
       </div>
       <div class="row-item row-item-position">{{ item.position }}</div>
       <div class="row-item row-item-competitor-name">{{ item.competitorName }}</div>
-      <div class="row-item">{{ item.price }}</div>
+      <div class="row-item row-item-vertical"> 
+        <div class="competitor-previous-price">
+          {{ item.previousPrice }}
+        </div>
+        <div class="competitor-current-price">
+          {{ item.currentPrice }}
+        </div>
+        <div class="last-changes">
+          {{  item.lastPriceChanged | dateDifference:item.lastCheck }}
+        </div>
+      </div>
       <div class="row-item">{{ item.clientDifference }}% / {{ item.averageDifference }}%</div>
       <div class="row-item" [innerHTML]="item?.lastCheck | dateCustomFormat"></div>
       <!-- <div class="row-item"></div>{{ item.lastCheck | dateCustomFormat }} / {{ item.lastPriceChanged | dateCustomFormat }}</div> -->

@@ -1,8 +1,10 @@
 export interface CompetitorsProduct {
     id: string;
     position: number;
+    isOwn: boolean;
     competitorName: string;
-    price: number;
+    currentPrice: number;
+    previousPrice: number;
     clientDifference: number;
     averageDifference: number;
     lastCheck: Date;
