@@ -65,6 +65,44 @@
     font-size: 11px;
 }
 
+.row-item .price-difference {
+    text-align: start;
+    width: 45%;
+}
+
+.row-item .client-price-difference {
+    font-family: 'Baloo2';
+    color: $competitor-price-previous;
+    font-size: 15px;
+    float: right;
+}
+
+.row-item .average-price-difference {
+    font-family: 'Baloo2';
+    color: $competitor-price-current;
+    font-size: 15px;
+    float: right;
+}
+
+.row-item .price-difference-labels {
+    font-family: 'Baloo2';
+    color: $dark-gray-color;
+    font-size: 12px;
+}
+
+
+.row-item .price-last-check {
+    font-family: 'Baloo2';
+    color: $dark-gray-color;
+    font-size: 13px;
+}
+
+.row-item .price-last-changed {
+    font-family: 'Baloo2';
+    color: $dark-gray-color;
+    font-size: 13px;
+    margin-top: 4px;
+}
 
 
 .row-item.row-item-left {
@@ -127,5 +165,17 @@
   
   .delivery-no {
   /* Style for negative delivery status */
+  }
+
+  .button-actions {
+    font-family: Baloo2;
+    font-weight: 900;
+    font-size: 40px;
+    margin-right: 8px;
+    margin-bottom: 15px;
+  }
+
+  .button-actions .action-dot {
+    margin-left: 3px;
   }
   

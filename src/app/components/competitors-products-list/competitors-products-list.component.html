@@ -19,24 +19,36 @@
       <div class="row-item row-item-competitor-name">{{ item.competitorName }}</div>
       <div class="row-item row-item-vertical"> 
         <div class="competitor-previous-price">
-          {{ item.previousPrice }}
+          {{ item.previousPrice | currency:'USD':'symbol':'1.2-2':'en-US' }}
         </div>
         <div class="competitor-current-price">
-          {{ item.currentPrice }}
+          {{ item.currentPrice | currency:'USD':'symbol':'1.2-2':'en-US' }}
         </div>
         <div class="last-changes">
           {{  item.lastPriceChanged | dateDifference:item.lastCheck }}
         </div>
       </div>
-      <div class="row-item">{{ item.clientDifference }}% / {{ item.averageDifference }}%</div>
-      <div class="row-item" [innerHTML]="item?.lastCheck | dateCustomFormat"></div>
+      <div class="row-item row-item-vertical">
+        <div class="price-difference">
+          <span class="price-difference-labels">You</span><span class="client-price-difference">{{ item.clientDifference }}%</span>
+        </div>
+        <div class="price-difference">
+          <span class="price-difference-labels">Average</span><span class="average-price-difference">{{ item.averageDifference }}%</span>
+        </div>
+      </div>
+      <div class="row-item row-item-vertical">
+        <div class="price-last-check" [innerHTML]="item?.lastCheck | dateCustomFormat:false"></div>
+        <div class="price-last-changed" [innerHTML]="item?.lastPriceChanged | dateCustomFormat:false"></div>
+      </div>
       <!-- <div class="row-item"></div>{{ item.lastCheck | dateCustomFormat }} / {{ item.lastPriceChanged | dateCustomFormat }}</div> -->
       <div class="row-item">
-        <span [class]="item.isFreeDelivery ? 'delivery-yes' : 'delivery-no'">{{item.isFreeDelivery ? 'v' : '-'}}</span>
+        <img *ngIf="!item.isFreeDelivery" src="assets/images/check-mark.png" />
+        <!-- <span [class]="item.isFreeDelivery ? 'delivery-yes' : 'delivery-no'">{{item.isFreeDelivery ? 'v' : '-'}}</span> -->
       </div>
       <div class="row-item row-item-right">
         <!-- Placeholder for actions (e.g., buttons, menus) -->
-        <button (click)="performAction(item)">...</button>
+        <div class="button-actions"><span class="action-dot">.</span><span class="action-dot">.</span><span class="action-dot">.</span></div>
+        <!-- <button (click)="performAction(item)">...</button> -->
       </div>
     </div>
   </div>
