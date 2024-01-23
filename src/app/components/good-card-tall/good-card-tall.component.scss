@@ -1,0 +1,50 @@
+@import '../../../shared.scss';
+
+.good-tall-card {
+    background-color: $light-gray-background;
+    width: 309px;
+    height: 483px;
+    margin-left: 20px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+    align-items: center;
+}
+
+.good-tcard-header {
+    height: 40px;
+    background-color: $light-orange;
+    width: 100%;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    font-family: 'Baloo2-SemiBold';
+    font-size: 16px;
+    color: $dark-gray-color;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.good-tcard-header .good-tcard-header-text {
+    margin-left: 20px;
+}
+
+.button-actions {
+    font-family: Baloo2;
+    font-weight: 900;
+    font-size: 35px;
+    color: black;
+    display: flex;
+    width: 20px;
+    margin-right: 16px;
+    height: 40px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.button-actions span {
+    height: 100%;
+    display: flex;
+    align-items: end;
+}

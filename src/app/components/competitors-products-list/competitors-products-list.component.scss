@@ -1,11 +1,22 @@
 @import '../../../shared.scss';
 
+.main-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+}
+
 .table {
     display: grid;
     grid-template-columns: 75px 60px minmax(150px, auto) minmax(120px, auto) minmax(120px, auto) minmax(150px, auto) 110px 100px;
     gap: 15px 0px;
     align-items: center;
+    flex: 1 0 1074px;
     // grid-auto-rows: 90px; 
+}
+
+.good-tall-card {
+    flex: 1 0 309px;
 }
   
 .table-header,
@@ -67,7 +78,7 @@
 
 .row-item .price-difference {
     text-align: start;
-    width: 45%;
+    width: 57%;
 }
 
 .row-item .client-price-difference {
