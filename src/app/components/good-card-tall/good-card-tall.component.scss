@@ -83,78 +83,6 @@
     align-items: center;
 }
 
-.baloo2-medium-16 {
-    font-family: 'Baloo2-Medium';
-    font-size: 16px;
-}
-
-.baloo2-semibold-16 {
-    font-family: 'Baloo2-SemiBold';
-    font-size: 16px;
-}
-
-.baloo2-semibold-32 {
-    font-family: 'Baloo2-SemiBold';
-    font-size: 32px;
-}
-
-.color-dark-gray {
-    color: $dark-gray-background; //a7a7a7
-}
-
-.color-red-orange {
-    color: $red-orange; //f04e04
-}
-
-.color-regular-orange {
-    color: $regular-orange; //f09204
-}
-
-.color-light-scarlet {
-    color: $light-scarlet; //f00404
-}
-
-.margin-top-10 {
-    margin-top: 10px;
-}
-
-.margin-top-15 {
-    margin-top: 15px;
-}
-
-.margin-top-25 {
-    margin-top: 25px;
-}
-
-
-.margin-top-5 {
-    margin-top: 5px;
-}
-
-.margin-top-3 {
-    margin-top: 3px;
-}
-
-.margin-top-4 {
-    margin-top: 4px;
-}
-
-.margin-top-minus-10 {
-    margin-top: -10px;
-}
-
-.margin-left-20 {
-    margin-left: 20px;
-}
-
-.margin-left-8 {
-    margin-left: 8px;
-}
-
-.align-self-start {
-    align-self: start;
-}
-
 .min-max-average-price {
     display: flex;
     justify-content: flex-start; /* Aligns items to the start of the container */
@@ -168,9 +96,8 @@
     justify-content: flex-start; /* Aligns items to the start of the container */
     align-items: center; /* Aligns items vertically */
     align-self: start;
-    width: calc(100% - 50px);
+    width: calc(100% - 45px);
 }
-
 
 .min-max-average-price :nth-child(3) { //for aligning 3rd child to the right
     margin-left: auto; /* Target the second child of flex-container */
@@ -182,4 +109,35 @@
     background-clip: text;
     color: transparent; /* Hide the text color */
     -webkit-text-fill-color: transparent; /* For WebKit browsers */
+}
+
+.min-max-average-percentage-column1 {
+    display: flex;
+    align-items: start;
+    height: 100%;
+}
+
+.min-max-average-percentage-column2 {
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    width: 100%;
+}
+
+.min-max-average-percentage-cell {
+    display: flex;
+    justify-content: space-evenly;
+    opacity: 0.5;
+    align-items: center;
+    /* width: inherit; */
+    height: 16px;
+}
+
+.min-max-average-percentage-cell-number {
+    display: flex; 
+    justify-content: center;
+}
+
+.border-right-grey {
+    border-right: 2px solid #a7a7a7;  
 }
