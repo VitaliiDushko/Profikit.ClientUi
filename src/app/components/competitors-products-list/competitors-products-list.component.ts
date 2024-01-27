@@ -6,19 +6,24 @@ import { CompetitorsProduct } from '../../models/competitors-product.model';
 import { DateCustomFormatPipe } from '../../directives/date-custom-format.pipe';
 import { DateDifferencePipe } from '../../directives/date-difference.directive';
 import { GoodCardTallComponent } from '../good-card-tall/good-card-tall.component';
+import { SlideSwitcherComponent } from '../slide-switcher/slide-switcher.component';
+import { ComponentsBindingService } from '../../services/components-binding.service';
 
 @Component({
   selector: 'app-competitors-products-list',
   standalone: true,
-  imports: [CommonModule, DateCustomFormatPipe, DateDifferencePipe, GoodCardTallComponent],
+  imports: [CommonModule, DateCustomFormatPipe, DateDifferencePipe, GoodCardTallComponent, SlideSwitcherComponent],
   templateUrl: './competitors-products-list.component.html',
   styleUrl: './competitors-products-list.component.scss'
 })
 export class CompetitorsProductsListComponent {
   id: string | null = null;
+  isCardVisible: boolean = false;
+  showHideLabel: string = "show card";
   constructor(
     private route: ActivatedRoute,
-    private productsService: ProductsService
+    private productsService: ProductsService,
+    private bindingService: ComponentsBindingService
   ) {}
 
   ngOnInit() {
@@ -33,6 +38,15 @@ export class CompetitorsProductsListComponent {
         })
       }
       // Use this.id as needed
+    });
+
+    this.bindingService.sliderEvent$.subscribe(isVisible => {
+      this.isCardVisible = isVisible;
+      if (this.isCardVisible) {
+        this.showHideLabel = "hide card";
+      } else {
+        this.showHideLabel = "show card";
+      }
     });
   }
 

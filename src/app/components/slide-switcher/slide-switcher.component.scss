@@ -1,0 +1,50 @@
+@import '../../../shared.scss';
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 30px;  /* Half of the original width */
+  height: 17px; /* Half of the original height */
+}
+
+.switch input { 
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: $dark-gray-background;
+  transition: .4s;
+  border-radius: 17px; /* Adjusted for smaller size */
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 13px; /* Half of the original height minus some padding */
+  width: 13px; /* Half of the original width minus some padding */
+  left: 2px;   /* Adjusted for smaller size */
+  bottom: 2px; /* Adjusted for smaller size */
+  background-color: white;
+  transition: .4s;
+  border-radius: 50%; /* Circular shape */
+}
+
+input:checked + .slider {
+  background-color: $regular-orange;
+}
+
+input:focus + .slider {
+  box-shadow: 0 0 1px $regular-orange;
+}
+
+input:checked + .slider:before {
+  transform: translateX(13px); /* Adjusted to half the original translation */
+}

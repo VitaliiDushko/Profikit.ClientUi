@@ -1,4 +1,12 @@
 <!-- Assuming 'data' is the array of objects you're iterating over -->
+<div style="height: 30px; width: calc(100% - 100px); display: flex; justify-content: end; align-items: end; margin-bottom: 5px;">
+  <div style="color: black;
+  font-family: Baloo2-SemiBold;
+  display: flex; align-items: center;
+  padding-right: 5px;
+  margin-top: 15px;
+  font-size: 14px;">{{showHideLabel}}</div><slide-switcher></slide-switcher>
+</div>
 <div class="main-container">
   <div class="table">
     <div class="table-header">
@@ -53,5 +61,5 @@
       </div>
     </div>
   </div>
-  <good-card-tall class="good-tall-card"></good-card-tall>
+  <good-card-tall *ngIf="isCardVisible" class="good-tall-card"></good-card-tall>
 </div>
