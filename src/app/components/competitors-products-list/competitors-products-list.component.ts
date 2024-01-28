@@ -8,13 +8,15 @@ import { DateDifferencePipe } from '../../directives/date-difference.directive';
 import { GoodCardTallComponent } from '../good-card-tall/good-card-tall.component';
 import { SlideSwitcherComponent } from '../slide-switcher/slide-switcher.component';
 import { ComponentsBindingService } from '../../services/components-binding.service';
+import { dumbParent } from '../../shared/animation.function';
 
 @Component({
   selector: 'app-competitors-products-list',
   standalone: true,
   imports: [CommonModule, DateCustomFormatPipe, DateDifferencePipe, GoodCardTallComponent, SlideSwitcherComponent],
   templateUrl: './competitors-products-list.component.html',
-  styleUrl: './competitors-products-list.component.scss'
+  styleUrl: './competitors-products-list.component.scss',
+  animations: [dumbParent()]
 })
 export class CompetitorsProductsListComponent {
   id: string | null = null;
