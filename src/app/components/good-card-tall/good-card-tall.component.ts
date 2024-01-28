@@ -1,8 +1,10 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Good } from '../../models/good.model';
 import { DateCustomFormatPipe } from '../../directives/date-custom-format.pipe';
 import { animate, state, style, transition, trigger } from '@angular/animations';
+import { GoodsStore } from '../../store/goods.store';
+import { GoodCardTall } from './good-card-tall.model';
 
 @Component({
   selector: 'good-card-tall',
@@ -20,5 +22,19 @@ import { animate, state, style, transition, trigger } from '@angular/animations'
   ]
 })
 export class GoodCardTallComponent {
-  @Input() good: Good | undefined = undefined;
+  @Input() goodId: string | null = null;
+  readonly store = inject(GoodsStore);
+
+  get good(): GoodCardTall | undefined {
+    const foundGood = this.store.entities().find(g => g.id === this.goodId);
+    if (foundGood) {
+      return { 
+        ...foundGood,
+        minPriceDev: Number(((foundGood.clientPrice - foundGood.minPrice) / foundGood.minPrice * 100).toFixed(1)),
+        maxPriceDev: Number(((foundGood.clientPrice - foundGood.maxPrice) / foundGood.maxPrice * 100).toFixed(1)),
+        averagePriceDev: Number(((foundGood.clientPrice - foundGood.averagePrice) / foundGood.averagePrice * 100).toFixed(1))
+      };
+    }
+    return undefined;
+  }
 }

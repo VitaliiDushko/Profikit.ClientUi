@@ -2,6 +2,7 @@ export interface Good {
     id: string,
     minPrice: number;
     maxPrice: number;
+    averagePrice: number;
     clientPrice: number;
     category: string;
     brand: string;

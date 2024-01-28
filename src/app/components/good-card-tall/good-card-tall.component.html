@@ -7,16 +7,16 @@
         <img src="assets/images/smart_speaker.png" alt="image">
     </div>
     <div class="brand-category">
-        temp brand
+        {{good?.brand}}
     </div>
     <div class="brand-category margin-top-10">
-        temp category
+        {{good?.category}}
     </div>
     <div class="baloo2-semibold-16 color-dark-gray margin-top-10 margin-left-20 align-self-start" >
         Your price
     </div>
     <div class="baloo2-semibold-32 color-red-orange margin-top-minus-10 margin-left-20 align-self-start">
-        235740.75 $
+        {{good?.clientPrice}} $
     </div>
     <div class="min-max-average-price margin-left-20 margin-top-15">
         <img src="assets/icons/speedometer.svg" alt="icon">
@@ -24,13 +24,13 @@
             Min / Max
         </div>
         <div class="baloo2-semibold-16">
-            <span class="color-regular-orange">1120.50</span><span class="min-max-price-delimiter"> / </span><span class="color-red-orange">1570.95</span>
+            <span class="color-regular-orange">{{good?.minPrice}}</span><span class="min-max-price-delimiter"> / </span><span class="color-red-orange">{{good?.maxPrice}}</span>
         </div>
     </div>
     <div class="min-max-average-price margin-left-20 margin-top-4">
         <img src="assets/icons/compass.svg" alt="icon">
         <div class="baloo2-medium-16 color-dark-gray margin-left-8">Average</div>
-        <div class="baloo2-semibold-16 color-regular-orange">1310.30</div>
+        <div class="baloo2-semibold-16 color-regular-orange">{{good?.averagePrice}}</div>
     </div>
     <div class="min-max-average-percentage margin-left-20 margin-top-25">
         <div class="min-max-average-percentage-column1">
@@ -42,7 +42,7 @@
                     Min
                 </div>
                 <div class="min-max-average-percentage-cell-number baloo2-semibold-16 color-regular-orange margin-top-11">
-                    -12.5%
+                    {{good?.minPriceDev}}%
                 </div>
             </div>
             <div class="width-100pr">
@@ -50,7 +50,7 @@
                     Max
                 </div>
                 <div class="min-max-average-percentage-cell-number baloo2-semibold-16 color-red-orange margin-top-11">
-                    -3.0%
+                    {{good?.maxPriceDev}}%
                 </div>
             </div>
             <div class="width-100pr margin-left-10">
@@ -58,7 +58,7 @@
                     Average
                 </div>
                 <div class="min-max-average-percentage-cell-number baloo2-semibold-16 color-light-scarlet margin-top-11">
-                    -5.5%
+                    {{good?.averagePriceDev}}%
                 </div>
             </div>
         </div>
