@@ -16,21 +16,14 @@ import { GoodsStore } from '../../store/goods.store';
 })
 export class GoodsGridComponent implements OnInit {
   
-  //goods: Good[] = [];
-  readonly store = inject(GoodsStore);
-  constructor(/*private productsService: ProductsService*/private router: Router) {
-  }
+  private readonly store = inject(GoodsStore);
+  private readonly router = inject(Router);
+  goods = this.store.entities;
 
   ngOnInit(): void {
-    this.store.load();
-    // this.productsService.getProducts().subscribe(goods => {
-      
-    //   this.goods = goods;
-    // })
   }
 
   onCardClick(good: Good) {
-    
     this.router.navigate(['/products/details', good.id]);
    // this.router.navigate(['/destination-page', { data: good }]);
   }

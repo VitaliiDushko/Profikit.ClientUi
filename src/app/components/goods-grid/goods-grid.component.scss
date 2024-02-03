@@ -1,9 +1,58 @@
+.goods-grid-layout {
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+    align-items: center;
+}
+
 .goods-container {
-    margin: 10px 10;
     padding: 10px;
     display: grid;
+    justify-items: end;
     grid-template-columns: repeat(3, 1fr);
-    // grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 10px;
+    width: 100%;
+    gap: 30px;
     cursor: pointer;
 }
+
+.add-product-button {
+    width: 161px;
+    height: 40px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    background: #FFE7DC;
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    align-self: flex-end;
+    cursor: pointer;
+}
+
+.add-product-button-text {
+    color: #F04E04;
+    font-family: "Baloo 2";
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+    margin-left: 24px;
+    margin-right: 9px;
+}
+
+.add-product-button-icon {
+    display: flex;
+}
+
+.goods-item {
+    // width: max-content;
+    // display: flex;
+    // justify-self: center;
+}
+
+
+// .add-product-button div {
+//     width: 100%;
+//     height: 100%;
+//     border-radius: 10px;
+//     background: #FFE7DC;
+// }

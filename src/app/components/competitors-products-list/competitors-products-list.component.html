@@ -1,11 +1,12 @@
 <!-- Assuming 'data' is the array of objects you're iterating over -->
 <div style="height: 30px; width: calc(100% - 100px); display: flex; justify-content: end; align-items: end; margin-bottom: 5px;">
-  <div style="color: black;
+  <!-- <div style="color: black;
   font-family: Baloo2-SemiBold;
   display: flex; align-items: center;
   padding-right: 5px;
   margin-top: 15px;
-  font-size: 14px;">{{showHideLabel}}</div><slide-switcher></slide-switcher>
+  font-size: 14px;">{{showHideLabel}}</div> -->
+  <!-- <slide-switcher></slide-switcher> -->
 </div>
 <div class="main-container">
   <div class="table">
@@ -20,7 +21,7 @@
       <div class="header-item">Actions</div>
     </div>
   
-    <div class="table-row" *ngFor="let item of data; let i = index;">
+    <div class="table-row" *ngFor="let item of products(); let i = index;">
       <div class="row-item row-item-left" [ngClass]="{'0': 'marker-light-green', '1': 'marker-light-yellow', '2': 'marker-light-red'}[i]">    
         <img class="good-image" style="margin-left: 10px;" src="assets/images/smile_green.png" />
       </div>
@@ -61,5 +62,6 @@
       </div>
     </div>
   </div>
-  <good-card-tall [@dumbParent] *ngIf="isCardVisible" [goodId]="id" class="good-tall-card"></good-card-tall>
+  <good-card-tall [goodId]="id" class="good-tall-card"></good-card-tall>
+  <!-- to hide card <good-card-tall [@dumbParent] *ngIf="isCardVisible" [goodId]="id" class="good-tall-card"></good-card-tall> -->
 </div>

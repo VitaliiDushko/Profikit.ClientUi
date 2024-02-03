@@ -1,6 +1,9 @@
-<div class="goods-container">
-    <div class="goods-item" *ngFor="let good of store.entities();" (click)="onCardClick(good)">
-        <good-card [good]="good"></good-card>
+<div class="goods-grid-layout">
+    <a role="button" class="add-product-button"><div class="add-product-button-text">Add product</div><div class="add-product-button-icon"><img src="assets/icons/plus.svg" alt="icon"></div></a>
+    <div class="goods-container">
+        <div class="goods-item" *ngFor="let good of goods()" (click)="onCardClick(good)">
+            <good-card [good]="good"></good-card>
+        </div>
     </div>
 </div>
 
