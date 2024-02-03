@@ -1,4 +1,4 @@
-import { Component, Input, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input, computed, inject, signal} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Good } from '../../models/good.model';
 import { DateCustomFormatPipe } from '../../directives/date-custom-format.pipe';
@@ -19,14 +19,15 @@ import { GoodCardTall } from './good-card-tall.model';
       })),
       transition('void <=> *', animate(300)), // Adjust time as needed
     ])
-  ]
+  ],
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class GoodCardTallComponent {
   @Input() goodId: string | null = null;
   readonly store = inject(GoodsStore);
-
-  get good(): GoodCardTall | undefined {
-    const foundGood = this.store.entities().find(g => g.id === this.goodId);
+  goods = this.store.entities;
+  good = computed(() => {
+    const foundGood = this.goods().find(g => g.id === this.goodId);
     if (foundGood) {
       return { 
         ...foundGood,
@@ -36,5 +37,5 @@ export class GoodCardTallComponent {
       };
     }
     return undefined;
-  }
+  })
 }
