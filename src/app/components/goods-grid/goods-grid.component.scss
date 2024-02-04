@@ -11,21 +11,26 @@
     justify-items: end;
     grid-template-columns: repeat(3, 1fr);
     width: 100%;
-    gap: 30px;
-    cursor: pointer;
+    column-gap: 20px;
+    row-gap: 30px;
 }
 
 .add-product-button {
     width: 161px;
     height: 40px;
     border-radius: 10px;
-    margin-bottom: 20px;
     background: #FFE7DC;
     display: flex;
     justify-content: start;
     align-items: center;
-    align-self: flex-end;
+    margin-left: 15px;
+    //align-self: flex-end;
     cursor: pointer;
+    transition: filter 0.2s ease; 
+}
+
+.add-product-button:hover {
+    filter: brightness(94%);
 }
 
 .add-product-button-text {
@@ -44,11 +49,150 @@
 }
 
 .goods-item {
+    margin-right: 10px;
+    cursor: pointer;
     // width: max-content;
     // display: flex;
     // justify-self: center;
 }
 
+.search-view-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    align-self: stretch;
+}
+
+.buttons-and-search {
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    align-self: start;
+    width: 447px;
+    margin-right: 10px;
+}
+
+.filtering-sorting-btn {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    border-radius: 10px;
+    background: #FFE7DC;
+    transition: filter 0.2s ease; 
+}
+
+.filtering-sorting-btn:hover {
+    filter: brightness(94%);
+}
+
+.filtering-sorting-btn div {
+    display: flex;
+}
+
+.view-switcher {
+    display: flex;
+    justify-content: end;
+    align-items: center;
+    align-self: end;
+    margin-right: 10px;
+}
+
+.view-switcher-list.view-switcher-selected {
+    background: #A7A7A7;
+}
+
+.view-switcher-cards.view-switcher-selected {
+    background: #A7A7A7;
+}
+
+.view-switcher-list {
+    width: 62px;
+    height: 40px;
+    border-radius: 10px 0px 0px 10px;
+    background: #F5F5F5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: filter 0.2s ease; 
+}
+
+.view-switcher-list div {
+    display: flex;
+}
+
+.view-switcher-cards {
+    width: 62px;
+    height: 40px;
+    border-radius: 0px 10px 10px 0px;
+    background: #F5F5F5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: filter 0.2s ease; 
+}
+
+.view-switcher-cards div {
+    display: flex;
+}
+
+.view-switcher-cards:hover {
+    filter: brightness(94%);
+}
+
+.view-switcher-list:hover {
+    filter: brightness(94%);
+}
+
+.search-box-icon {
+    z-index: 1000;
+    position: relative;
+    left: 30px;
+    top: 5px;
+}
+
+.search-box {
+    width: 232px;
+    height: 40px;
+    border-radius: 10px;
+    border: none;
+    background: #F5F5F5;
+    padding: 0;
+    padding-left: 40px;
+    padding-right: 10px;
+
+    color: black;
+    font-family: Baloo2;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    transition: filter 0.2s ease; 
+}
+
+input.search-box:hover {
+    filter: brightness(94%);
+}
+
+input.search-box:focus {
+    //outline: none; /* This removes the outline */
+    outline-color: #A7A7A7;
+    //border: 1px solid #4CAF50; /* You can define a custom border */
+    // box-shadow: 0 0 5px #4CAF50; /* Optional: Add a glow effect */
+}
+
+.search-box::placeholder {
+    color: #7F736E;
+    font-family: Baloo2;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+}
 
 // .add-product-button div {
 //     width: 100%;

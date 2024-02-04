@@ -1,9 +1,49 @@
 <div class="goods-grid-layout">
-    <a role="button" class="add-product-button"><div class="add-product-button-text">Add product</div><div class="add-product-button-icon"><img src="assets/icons/plus.svg" alt="icon"></div></a>
-    <div class="goods-container">
+    <div class="goods-container" style="margin-bottom: 10px;">
+        <div class="buttons-and-search">
+            <a role="button" class="filtering-sorting-btn" style="margin-right: 10px">
+                <div>
+                    <img src="assets/icons/funnel.svg" style="margin-left: -2px;" alt="icon">
+                    <img style="margin-left: -11px;" src="assets/icons/funnel-circle.svg" alt="icon">
+                </div>
+            </a>
+            <a role="button" class="filtering-sorting-btn">
+                <div>
+                    <img src="assets/icons/sorting-arrows.svg" alt="icon">
+                </div>
+            </a>
+            <div style="margin-left: -5px;">
+                <img class="search-box-icon" src="assets/icons/lens.svg" alt="icon">
+                <input placeholder="Search" class="search-box"/>
+            </div>
+        </div>
+        <div></div>
+        <div class="view-switcher">
+            <a role="button" class="view-switcher-list" [class.view-switcher-selected]="!isGrid" (click)="switchViewToCards(false)">
+                <div>
+                    <img src="assets/icons/list.svg" alt="icon">
+                </div>
+            </a>
+            <a role="button" class="view-switcher-cards" [class.view-switcher-selected]="isGrid" (click)="switchViewToCards(true)">
+                <div>
+                    <img src="assets/icons/cards.svg" alt="icon">
+                </div>
+            </a>
+            <a role="button" class="add-product-button">
+                <div class="add-product-button-text">Add product</div>
+                <div class="add-product-button-icon"><img src="assets/icons/plus.svg" alt="icon">
+                </div>
+            </a>
+        </div>
+    </div>
+    <div class="goods-container" *ngIf="isGrid">
         <div class="goods-item" *ngFor="let good of goods()" (click)="onCardClick(good)">
             <good-card [good]="good"></good-card>
         </div>
     </div>
+    <div *ngIf="!isGrid" style="width: 100%;">
+        <div *ngFor="let good of goods()" (click)="onCardClick(good)">
+            <good-row [good]="good"></good-row>
+        </div>
+    </div>
 </div>
-

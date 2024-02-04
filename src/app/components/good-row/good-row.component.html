@@ -1,0 +1,18 @@
+<div class="main-container">
+    <div class="image-container">
+        <img src="assets/images/smart_speaker.png" alt="image">
+    </div>
+    <div class="good-title">
+        {{ good?.name }}
+    </div>
+    <div class="good-category">{{ good?.category }}</div>
+    <div class="good-brand">{{ good?.brand }}</div>
+    <div class="good-ranking">
+        <span class="ranking-number-first">{{good?.ranking}}</span><span class="ranking-number-delimiter">/</span><span class="ranking-number-second">{{good?.numberOfGoods}}</span>
+      </div>
+    <div class="good-minmaxpricevalue"><span>{{good?.minPrice}}</span> <span>&nbsp;/&nbsp;</span> <span>{{good?.maxPrice}}</span></div>
+    <div class="good-clientpricevalue">{{good?.clientPrice}}</div>
+    <!-- <div class="good-lastcheckvalue" [innerHTML]="good?.lastCheck | dateCustomFormat:false"></div>
+    <div class="good-lastpricechvalue" [innerHTML]="good?.lastPriceChanged | dateCustomFormat:false"></div> 
+    <div class="button-actions"><span class="action-dot">.</span><span class="action-dot">.</span><span class="action-dot">.</span></div> -->
+</div>
