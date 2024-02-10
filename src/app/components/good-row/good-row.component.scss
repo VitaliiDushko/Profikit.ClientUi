@@ -2,7 +2,7 @@
 
 .main-container {
     display: flex;
-    justify-content: start;
+    justify-content: space-between;
     align-items: center;
     width: 100%;
     height: 50px;
@@ -17,6 +17,7 @@
     align-items: center;
     width: 35px;
     height: 35px;
+    min-width: 35px;
     margin-left: 20px;
     background-color: #f5f5f5;
     border-radius: 5px;
@@ -38,7 +39,17 @@
     font-family: Baloo2-Medium;
     font-size: 15px;
     color: black;
-    width: 234px;
+    min-width: calc(13vw);
+    max-width: calc(13vw);
+    margin-right: 10px;
+    white-space: nowrap; /* Prevent text from wrapping to the next line */
+    overflow: hidden; /* Hide overflow text */
+    text-overflow: ellipsis; /* Show ellipsis (...) for overflow text */
+}
+
+.good-category-brand-container {
+    min-width: calc(8vw);
+    max-width: calc(8vw);
 }
 
 .good-category {
@@ -47,12 +58,16 @@
     color: white;
     text-align: center;
     padding: 0px 8px;
-    width: 90px;
+    min-width: 90px;
+    max-width: 90px;
     height: 20px;
-    margin-right: 37px;
+    margin-right: 10px;
     font-size: 12px;
     font-family: Baloo2-Medium;
     font-size: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 .good-brand {
@@ -61,13 +76,47 @@
     color: white;
     text-align: center;
     padding: 0px 8px;
-    width: 90px;
+    min-width: 90px;
+    max-width: 90px;
     height: 20px;
-    margin-right: 69px;
+    margin-right: 10px;
     font-size: 12px;
     font-family: Baloo2-Medium;
     font-size: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
+
+  /* Medium devices (tablets, 768px and up) */
+  @media (max-width: 1200px) {
+    .good-brand {
+        min-width: 60px;
+        max-width: 60px;
+        font-size: 10px;
+    }
+    .good-category {
+        min-width: 60px;
+        max-width: 60px;
+        font-size: 10px;
+    }
+  }
+  
+//   /* Large devices (desktops, 992px and up) */
+//   @media (min-width: 992px) {
+//     .width-for-name {
+//       min-width: 170px; /* New minimum width for large screens */
+//       max-width: 170px; /* Adjust as needed */
+//     }
+//   }
+  
+//   /* Extra large devices (large desktops, 1200px and up) */
+//   @media (min-width: 1200px) {
+//     .width-for-name {
+//         min-width: 200px;
+//         max-width: 200px;
+//     }
+//   }
 
 
 .good-ranking {
@@ -75,8 +124,9 @@
     justify-content: center;
     display: flex;
     margin-top: -20px;
-    width: 90px;
-    margin-right: 44px;
+    min-width: calc(8vw);
+    max-width: calc(8vw);
+    margin-right: 10px;
 }
 
 .good-ranking div {
@@ -128,11 +178,11 @@
     align-items: center;
     justify-content: center;
     font-size: 16px;
-    width: 120px;
+    min-width: calc(8vw);
+    max-width: calc(8vw);
     font-family: 'Baloo2-SemiBold';
     font-weight: 600;
     color: $dark-gray-background;
-    margin-right: 50px;
 }
 
 .good-minmaxpricevalue span:nth-child(1) {
@@ -160,17 +210,29 @@
     font-size: 16px;
     font-family: 'Baloo2-SemiBold';
     font-weight: 600;
-    width: 100px;
+    min-width: calc(8vw);
+    max-width: calc(8vw);
     color: $regular-scarlet
 }
 
-.good-lastcheckvalue {
+.good-lastcheckchangevalue-container {
+    display: flex;
+    justify-content: center;
+    min-width: calc(8vw);
+    max-width: calc(8vw);
+}
+
+.good-lastcheckchangevalue {
     display: flex;
     align-items: center;
     justify-content: end;
-    margin-top: 7px;
     font-size: 13px;
-    font-family: 'Baloo2-SemiBold';
+    color: #7A7A7A;
+    font-family: "Baloo2";
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    margin-left: 8px;
 }
 
 .good-lastpricechvalue {
@@ -183,8 +245,13 @@
     font-family: Baloo2;
     font-weight: 900;
     font-size: 40px;
-    margin-right: 8px;
-    margin-bottom: 15px;
+    margin-right: 20px;
+    margin-bottom: 18px;
+    min-width: 50px;
+    display: flex;
+    justify-content: end;
+    color: black;
+    text-decoration: none;
 }
 
 .button-actions .action-dot {
