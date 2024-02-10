@@ -20,7 +20,7 @@ export class GoodsGridComponent implements OnInit {
   private readonly store = inject(GoodsStore);
   private readonly router = inject(Router);
   goods = this.store.entities;
-  isGrid = false;
+  isCardsView = false;
 
   ngOnInit(): void {
   }
@@ -31,6 +31,6 @@ export class GoodsGridComponent implements OnInit {
   }
 
   switchViewToCards(cardViewRequested: boolean) {
-    this.isGrid = cardViewRequested;
+    this.isCardsView = cardViewRequested;
   }
 }

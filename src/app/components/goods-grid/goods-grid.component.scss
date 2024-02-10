@@ -194,9 +194,87 @@ input.search-box:focus {
     line-height: normal;
 }
 
-// .add-product-button div {
-//     width: 100%;
-//     height: 100%;
-//     border-radius: 10px;
-//     background: #FFE7DC;
-// }
+.row-captions-container {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 13px;
+    margin-top:10px;
+}
+
+.row-captions {
+    display: flex;
+    justify-content: center;
+    color: #7A7A7A;
+    font-family: "Baloo2";
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+}
+
+.row-captions-empty {
+    min-width: 35px;
+    margin-left: 22px;
+}
+
+.row-captions-name {
+    margin-left: 5px;
+    margin-right: 10px;
+    min-width: calc(13vw);
+    max-width: calc(13vw);
+}
+
+.row-captions-category-brand {
+    min-width: calc(8vw);
+    max-width: calc(8vw);
+}
+
+.row-captions.row-captions-category-brand {
+    justify-content: start;
+}
+
+.row-captions-category-brand div {
+    min-width: 90px;
+    max-width: 90px;
+    padding: 0px 8px;
+    display: flex;
+    justify-content: center;
+}
+
+.row-captions-brand {
+    min-width: calc(8vw);
+    max-width: calc(8vw);
+}
+
+.row-captions-position {
+    min-width: calc(8vw);
+    max-width: calc(8vw);
+    margin-right: 10px;
+}
+
+.row-captions-min-max {
+    min-width: calc(8vw);
+    max-width: calc(8vw);
+}
+
+.row-captions-your-price {
+    min-width: calc(8vw);
+    max-width: calc(8vw);
+}
+
+.row-captions-last-price-changes {
+    min-width: calc(8vw);
+    max-width: calc(8vw);
+}
+
+.row-captions-last-check {
+    min-width: calc(8vw);
+    max-width: calc(8vw);
+}
+
+.row-captions-actions {
+    min-width: 50px;
+    margin-right: 10px;
+    margin-left: 10px;
+    justify-content: end;
+}

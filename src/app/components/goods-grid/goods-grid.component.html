@@ -19,12 +19,12 @@
         </div>
         <div></div>
         <div class="view-switcher">
-            <a role="button" class="view-switcher-list" [class.view-switcher-selected]="!isGrid" (click)="switchViewToCards(false)">
+            <a role="button" class="view-switcher-list" [class.view-switcher-selected]="!isCardsView" (click)="switchViewToCards(false)">
                 <div>
                     <img src="assets/icons/list.svg" alt="icon">
                 </div>
             </a>
-            <a role="button" class="view-switcher-cards" [class.view-switcher-selected]="isGrid" (click)="switchViewToCards(true)">
+            <a role="button" class="view-switcher-cards" [class.view-switcher-selected]="isCardsView" (click)="switchViewToCards(true)">
                 <div>
                     <img src="assets/icons/cards.svg" alt="icon">
                 </div>
@@ -36,12 +36,28 @@
             </a>
         </div>
     </div>
-    <div class="goods-container" *ngIf="isGrid">
+    <div class="goods-container" *ngIf="isCardsView">
         <div class="goods-item" *ngFor="let good of goods()" (click)="onCardClick(good)">
             <good-card [good]="good"></good-card>
         </div>
     </div>
-    <div *ngIf="!isGrid" style="width: 100%;">
+    <div *ngIf="!isCardsView" style="width: 100%;">
+        <div class="row-captions-container">
+            <div class="row-captions row-captions-empty"></div>
+            <div class="row-captions row-captions-name">Name</div>
+            <div class="row-captions row-captions-category-brand">
+                <div>Category</div>
+            </div>
+            <div class="row-captions row-captions-category-brand">
+                <div>Brand</div>
+            </div>
+            <div class="row-captions row-captions-position">Position</div>
+            <div class="row-captions row-captions-min-max">Min / Max</div>
+            <div class="row-captions row-captions-your-price">Your Price</div>
+            <div class="row-captions row-captions-last-price-changes">Last price changes</div>
+            <div class="row-captions row-captions-last-check">Last check</div>
+            <div class="row-captions row-captions-actions">Actions</div>
+        </div>
         <div *ngFor="let good of goods()" (click)="onCardClick(good)">
             <good-row [good]="good"></good-row>
         </div>
