@@ -72,6 +72,11 @@
     margin-right: 10px;
 }
 
+.buttons-and-search.row-view {
+    width: 100%;
+    min-width: 447px;
+}
+
 .filtering-sorting-btn {
     width: 40px;
     height: 40px;
@@ -277,4 +282,13 @@ input.search-box:focus {
     margin-right: 10px;
     margin-left: 10px;
     justify-content: end;
+}
+
+.sort-search-bar-grid {
+    margin-bottom: 10px;
+}
+
+.sort-search-bar-rows {
+    margin-bottom: 10px;
+    margin-left: 20px;
 }

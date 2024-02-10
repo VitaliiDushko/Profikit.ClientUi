@@ -1,6 +1,6 @@
 <div class="goods-grid-layout">
-    <div class="goods-container" style="margin-bottom: 10px;">
-        <div class="buttons-and-search">
+    <div class="goods-container" [ngClass]="{'sort-search-bar-grid': isCardsView, 'sort-search-bar-rows': !isCardsView}">
+        <div class="buttons-and-search" [class.row-view]="!isCardsView">
             <a role="button" class="filtering-sorting-btn" style="margin-right: 10px">
                 <div>
                     <img src="assets/icons/funnel.svg" style="margin-left: -2px;" alt="icon">
@@ -36,12 +36,12 @@
             </a>
         </div>
     </div>
-    <div class="goods-container" *ngIf="isCardsView">
+    <div [@fadeInOut] class="goods-container" *ngIf="isCardsView">
         <div class="goods-item" *ngFor="let good of goods()" (click)="onCardClick(good)">
             <good-card [good]="good"></good-card>
         </div>
     </div>
-    <div *ngIf="!isCardsView" style="width: 100%;">
+    <div [@fadeInOut] *ngIf="!isCardsView" style="width: 100%;">
         <div class="row-captions-container">
             <div class="row-captions row-captions-empty"></div>
             <div class="row-captions row-captions-name">Name</div>

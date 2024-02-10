@@ -6,6 +6,7 @@ import { ProductsService } from '../../services/products.service';
 import { Router } from '@angular/router';
 import { GoodsStore } from '../../store/goods.store';
 import { GoodRowComponent } from '../good-row/good-row.component';
+import { animate, state, style, transition, trigger } from '@angular/animations';
 
 @Component({
   selector: 'goods-grid',
@@ -13,6 +14,14 @@ import { GoodRowComponent } from '../good-row/good-row.component';
   imports: [CommonModule, GoodCardComponent, GoodRowComponent],
   templateUrl: './goods-grid.component.html',
   styleUrl: './goods-grid.component.scss',
+  animations: [
+    trigger('fadeInOut', [
+      state('void', style({
+        opacity: 0
+      })),
+      transition('void <=> *', animate(200)), // Adjust time as needed
+    ])
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class GoodsGridComponent implements OnInit {
