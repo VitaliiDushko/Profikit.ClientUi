@@ -1,13 +1,28 @@
-import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  OnInit,
+  computed,
+  inject,
+  signal,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { GoodCardComponent } from '../good-card/good-card.component';
 import { Good } from '../../models/good.model';
 import { ProductsService } from '../../services/products.service';
 import { Router } from '@angular/router';
 import { GoodsStore } from '../../store/goods.store';
 import { GoodRowComponent } from '../good-row/good-row.component';
-import { animate, state, style, transition, trigger } from '@angular/animations';
+import {
+  animate,
+  state,
+  style,
+  transition,
+  trigger,
+} from '@angular/animations';
 import { FormsModule } from '@angular/forms';
+import { debounceTime, distinctUntilChanged, map, tap } from 'rxjs';
 
 @Component({
   selector: 'goods-grid',
@@ -17,35 +32,42 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './goods-grid.component.scss',
   animations: [
     trigger('fadeInOut', [
-      state('void', style({
-        opacity: 0
-      })),
+      state(
+        'void',
+        style({
+          opacity: 0,
+        })
+      ),
       transition('void <=> *', animate(200)), // Adjust time as needed
-    ])
+    ]),
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class GoodsGridComponent implements OnInit {
-
   private readonly store = inject(GoodsStore);
   private readonly router = inject(Router);
-  private searchSig = signal<string>('');
+  private goods = this.store.entities;
+  isCardsView = true;
+  searchSig = signal<string>('');
+  searchSigToObserve = toSignal(
+    toObservable(this.searchSig).pipe(
+      debounceTime(300), // Wait for 300ms pause in events
+      distinctUntilChanged()
+    )
+  );
 
-  goods = this.store.entities;
-  isCardsView = false;
-  searchValue = '';
+  filteredGoods = computed(() => {
+    const searchValue = this.searchSigToObserve()?.toLowerCase() || '';
+    return searchValue
+      ? this.goods()?.filter((g) => g.name.toLowerCase().includes(searchValue))
+      : this.goods();
+  });
 
-  ngOnInit(): void {
-  }
-
-  search(event: Event) {
-    const value = (event.target as HTMLInputElement).value;
-    this.searchSig.set(value);
-  }
+  ngOnInit(): void {}
 
   onCardClick(good: Good) {
     this.router.navigate(['/products/details', good.id]);
-   // this.router.navigate(['/destination-page', { data: good }]);
+    // this.router.navigate(['/destination-page', { data: good }]);
   }
 
   switchViewToCards(cardViewRequested: boolean) {

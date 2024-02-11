@@ -1,48 +1,79 @@
 <div class="goods-grid-layout">
-    <div class="goods-container" [ngClass]="{'sort-search-bar-grid': isCardsView, 'sort-search-bar-rows': !isCardsView}">
-        <div class="buttons-and-search" [class.row-view]="!isCardsView">
-            <a role="button" class="filtering-sorting-btn" style="margin-right: 10px">
+    <div class="goods-container"
+         [ngClass]="{'sort-search-bar-grid': isCardsView, 'sort-search-bar-rows': !isCardsView}">
+        <div class="buttons-and-search"
+             [class.row-view]="!isCardsView">
+            <a role="button"
+               class="filtering-sorting-btn"
+               style="margin-right: 10px">
                 <div>
-                    <img src="assets/icons/funnel.svg" style="margin-left: -2px;" alt="icon">
-                    <img style="margin-left: -11px;" src="assets/icons/funnel-circle.svg" alt="icon">
+                    <img src="assets/icons/funnel.svg"
+                         style="margin-left: -2px;"
+                         alt="icon">
+                    <img style="margin-left: -11px;"
+                         src="assets/icons/funnel-circle.svg"
+                         alt="icon">
                 </div>
             </a>
-            <a role="button" class="filtering-sorting-btn">
+            <a role="button"
+               class="filtering-sorting-btn">
                 <div>
-                    <img src="assets/icons/sorting-arrows.svg" alt="icon">
+                    <img src="assets/icons/sorting-arrows.svg"
+                         alt="icon">
                 </div>
             </a>
             <div style="margin-left: -5px;">
-                <img class="search-box-icon" src="assets/icons/lens.svg" alt="icon">
-                <input  
-                type="text" [(ngModel)]="searchValue" (ngModelChange)="search($event)" placeholder="Search" class="search-box"/>
+                <img class="search-box-icon"
+                     src="assets/icons/lens.svg"
+                     alt="icon">
+                <input type="text"
+                       [ngModel]="searchSig()"
+                       (ngModelChange)="searchSig.set($event)"
+                       placeholder="Search"
+                       class="search-box" />
             </div>
         </div>
         <div></div>
         <div class="view-switcher">
-            <a role="button" class="view-switcher-list" [class.view-switcher-selected]="!isCardsView" (click)="switchViewToCards(false)">
+            <a role="button"
+               class="view-switcher-list"
+               [class.view-switcher-selected]="!isCardsView"
+               (click)="switchViewToCards(false)">
                 <div>
-                    <img src="assets/icons/list.svg" alt="icon">
+                    <img src="assets/icons/list.svg"
+                         alt="icon">
                 </div>
             </a>
-            <a role="button" class="view-switcher-cards" [class.view-switcher-selected]="isCardsView" (click)="switchViewToCards(true)">
+            <a role="button"
+               class="view-switcher-cards"
+               [class.view-switcher-selected]="isCardsView"
+               (click)="switchViewToCards(true)">
                 <div>
-                    <img src="assets/icons/cards.svg" alt="icon">
+                    <img src="assets/icons/cards.svg"
+                         alt="icon">
                 </div>
             </a>
-            <a role="button" class="add-product-button">
+            <a role="button"
+               class="add-product-button">
                 <div class="add-product-button-text">Add product</div>
-                <div class="add-product-button-icon"><img src="assets/icons/plus.svg" alt="icon">
+                <div class="add-product-button-icon"><img src="assets/icons/plus.svg"
+                         alt="icon">
                 </div>
             </a>
         </div>
     </div>
-    <div [@fadeInOut] class="goods-container" *ngIf="isCardsView">
-        <div class="goods-item" *ngFor="let good of goods()" (click)="onCardClick(good)">
+    <div [@fadeInOut]
+         class="goods-container"
+         *ngIf="isCardsView">
+        <div class="goods-item"
+             *ngFor="let good of filteredGoods()"
+             (click)="onCardClick(good)">
             <good-card [good]="good"></good-card>
         </div>
     </div>
-    <div [@fadeInOut] *ngIf="!isCardsView" style="width: 100%;">
+    <div [@fadeInOut]
+         *ngIf="!isCardsView"
+         style="width: 100%;">
         <div class="row-captions-container">
             <div class="row-captions row-captions-empty"></div>
             <div class="row-captions row-captions-name">Name</div>
@@ -59,7 +90,8 @@
             <div class="row-captions row-captions-last-check">Last check</div>
             <div class="row-captions row-captions-actions">Actions</div>
         </div>
-        <div *ngFor="let good of goods()" (click)="onCardClick(good)">
+        <div *ngFor="let good of filteredGoods()"
+             (click)="onCardClick(good)">
             <good-row [good]="good"></good-row>
         </div>
     </div>
