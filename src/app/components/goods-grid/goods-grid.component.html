@@ -14,7 +14,8 @@
             </a>
             <div style="margin-left: -5px;">
                 <img class="search-box-icon" src="assets/icons/lens.svg" alt="icon">
-                <input placeholder="Search" class="search-box"/>
+                <input  
+                type="text" [(ngModel)]="searchValue" (ngModelChange)="search($event)" placeholder="Search" class="search-box"/>
             </div>
         </div>
         <div></div>

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { GoodCardComponent } from '../good-card/good-card.component';
 import { Good } from '../../models/good.model';
@@ -7,11 +7,12 @@ import { Router } from '@angular/router';
 import { GoodsStore } from '../../store/goods.store';
 import { GoodRowComponent } from '../good-row/good-row.component';
 import { animate, state, style, transition, trigger } from '@angular/animations';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'goods-grid',
   standalone: true,
-  imports: [CommonModule, GoodCardComponent, GoodRowComponent],
+  imports: [CommonModule, GoodCardComponent, GoodRowComponent, FormsModule],
   templateUrl: './goods-grid.component.html',
   styleUrl: './goods-grid.component.scss',
   animations: [
@@ -25,13 +26,21 @@ import { animate, state, style, transition, trigger } from '@angular/animations'
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class GoodsGridComponent implements OnInit {
-  
+
   private readonly store = inject(GoodsStore);
   private readonly router = inject(Router);
+  private searchSig = signal<string>('');
+
   goods = this.store.entities;
   isCardsView = false;
+  searchValue = '';
 
   ngOnInit(): void {
+  }
+
+  search(event: Event) {
+    const value = (event.target as HTMLInputElement).value;
+    this.searchSig.set(value);
   }
 
   onCardClick(good: Good) {
