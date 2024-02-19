@@ -15,6 +15,13 @@ spec:
   - host: dev.profikit.com
     http:
       paths:
+      - path: /api
+        pathType: Prefix
+        backend:
+          service:
+            name: main-api-service
+            port:
+              number: 80
       - path: /
         pathType: Prefix
         backend:
