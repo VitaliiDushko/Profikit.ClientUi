@@ -3,14 +3,13 @@ kind: Ingress
 metadata:
   name: profikit-clientui-ingress
   annotations:
-    ingressClassName: nginx
     nginx.ingress.kubernetes.io/rewrite-target: /
-    # Include any other Nginx-specific annotations you might need
 spec:
+  ingressClassName: nginx
   tls:
   - hosts:
     - dev.profikit.com
-    secretName: dev.profikit-tls-secret
+    secretName: dev-all-subs-profikit-tls
   rules:
   - host: dev.profikit.com
     http:
@@ -19,7 +18,7 @@ spec:
         pathType: Prefix
         backend:
           service:
-            name: main-api-service
+            name: profikit-main-api-service
             port:
               number: 80
       - path: /
