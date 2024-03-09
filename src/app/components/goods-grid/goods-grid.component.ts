@@ -23,6 +23,8 @@ import {
 } from '@angular/animations';
 import { FormsModule } from '@angular/forms';
 import { debounceTime, distinctUntilChanged, map, tap } from 'rxjs';
+import { ModalService } from '../modal/modal.service';
+import { ModalAddProductComponent } from '../modal-add-product/modal-add-product.component';
 
 @Component({
   selector: 'goods-grid',
@@ -46,6 +48,7 @@ import { debounceTime, distinctUntilChanged, map, tap } from 'rxjs';
 export class GoodsGridComponent implements OnInit {
   private readonly store = inject(GoodsStore);
   private readonly router = inject(Router);
+  private readonly modalService = inject(ModalService);
   private goods = this.store.entities;
   isCardsView = true;
   searchSig = signal<string>('');
@@ -72,5 +75,44 @@ export class GoodsGridComponent implements OnInit {
 
   switchViewToCards(cardViewRequested: boolean) {
     this.isCardsView = cardViewRequested;
+  }
+
+  openAddProductModal() {
+    this.modalService.open(ModalAddProductComponent, {
+      animations: {
+        modal: {
+          enter: 'enter-scaling 0.3s ease-out',
+          leave: 'fade-out 0.1s forwards',
+        },
+        overlay: {
+          enter: 'fade-in 1s',
+          leave: 'fade-out 0.3s forwards',
+        },
+      },
+      size: {
+        width: '40rem',
+      },
+    });
+  }
+
+  // openModalTemplate(view: TemplateRef<Element>) {
+  //   this.modalService.open(this.vcr, view, {
+  //     animations: {
+  //       modal: {
+  //         enter: 'enter-slide-down 0.8s',
+  //       },
+  //       overlay: {
+  //         enter: 'fade-in 0.8s',
+  //         leave: 'fade-out 0.3s forwards',
+  //       },
+  //     },
+  //     size: {
+  //       width: '40rem',
+  //     },
+  //   });
+  // }
+
+  close() {
+    this.modalService.close();
   }
 }
