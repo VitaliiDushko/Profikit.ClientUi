@@ -8,4 +8,9 @@ import { CommonModule } from '@angular/common';
   templateUrl: './modal-add-product.component.html',
   styleUrls: ['./modal-add-product.component.scss'],
 })
-export class ModalAddProductComponent {}
+export class ModalAddProductComponent {
+  isAutoMode: boolean = false;
+  switchMode(isAuto: boolean) {
+    this.isAutoMode = isAuto;
+  }
+}

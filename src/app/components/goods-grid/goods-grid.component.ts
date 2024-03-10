@@ -90,7 +90,8 @@ export class GoodsGridComponent implements OnInit {
         },
       },
       size: {
-        width: '40rem',
+        width: '60vw',
+        height: '70vh',
       },
     });
   }
