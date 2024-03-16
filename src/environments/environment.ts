@@ -1,25 +1,24 @@
-import { KeycloakOptions } from "keycloak-angular";
-import { EnvironmentConfig } from "../app/app.config";
-import { ProfikitUrls } from "../app/models/profikit-urls.model";
+import { KeycloakOptions } from 'keycloak-angular';
+import { EnvironmentConfig } from '../app/app.config';
+import { ProfikitUrls } from '../app/models/profikit-urls.model';
 
 export const environment: EnvironmentConfig = {
-    production: true,
-    auth: {
-        config: {
-            url: 'https://auth.dev.profikit.com',
-            realm: 'main-realm',
-            clientId: 'profikit-clientui',
-        },
-        initOptions: {
-            onLoad: 'check-sso',
-            silentCheckSsoRedirectUri:
-              window.location.origin + '/assets/silent-check-sso.html'
-        }
-    } as KeycloakOptions,
-    urls: {
-        getProducts: '/api/v1/products',
-        getCompetitorsProductsList: '/api/v1/products/competitors-products-list'
-    } as ProfikitUrls
+  production: true,
+  auth: {
+    config: {
+      url: 'https://auth.dev.profikit.com',
+      realm: 'main-realm',
+      clientId: 'profikit-clientui',
+    },
+    initOptions: {
+      onLoad: 'check-sso',
+      silentCheckSsoRedirectUri:
+        window.location.origin + '/assets/silent-check-sso.html',
+    },
+  } as KeycloakOptions,
+  urls: {
+    getProducts: '/api/v1/products',
+    getCompetitorsProductsList: '/api/v1/products/competitors-products-list',
+    addLinks: '/api/v1/links',
+  } as ProfikitUrls,
 };
-
-

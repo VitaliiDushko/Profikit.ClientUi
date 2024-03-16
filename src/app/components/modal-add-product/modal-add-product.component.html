@@ -23,28 +23,41 @@
         in product line by line or upload a
         file with the links</div>
       <div style="background: #F5F5F5; width: 756px; height: 394px; border-radius: 10px;">
-        <textarea class="links-textarea"></textarea>
+        <textarea class="links-textarea"
+                  [(ngModel)]="rawLinks"></textarea>
       </div>
     </div>
     <div style="display: flex; flex-direction: column; margin-top: 25px; justify-content: space-between;">
-      <svg width="292"
-           height="292"
-           style="cursor: pointer;"
-           xmlns="http://www.w3.org/2000/svg">
-        <!-- Outer image -->
-        <image href="assets/icons/upload-links-square.svg"
-               width="292"
-               height="292" />
-        <!-- Inner image positioned inside the outer one -->
-        <image href="assets/icons/upload-links-icon.svg"
-               x="75"
-               y="75"
-               width="152"
-               height="152" />
-      </svg>
+      <div (click)="fileInput.click()"
+           (dragover)="dragOver($event)"
+           (dragleave)="dragLeave($event)"
+           (drop)="onFileDrop($event)"
+           [class.file-dragged-over]="isFileDraggedOver"
+           style="cursor: pointer;">
+        <svg width="292"
+             height="292"
+             xmlns="http://www.w3.org/2000/svg">
+          <!-- Outer image -->
+          <image href="assets/icons/upload-links-square.svg"
+                 width="292"
+                 height="292" />
+          <!-- Inner image positioned inside the outer one -->
+          <image href="assets/icons/upload-links-icon.svg"
+                 x="75"
+                 y="75"
+                 width="152"
+                 height="152" />
+        </svg>
+      </div>
+      <input type="file"
+             #fileInput
+             style="display: none"
+             (change)="onFileSelected($event)" />
+      <div id="fileName">{{selectedFile?.name}}</div>
       <a role="button"
          class="btn-file-criterias">File criterias</a>
       <a role="button"
+         (click)="parseLinks()"
          class="btn-add-products">Add products & parse</a>
     </div>
   </div>
