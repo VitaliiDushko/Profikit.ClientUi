@@ -57,12 +57,13 @@
       </div>
       <input type="file"
              #fileInput
-             style="display: none"
+             style="display: none;"
              (change)="onFileSelected($event)" />
       <div class="file-name-and-cross">
         <div id="fileName"
              class="file-name">{{selectedFile?.name}}</div>
         <div *ngIf="!!selectedFile"
+             (click)="removeSelectedFile(fileInput)"
              class="file-cross">x</div>
       </div>
       <!-- <a role="button"
