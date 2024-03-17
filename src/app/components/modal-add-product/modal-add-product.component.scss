@@ -125,6 +125,56 @@
   padding: 20px;
 }
 
-.file-dragged-over{
-  border: 2px dashed #F04E04;
+.file-div {
+  border: 2px dashed transparent;
+  cursor: pointer;
+}
+
+.file-div:hover {
+  border: 2px dashed #8B8B8B;
+  border-radius: 10px;
+}
+
+.file-div.not-allowed-cursor:hover {
+  border: 2px dashed transparent;
+}
+
+.file-div.file-dragged-over.not-allowed-cursor {
+  border: 2px dashed transparent;
+}
+
+.file-div.file-dragged-over{
+  border: 2px dashed #8B8B8B;
+  border-radius: 10px;
+}
+
+.file-name-and-cross {
+  display: flex;
+  margin-left: 10px;
+  margin-top: -35px;
+  font-family: "Baloo2-SemiBold";
+}
+
+.file-name {
+  color: #343434;
+}
+
+.file-cross {
+  color: #F04E04;
+  margin-left: 10px;
+  font-size: 22px;
+  cursor: pointer;
+  margin-top: -6px;
+}
+
+.blured-image {
+  filter: contrast(0.3) blur(2px);
+}
+
+.blured-image-background {
+  filter: blur(2px);
+}
+
+.not-allowed-cursor {
+  cursor: not-allowed;
 }
