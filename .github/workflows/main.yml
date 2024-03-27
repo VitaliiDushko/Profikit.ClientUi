@@ -1,9 +1,9 @@
-name: Build and Push Docker Image
+name: Build|Push|Deploy
 
 on: workflow_dispatch
 
 jobs:
-  build-and-push:
+  build-push-deploy:
     runs-on: ubuntu-latest
     steps:
     - name: Check Out Repo
@@ -35,7 +35,18 @@ jobs:
         context: .
         file: ./Dockerfile
         push: true
-        tags: registry.dev.profikit.com/profikit-clientui:latest
+        tags: registry.dev.profikit.com/profikit-clientui:1.0.1
+
+    - name: Set up Kubectl
+      run: |
+        echo "${{ secrets.KUBECONFIG_BASE64 }}" | base64 -d > ${{ github.workspace }}/kubeconfig.yaml
+        echo "KUBECONFIG=${{ github.workspace }}/kubeconfig.yaml" >> $GITHUB_ENV
+
+    - name: Deploy to Kubernetes
+      run: |
+        kubectl apply -f profikit-clientui.deployment.yaml --validate=false
+        kubectl apply -f profikit-clientui.service.yaml --validate=false
+        kubectl apply -f profikit-clientui.ingress.yaml --validate=false
 
     - name: Clean up
       if: always()

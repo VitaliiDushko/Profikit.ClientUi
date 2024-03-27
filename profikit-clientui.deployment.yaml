@@ -13,8 +13,8 @@ spec:
         app: profikit-clientui
     spec:
       containers:
-      - name: my-app
-        image: registry.dev.profikit.com/profikit-clientui:development
+      - name: profikit-clientui
+        image: registry.dev.profikit.com/profikit-clientui:1.0.1
         ports:
         - containerPort: 80
       imagePullSecrets:
