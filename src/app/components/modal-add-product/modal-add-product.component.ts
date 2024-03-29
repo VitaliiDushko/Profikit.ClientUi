@@ -1,8 +1,9 @@
-import { Component, ElementRef, ViewChild } from '@angular/core';
+import { Component, ElementRef, ViewChild, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { LinksService } from '../../services/links.service';
 import { ModalService } from '../modal/modal.service';
+import { UserStore } from '../../store/user.store';
 
 @Component({
   selector: 'modal-add-product',
@@ -18,6 +19,7 @@ export class ModalAddProductComponent {
   links: string[] = [];
   selectedFile: File | undefined = undefined;
   isFileDraggedOver: boolean = false;
+  private userStore = inject(UserStore);
 
   constructor(
     private modalService: ModalService,
@@ -52,10 +54,12 @@ export class ModalAddProductComponent {
   parseLinks() {
     debugger;
     this.links = this.rawLinks.split('\n');
+    var ddd = this.userStore.profiles();
     this.linksService
       .addLinks({
         manualLinks: this.links,
         file: this.selectedFile,
+        profileId: Object.keys(this.userStore.profiles()!)[0],
       })
       .subscribe({
         next: (res) => {

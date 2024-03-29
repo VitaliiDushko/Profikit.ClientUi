@@ -20,5 +20,6 @@ export const environment: EnvironmentConfig = {
     getProducts: '/api/v1/products',
     getCompetitorsProductsList: '/api/v1/products/competitors-products-list',
     addLinks: '/api/v1/links',
+    getUserProfiles: '/api/v1/user/profiles',
   } as ProfikitUrls,
 };

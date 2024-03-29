@@ -26,6 +26,7 @@ export class LinksService {
     if (addLinksRequest.file) {
       formData.append('File', addLinksRequest.file, addLinksRequest.file.name);
     }
+    formData.append('ProfileId', addLinksRequest.profileId);
 
     return this.http.post(`${this.urls.addLinks}`, formData).pipe(
       map((res) => {
