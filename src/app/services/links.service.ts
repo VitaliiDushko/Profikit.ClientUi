@@ -16,7 +16,6 @@ export class LinksService {
   }
 
   addLinks(addLinksRequest: AddLinksRequest): Observable<boolean> {
-    debugger;
     const formData = new FormData();
 
     formData.append(

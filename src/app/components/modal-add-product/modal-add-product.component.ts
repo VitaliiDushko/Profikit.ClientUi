@@ -47,12 +47,10 @@ export class ModalAddProductComponent {
   }
 
   onFileSelected(event: any): void {
-    debugger;
     this.selectedFile = event.target.files[0];
   }
 
   parseLinks() {
-    debugger;
     this.links = this.rawLinks.split('\n');
     var ddd = this.userStore.profiles();
     this.linksService
