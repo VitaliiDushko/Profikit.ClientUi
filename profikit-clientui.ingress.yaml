@@ -4,6 +4,7 @@ metadata:
   name: profikit-clientui-ingress
   annotations:
     nginx.ingress.kubernetes.io/rewrite-target: /
+    nginx.ingress.kubernetes.io/whitelist-source-range: "135.181.255.148"
 spec:
   ingressClassName: nginx
   tls:
