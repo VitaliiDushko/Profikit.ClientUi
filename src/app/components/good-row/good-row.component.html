@@ -1,8 +1,10 @@
 <div class="main-container">
     <div class="image-container">
-        <img src="assets/images/smart_speaker.png" alt="image">
+        <img [src]="good?.linkToImage"
+             alt="image">
     </div>
-    <div class="good-title" [title]="good?.name">
+    <div class="good-title"
+         [title]="good?.name">
         {{ good?.name }}
     </div>
     <div class="good-category-brand-container">
@@ -12,17 +14,27 @@
         <div class="good-brand">{{ good?.brand }}</div>
     </div>
     <div class="good-ranking">
-        <span class="ranking-number-first">{{good?.ranking}}</span><span class="ranking-number-delimiter">/</span><span class="ranking-number-second">{{good?.numberOfGoods}}</span>
-      </div>
-    <div class="good-minmaxpricevalue"><span>{{good?.minPrice}}</span> <span>&nbsp;/&nbsp;</span> <span>{{good?.maxPrice}}</span></div>
+        <span class="ranking-number-first">{{good?.ranking}}</span><span class="ranking-number-delimiter">/</span><span
+              class="ranking-number-second">{{good?.numberOfGoods}}</span>
+    </div>
+    <div class="good-minmaxpricevalue"><span>{{good?.minPrice}}</span> <span>&nbsp;/&nbsp;</span>
+        <span>{{good?.maxPrice}}</span>
+    </div>
     <div class="good-clientpricevalue">{{good?.clientPrice}}</div>
     <div class="good-lastcheckchangevalue-container">
-        <img src="assets/icons/price-changed.svg" alt="image">
-        <div class="good-lastcheckchangevalue" [innerHTML]="good?.lastCheck | dateCustomFormat:false"></div>
+        <img src="assets/icons/price-changed.svg"
+             alt="image">
+        <div class="good-lastcheckchangevalue"
+             [innerHTML]="good?.lastCheck | dateCustomFormat:false"></div>
     </div>
     <div class="good-lastcheckchangevalue-container">
-        <img src="assets/icons/last-check.svg" alt="image">
-        <div class="good-lastcheckchangevalue" [innerHTML]="good?.lastPriceChanged | dateCustomFormat:false"></div> 
+        <img src="assets/icons/last-check.svg"
+             alt="image">
+        <div class="good-lastcheckchangevalue"
+             [innerHTML]="good?.lastPriceChanged | dateCustomFormat:false"></div>
     </div>
-    <a role="button" href="#" class="button-actions"><span class="action-dot">.</span><span class="action-dot">.</span><span class="action-dot">.</span></a>
+    <a role="button"
+       href="#"
+       class="button-actions"><span class="action-dot">.</span><span class="action-dot">.</span><span
+              class="action-dot">.</span></a>
 </div>
