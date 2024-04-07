@@ -1,13 +1,14 @@
 export interface CompetitorsProduct {
-    id: string;
-    position: number;
-    isOwn: boolean;
-    competitorName: string;
-    currentPrice: number;
-    previousPrice: number;
-    clientDifference: number;
-    averageDifference: number;
-    lastCheck: Date;
-    lastPriceChanged: Date;
-    isFreeDelivery: boolean;
+  id: string;
+  position: number;
+  isOwn: boolean;
+  competitorName: string;
+  currentPrice: number;
+  previousPrice: number;
+  clientDifference: number;
+  averageDifference: number;
+  lastCheck: Date;
+  lastPriceChanged: Date;
+  isFreeDelivery: boolean;
+  linkToIcon: string;
 }

@@ -1,24 +1,29 @@
 <div class="good-card">
-    <h3 class="good-title">
-      {{ good?.name }}
-    </h3>
-    <img class="good-image" src="assets/images/iphone.jpg" />
-    <div class="good-category">{{ good?.category }}</div>
-    <div class="good-brand">{{ good?.brand }}</div>
-    <div class="good-minmaxprice">Min / max</div>
-    <div class="good-ranking">
-      <div>
-        <span class="ranking-number-first">{{good?.ranking}}</span><span class="ranking-number-delimiter">/</span><span class="ranking-number-second">{{good?.numberOfGoods}}</span>
-      </div>
+  <h3 class="good-title">
+    {{ good?.name }}
+  </h3>
+  <img class="good-image"
+       [src]="good?.linkToImage" />
+  <div class="good-category">{{ good?.category }}</div>
+  <div class="good-brand">{{ good?.brand }}</div>
+  <div class="good-minmaxprice">Min / max</div>
+  <div class="good-ranking">
+    <div>
+      <span class="ranking-number-first">{{good?.ranking}}</span><span class="ranking-number-delimiter">/</span><span
+            class="ranking-number-second">{{good?.numberOfGoods}}</span>
     </div>
-    <div class="good-minmaxpricevalue"><span>{{good?.minPrice}}</span> <span>&nbsp;/&nbsp;</span> <span>{{good?.maxPrice}}</span></div>
-    <div class="good-clientprice">Your price</div>
-    <div class="good-clientpricevalue">{{good?.clientPrice}}</div>
-    <div class="good-lastcheck">Last check</div>
-    <div class="good-lastcheckvalue" [innerHTML]="good?.lastCheck | dateCustomFormat"></div>
-    <div class="good-lastpricech">Last price changing</div> 
-    <div class="good-lastpricechvalue" [innerHTML]="good?.lastPriceChanged | dateCustomFormat"></div> 
-    <!-- <div class="good-header">
+  </div>
+  <div class="good-minmaxpricevalue"><span>{{good?.minPrice}}</span> <span>&nbsp;/&nbsp;</span>
+    <span>{{good?.maxPrice}}</span></div>
+  <div class="good-clientprice">Your price</div>
+  <div class="good-clientpricevalue">{{good?.clientPrice}}</div>
+  <div class="good-lastcheck">Last check</div>
+  <div class="good-lastcheckvalue"
+       [innerHTML]="good?.lastCheck | dateCustomFormat"></div>
+  <div class="good-lastpricech">Last price changing</div>
+  <div class="good-lastpricechvalue"
+       [innerHTML]="good?.lastPriceChanged | dateCustomFormat"></div>
+  <!-- <div class="good-header">
       <h3>{{ good?.name }}</h3>
     </div>
     <div class="good-prices">
@@ -41,4 +46,4 @@
       <div>{{ good?.category }}</div>
       <div>{{ good?.brand }}</div>
     </div> -->
-  </div>
+</div>

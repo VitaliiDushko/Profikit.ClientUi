@@ -1,10 +1,12 @@
-<div [@fadeInOut] class="good-tall-card">
+<div [@fadeInOut]
+     class="good-tall-card">
     <div class="good-tcard-header">
         <span class="good-tcard-header-text">Product details</span>
         <div class="button-actions"><span>.</span><span>.</span><span>.</span></div>
     </div>
     <div class="image-container">
-        <img src="assets/images/smart_speaker.png" alt="image">
+        <img [src]="good()?.linkToImage"
+             alt="image">
     </div>
     <div class="brand-category">
         {{good()?.brand}}
@@ -12,36 +14,41 @@
     <div class="brand-category margin-top-10">
         {{good()?.category}}
     </div>
-    <div class="baloo2-semibold-16 color-dark-gray margin-top-10 margin-left-20 align-self-start" >
+    <div class="baloo2-semibold-16 color-dark-gray margin-top-10 margin-left-20 align-self-start">
         Your price
     </div>
     <div class="baloo2-semibold-32 color-red-orange margin-top-minus-10 margin-left-20 align-self-start">
         {{good()?.clientPrice}} $
     </div>
     <div class="min-max-average-price margin-left-20 margin-top-15">
-        <img src="assets/icons/speedometer.svg" alt="icon">
+        <img src="assets/icons/speedometer.svg"
+             alt="icon">
         <div class="baloo2-medium-16 color-dark-gray margin-left-8">
             Min / Max
         </div>
         <div class="baloo2-semibold-16">
-            <span class="color-regular-orange">{{good()?.minPrice}}</span><span class="min-max-price-delimiter"> / </span><span class="color-red-orange">{{good()?.maxPrice}}</span>
+            <span class="color-regular-orange">{{good()?.minPrice}}</span><span class="min-max-price-delimiter"> /
+            </span><span class="color-red-orange">{{good()?.maxPrice}}</span>
         </div>
     </div>
     <div class="min-max-average-price margin-left-20 margin-top-4">
-        <img src="assets/icons/compass.svg" alt="icon">
+        <img src="assets/icons/compass.svg"
+             alt="icon">
         <div class="baloo2-medium-16 color-dark-gray margin-left-8">Average</div>
         <div class="baloo2-semibold-16 color-regular-orange">{{good()?.averagePrice}}</div>
     </div>
     <div class="min-max-average-percentage margin-left-20 margin-top-25">
         <div class="min-max-average-percentage-column1">
-            <img src="assets/icons/graph.svg" alt="icon">
+            <img src="assets/icons/graph.svg"
+                 alt="icon">
         </div>
         <div class="min-max-average-percentage-column2">
             <div class="width-100pr">
                 <div class="min-max-average-percentage-cell border-right-grey baloo2-medium-16 color-regular-orange">
                     Min
                 </div>
-                <div class="min-max-average-percentage-cell-number baloo2-semibold-16 color-regular-orange margin-top-11">
+                <div
+                     class="min-max-average-percentage-cell-number baloo2-semibold-16 color-regular-orange margin-top-11">
                     {{good()?.minPriceDev}}%
                 </div>
             </div>
@@ -54,10 +61,11 @@
                 </div>
             </div>
             <div class="width-100pr margin-left-10">
-                <div class="min-max-average-percentage-cell baloo2-medium-16 color-light-scarlet"> 
+                <div class="min-max-average-percentage-cell baloo2-medium-16 color-light-scarlet">
                     Average
                 </div>
-                <div class="min-max-average-percentage-cell-number baloo2-semibold-16 color-light-scarlet margin-top-11">
+                <div
+                     class="min-max-average-percentage-cell-number baloo2-semibold-16 color-light-scarlet margin-top-11">
                     {{good()?.averagePriceDev}}%
                 </div>
             </div>

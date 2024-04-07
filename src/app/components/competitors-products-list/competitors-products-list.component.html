@@ -1,5 +1,6 @@
 <!-- Assuming 'data' is the array of objects you're iterating over -->
-<div style="height: 30px; width: calc(100% - 100px); display: flex; justify-content: end; align-items: end; margin-bottom: 5px;">
+<div
+     style="height: 30px; width: calc(100% - 100px); display: flex; justify-content: end; align-items: end; margin-bottom: 5px;">
   <!-- <div style="color: black;
   font-family: Baloo2-SemiBold;
   display: flex; align-items: center;
@@ -12,22 +13,32 @@
   <div class="table">
     <div class="table-header">
       <div class="header-item"></div>
-      <div class="header-item" (click)="sortData('position')">Position</div>
-      <div class="header-item" (click)="sortData('competitor')">Competitor</div>
-      <div class="header-item" (click)="sortData('price')">Price</div>
-      <div class="header-item" (click)="sortData('difference')">Difference</div>
-      <div class="header-item" (click)="sortData('lastUpdate')">Last Update</div>
-      <div class="header-item" (click)="sortData('freeDelivery')">Free Delivery</div>
+      <div class="header-item"
+           (click)="sortData('position')">Position</div>
+      <div class="header-item"
+           (click)="sortData('competitor')">Competitor</div>
+      <div class="header-item"
+           (click)="sortData('price')">Price</div>
+      <div class="header-item"
+           (click)="sortData('difference')">Difference</div>
+      <div class="header-item"
+           (click)="sortData('lastUpdate')">Last Update</div>
+      <div class="header-item"
+           (click)="sortData('freeDelivery')">Free Delivery</div>
       <div class="header-item">Actions</div>
     </div>
-  
-    <div class="table-row" *ngFor="let item of products(); let i = index;">
-      <div class="row-item row-item-left" [ngClass]="{'0': 'marker-light-green', '1': 'marker-light-yellow', '2': 'marker-light-red'}[i]">    
-        <img class="good-image" style="margin-left: 10px;" src="assets/images/smile_green.png" />
+
+    <div class="table-row"
+         *ngFor="let item of products(); let i = index;">
+      <div class="row-item row-item-left"
+           [ngClass]="{'0': 'marker-light-green', '1': 'marker-light-yellow', '2': 'marker-light-red'}[i]">
+        <img class="good-image"
+             style="margin-left: 10px;"
+             [src]="item.linkToIcon" />
       </div>
       <div class="row-item row-item-position">{{ item.position }}</div>
       <div class="row-item row-item-competitor-name">{{ item.competitorName }}</div>
-      <div class="row-item row-item-vertical"> 
+      <div class="row-item row-item-vertical">
         <div class="competitor-previous-price">
           {{ item.previousPrice | currency:'USD':'symbol':'1.2-2':'en-US' }}
         </div>
@@ -35,33 +46,40 @@
           {{ item.currentPrice | currency:'USD':'symbol':'1.2-2':'en-US' }}
         </div>
         <div class="last-changes">
-          {{  item.lastPriceChanged | dateDifference:item.lastCheck }}
+          {{ item.lastPriceChanged | dateDifference:item.lastCheck }}
         </div>
       </div>
       <div class="row-item row-item-vertical">
         <div class="price-difference">
-          <span class="price-difference-labels">You</span><span class="client-price-difference">{{ item.clientDifference }}%</span>
+          <span class="price-difference-labels">You</span><span class="client-price-difference">{{ item.clientDifference
+            }}%</span>
         </div>
         <div class="price-difference">
-          <span class="price-difference-labels">Average</span><span class="average-price-difference">{{ item.averageDifference }}%</span>
+          <span class="price-difference-labels">Average</span><span class="average-price-difference">{{
+            item.averageDifference }}%</span>
         </div>
       </div>
       <div class="row-item row-item-vertical">
-        <div class="price-last-check" [innerHTML]="item?.lastCheck | dateCustomFormat:false"></div>
-        <div class="price-last-changed" [innerHTML]="item?.lastPriceChanged | dateCustomFormat:false"></div>
+        <div class="price-last-check"
+             [innerHTML]="item?.lastCheck | dateCustomFormat:false"></div>
+        <div class="price-last-changed"
+             [innerHTML]="item?.lastPriceChanged | dateCustomFormat:false"></div>
       </div>
       <!-- <div class="row-item"></div>{{ item.lastCheck | dateCustomFormat }} / {{ item.lastPriceChanged | dateCustomFormat }}</div> -->
       <div class="row-item">
-        <img *ngIf="!item.isFreeDelivery" src="assets/images/check-mark.png" />
+        <img *ngIf="!item.isFreeDelivery"
+             src="assets/images/check-mark.png" />
         <!-- <span [class]="item.isFreeDelivery ? 'delivery-yes' : 'delivery-no'">{{item.isFreeDelivery ? 'v' : '-'}}</span> -->
       </div>
       <div class="row-item row-item-right">
         <!-- Placeholder for actions (e.g., buttons, menus) -->
-        <div class="button-actions"><span class="action-dot">.</span><span class="action-dot">.</span><span class="action-dot">.</span></div>
+        <div class="button-actions"><span class="action-dot">.</span><span class="action-dot">.</span><span
+                class="action-dot">.</span></div>
         <!-- <button (click)="performAction(item)">...</button> -->
       </div>
     </div>
   </div>
-  <good-card-tall [goodId]="id" class="good-tall-card"></good-card-tall>
+  <good-card-tall [goodId]="id"
+                  class="good-tall-card"></good-card-tall>
   <!-- to hide card <good-card-tall [@dumbParent] *ngIf="isCardVisible" [goodId]="id" class="good-tall-card"></good-card-tall> -->
 </div>
