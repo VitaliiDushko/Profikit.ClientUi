@@ -8,7 +8,7 @@ import { mapCompetitorsProducts, mapGoods } from './mapper.functions';
 import { CompetitorsProduct } from '../models/competitors-product.model';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class ProductsService {
   private urls: ProfikitUrls;
@@ -18,15 +18,22 @@ export class ProductsService {
   }
 
   getProducts(): Observable<Good[]> {
-    
-    return this.http.get(this.urls.getProducts).pipe(map(res => {
-      return mapGoods(res);
-    }));
+    return this.http.get(this.urls.getProducts).pipe(
+      map((res) => {
+        return mapGoods(res);
+      })
+    );
   }
 
-  getCompetitorsProductsList(productId: string): Observable<CompetitorsProduct[]> {
-    return this.http.get(`${this.urls.getCompetitorsProductsList}/${productId}`).pipe(map(res => {
-      return mapCompetitorsProducts(res);
-    }));
+  getCompetitorsProductsList(
+    productId: string
+  ): Observable<CompetitorsProduct[]> {
+    return this.http
+      .get(`${this.urls.getCompetitorsProductsList}/${productId}`)
+      .pipe(
+        map((res) => {
+          return mapCompetitorsProducts(res);
+        })
+      );
   }
 }
