@@ -3,7 +3,9 @@
     flex-direction: column;
     justify-content: start;
     align-items: center;
+    padding-left: 100px;
 }
+
 
 .goods-container {
     padding: 10px;
@@ -13,7 +15,19 @@
     width: 100%;
     column-gap: 20px;
     row-gap: 30px;
+    margin-left: -80px;
 }
+
+@media (max-width: 1750px) {
+    .goods-grid-layout {
+      padding-left: 0px;
+    }
+
+    .goods-container {
+        margin-left: -4px;
+    }
+}
+  
 
 .add-product-button {
     width: 161px;
