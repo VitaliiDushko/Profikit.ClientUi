@@ -10,7 +10,7 @@
     </div>
   </div>
   <div class="id-section">
-    ID 000000
+    {{email}}
   </div>
   <nav class="nav-menu">
     <ul>
@@ -46,7 +46,8 @@
       </li>
       <li>
         <div class="menu-block"><img src="assets/icons/logout_menuicon.svg"
-               alt="icon"><a href="/logout">Log out</a></div>
+               alt="icon"><a role="button"
+             (click)="logout()">Log out</a></div>
       </li>
     </ul>
   </nav>

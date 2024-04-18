@@ -1,13 +1,39 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { AuthService } from '../../auth/auth.service';
+import { KeycloakProfile } from 'keycloak-js';
 
 @Component({
   selector: 'sidebar',
   standalone: true,
   imports: [CommonModule],
   templateUrl: './sidebar.component.html',
-  styleUrl: './sidebar.component.scss'
+  styleUrl: './sidebar.component.scss',
 })
-export class SidebarComponent {
+export class SidebarComponent implements OnInit {
+  /**
+   *
+   */
 
+  private userProfile: KeycloakProfile | null = null;
+
+  email: string = '';
+
+  constructor(private readonly authService: AuthService) {}
+
+  async ngOnInit() {
+    this.userProfile = await this.authService.getUserProfile();
+    this.email = this.userProfile?.email || '';
+  }
+
+  logout() {
+    this.authService.logout();
+  }
+
+  async getUserProfile(): Promise<string | undefined> {
+    if (!this.userProfile) {
+      this.userProfile = await this.authService.loadUserProfile();
+    }
+    return this.userProfile?.email;
+  }
 }

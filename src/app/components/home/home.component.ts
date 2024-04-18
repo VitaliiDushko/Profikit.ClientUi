@@ -7,13 +7,21 @@ import { GoodCardComponent } from '../good-card/good-card.component';
 import { TestCompComponent } from '../test-comp/test-comp.component';
 import { GoodsGridComponent } from '../goods-grid/goods-grid.component';
 import { RouterOutlet } from '@angular/router';
+import { AuthService } from '../../auth/auth.service';
 
 @Component({
   selector: 'home',
   standalone: true,
-  imports: [SharedModule, SidebarComponent, GoodCardComponent, TestCompComponent, GoodsGridComponent, RouterOutlet],
+  imports: [
+    SharedModule,
+    SidebarComponent,
+    GoodCardComponent,
+    TestCompComponent,
+    GoodsGridComponent,
+    RouterOutlet,
+  ],
   templateUrl: './home.component.html',
-  styleUrl: './home.component.scss'
+  styleUrl: './home.component.scss',
 })
 export class HomeComponent {
   title = 'profikit-clientui';
@@ -21,25 +29,24 @@ export class HomeComponent {
   public isLoggedIn = false;
   public userProfile: KeycloakProfile | null = null;
 
-  constructor(private readonly keycloak: KeycloakService) {}
+  constructor(private readonly authService: AuthService) {}
 
   public async ngOnInit() {
-    this.isLoggedIn = await this.keycloak.isLoggedIn();
+    this.isLoggedIn = await this.authService.isLoggedIn();
 
     if (this.isLoggedIn) {
-      this.userProfile = await this.keycloak.loadUserProfile();
+      this.userProfile = await this.authService.getUserProfile();
     }
 
-    
-    var token = await this.keycloak.getToken();
+    var token = await this.authService.getToken();
     console.log(token);
   }
 
   public login() {
-    this.keycloak.login();
+    this.authService.login();
   }
 
   public logout() {
-    this.keycloak.logout();
+    this.authService.logout();
   }
 }
