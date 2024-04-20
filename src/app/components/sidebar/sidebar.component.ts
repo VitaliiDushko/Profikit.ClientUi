@@ -18,12 +18,17 @@ export class SidebarComponent implements OnInit {
   private userProfile: KeycloakProfile | null = null;
 
   email: string = '';
+  expanded = true;
 
   constructor(private readonly authService: AuthService) {}
 
   async ngOnInit() {
     this.userProfile = await this.authService.getUserProfile();
     this.email = this.userProfile?.email || '';
+  }
+
+  toogleSidebar(expanded: boolean) {
+    this.expanded = expanded;
   }
 
   logout() {

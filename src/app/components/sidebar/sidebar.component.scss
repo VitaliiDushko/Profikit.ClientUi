@@ -9,7 +9,7 @@
     top: 0;
     height: 100%;
     border-right: 1px solid #e7e7e7;
-    overflow-y: auto;
+    overflow: visible;
   }
 
   @media (max-width: 1750px) {
@@ -17,11 +17,26 @@
       width: 250px;
     }
   }
+
+  .separator-parent {
+    display: flex;
+  }
   
   .separator {
     border-bottom: 1px solid #e7e7e7;
+    width: 100%;
     margin-top: 20px !important;
     margin-bottom: 20px !important;
+  }
+
+  .collapse-icon {
+    margin-right: -14px;
+    cursor: pointer;
+    transition: transform 0.2s ease-in-out; /* Apply the transition effect */
+  }
+
+  .collapse-icon:hover {
+    transform: scale(1.1); /* Increase the size of the icon to 150% */
   }
   
   .logo-section {
@@ -99,4 +114,9 @@
   .nav-menu li:hover {
     background-color: #e7e7e7;
     cursor: pointer;
+  }
+
+  .nav-menu li.separator-parent:hover {
+    background-color: white;
+    cursor: default;
   }
