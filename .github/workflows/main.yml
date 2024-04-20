@@ -35,7 +35,7 @@ jobs:
         context: .
         file: ./Dockerfile
         push: true
-        tags: registry.dev.profikit.com/profikit-clientui:1.0.8
+        tags: registry.dev.profikit.com/profikit-clientui:1.0.9
 
     - name: Set up Kubectl
       run: |
