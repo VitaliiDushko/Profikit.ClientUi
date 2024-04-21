@@ -19,16 +19,22 @@ export class SidebarComponent implements OnInit {
 
   email: string = '';
   expanded = true;
-
+  firstPartOfEmail: string = '';
+  secondPartOfEmail: string = '';
   constructor(private readonly authService: AuthService) {}
 
   async ngOnInit() {
     this.userProfile = await this.authService.getUserProfile();
     this.email = this.userProfile?.email || '';
+    const temp = this.email.split('@');
+    if (temp?.length > 1) {
+      this.firstPartOfEmail = this.email.split('@')[0];
+      this.secondPartOfEmail = this.email.split('@')[1];
+    }
   }
 
-  toogleSidebar(expanded: boolean) {
-    this.expanded = expanded;
+  toogleSidebar() {
+    this.expanded = !this.expanded;
   }
 
   logout() {

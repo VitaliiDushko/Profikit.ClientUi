@@ -5,6 +5,7 @@
     width: 350px;
     padding-top: 25px;
     position: fixed;
+    transition: width 0.5s ease-in-out;
     left: 0;
     top: 0;
     height: 100%;
@@ -12,9 +13,16 @@
     overflow: visible;
   }
 
+.sidebar.collapsed {
+  width: 120px;
+}
+
   @media (max-width: 1750px) {
     .sidebar {
       width: 250px;
+    }
+    .id-section span.at-moved {
+      transform: translateX(-30px); /* Adjust as needed */
     }
   }
 
@@ -33,6 +41,14 @@
     margin-right: -14px;
     cursor: pointer;
     transition: transform 0.2s ease-in-out; /* Apply the transition effect */
+  }
+
+  .collapse-icon.collapsed {
+    transform: scaleX(-1);
+  }
+
+  .collapse-icon.collapsed:hover {
+    transform: scaleX(-1) scale(1.1);
   }
 
   .collapse-icon:hover {
@@ -58,13 +74,40 @@
     margin-bottom: 30px;
   }
 
+  .id-section span {
+    transform: translateX(0);
+    opacity: 1;
+    transition: transform 0.5s ease-in-out, opacity 0.5s ease-in-out;
+  }
+
+  .id-section span.at-moved {
+    //transform: translateX(-113px); /* Adjust as needed */
+  }
+
+  @media (max-width: 1750px) {
+    .id-section span.at-moved {
+      //transform: translateX(-63px); /* Adjust as needed */
+    }
+  }
+
+  .id-section span.hidden {
+    transform: translateX(-100%); /* Adjust as needed */
+    opacity: 0;
+  }
+
   .logo-text {
     font-family: 'Baloo2-ExtraBold';
     font-size: 32px;
     margin-left: 6px;
     color: $black-menu-items;
-// line-height: 50.37px;
-// text-align: left;
+    transform: translateX(0);
+    opacity: 1;
+    transition: transform 0.5s ease-in-out, opacity 0.5s ease-in-out;
+  }
+
+  .logo-text.hidden {
+    transform: translateX(-100%); /* Adjust as needed */
+    opacity: 0;
   }
 
   .logo-box {
@@ -76,7 +119,20 @@
     display: flex;
     justify-content: center; /* Horizontally center the image in the div */
     align-items: center; /* Vertically center the image in the div */
-}
+    transform: translateX(0);
+    opacity: 1;
+    transition: transform 0.5s ease-in-out, opacity 0.5s ease-in-out;
+  }
+
+  .logo-box.logo-moved {
+    transform: translateX(-45px); /* Adjust as needed */
+  }
+
+  @media (max-width: 1750px) {
+    .logo-box.logo-moved {
+      transform: translateX(60px); /* Adjust as needed */
+    }
+  }
 
   .logo-box img {
       width: 100%; /* Adjust if you want some padding around the logo */
@@ -99,9 +155,22 @@
     margin-left: 45px;
   }
 
-  .nav-menu li a {
-    display: block;
+  .menu-name {
     padding: 10px 10px;
+    transform: translateX(0);
+    opacity: 1;
+    transition: transform 0.5s ease-in-out, opacity 0.5s ease-in-out;
+  }
+
+  .menu-name.hidden {
+    transform: translateX(-100%); /* Adjust as needed */
+    opacity: 0;
+  }
+
+  .nav-menu li a.menu-anchor {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     color: $black-menu-items;
     font-family: 'Baloo2';
     font-size: 16px;
@@ -109,6 +178,7 @@
     line-height: 25.63px;
     text-align: left;
     text-decoration: none;
+    padding: 0;
   }
   
   .nav-menu li:hover {
