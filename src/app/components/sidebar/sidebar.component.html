@@ -4,7 +4,8 @@
   <div class="logo-section">
     <div class="logo-box"
          [class.logo-moved]="!expanded">
-      <img src="assets/icons/profikit_logo.svg"
+      <img style="width: 45px;"
+           src="assets/icons/profikit_logo.svg"
            alt="icon">
     </div>
     <div class="logo-text"
@@ -12,7 +13,8 @@
       PROFIKIT
     </div>
   </div>
-  <div class="id-section">
+  <div class="id-section"
+       [class.id-moved]="!expanded">
     <span [class.hidden]="!expanded">{{firstPartOfEmail}}</span>
     <span [class.at-moved]="!expanded">&#64;</span>
     <span [class.hidden]="!expanded">{{secondPartOfEmail}}</span>
