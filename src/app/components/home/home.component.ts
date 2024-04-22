@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { SharedModule } from '../../shared/shared.module';
 import { KeycloakProfile } from 'keycloak-js';
 import { KeycloakService } from 'keycloak-angular';
@@ -8,6 +8,8 @@ import { TestCompComponent } from '../test-comp/test-comp.component';
 import { GoodsGridComponent } from '../goods-grid/goods-grid.component';
 import { RouterOutlet } from '@angular/router';
 import { AuthService } from '../../auth/auth.service';
+import { PageInfoService } from '../../services/page-info.service';
+import { AppStateStore } from '../../store/app-state.store';
 
 @Component({
   selector: 'home',
@@ -24,12 +26,16 @@ import { AuthService } from '../../auth/auth.service';
   styleUrl: './home.component.scss',
 })
 export class HomeComponent {
-  title = 'profikit-clientui';
+  private readonly store = inject(AppStateStore);
+  title = this.store.title;
 
   public isLoggedIn = false;
   public userProfile: KeycloakProfile | null = null;
 
-  constructor(private readonly authService: AuthService) {}
+  constructor(
+    private readonly authService: AuthService,
+    private readonly pageInfoService: PageInfoService
+  ) {}
 
   public async ngOnInit() {
     this.isLoggedIn = await this.authService.isLoggedIn();

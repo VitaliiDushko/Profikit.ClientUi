@@ -20,8 +20,16 @@ export const routes: Routes = [
     component: HomeComponent,
     canActivate: [AuthGuard],
     children: [
-      { path: 'all', component: GoodsGridComponent },
-      { path: 'details/:id', component: CompetitorsProductsListComponent },
+      {
+        path: 'all',
+        component: GoodsGridComponent,
+        data: { title: 'Products' },
+      },
+      {
+        path: 'details/:id',
+        component: CompetitorsProductsListComponent,
+        data: { title: 'Products', id: ':id' },
+      },
       // more child routes...
     ],
   }, // Protect this route
@@ -30,30 +38,35 @@ export const routes: Routes = [
     component: HomeComponent,
     children: [{ path: '', component: CompetitorsComponent }],
     canActivate: [AuthGuard],
+    data: { title: 'Competitors' },
   },
   {
     path: 'analytics',
     component: HomeComponent,
     children: [{ path: '', component: AnalyticsComponent }],
     canActivate: [AuthGuard],
+    data: { title: 'Analytics' },
   },
   {
     path: 'categories-brands',
     component: HomeComponent,
     children: [{ path: '', component: CategoriesBrandsComponent }],
     canActivate: [AuthGuard],
+    data: { title: 'Categories and Brands' },
   },
   {
     path: 'achievements',
     component: HomeComponent,
     children: [{ path: '', component: AchievementsComponent }],
     canActivate: [AuthGuard],
+    data: { title: 'Achievements' },
   },
   {
     path: 'settings',
     component: HomeComponent,
     children: [{ path: '', component: SettingsComponent }],
     canActivate: [AuthGuard],
+    data: { title: 'Settings' },
   },
   { path: '', redirectTo: '/products/all', pathMatch: 'full' },
   { path: '**', redirectTo: '/products/all' },
