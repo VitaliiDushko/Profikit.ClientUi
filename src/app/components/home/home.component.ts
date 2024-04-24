@@ -10,11 +10,13 @@ import { RouterOutlet } from '@angular/router';
 import { AuthService } from '../../auth/auth.service';
 import { PageInfoService } from '../../services/page-info.service';
 import { AppStateStore } from '../../store/app-state.store';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'home',
   standalone: true,
   imports: [
+    CommonModule,
     SharedModule,
     SidebarComponent,
     GoodCardComponent,
@@ -28,7 +30,7 @@ import { AppStateStore } from '../../store/app-state.store';
 export class HomeComponent {
   private readonly store = inject(AppStateStore);
   title = this.store.title;
-
+  nextCheck = new Date();
   public isLoggedIn = false;
   public userProfile: KeycloakProfile | null = null;
 

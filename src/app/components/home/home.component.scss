@@ -1,15 +1,62 @@
-.content {
+  .content {
     margin-left: 350px;
     padding: 20px;
+    padding-left: 0;
+  }
+
+  @media (max-width: 1750px) {
+    .content {
+      margin-left: 240px;
+    }
   }
   
   .status-bar {
     color: #343434;
-    font-family: 'Baloo2';
-    font-weight: 800;
-    size: 24px;
+    font-family: "Baloo2-ExtraBold";
+    font-size: 22px;
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #e7e7e7;
+    padding-bottom: 30px;
   }
 
+  .bell-btn {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    border-radius: 10px;
+    background: #FFE7DC;
+    transition: filter 0.2s ease; 
+  }
+
+  .bell-icon {
+    margin-left: 6px;
+  }
+
+  .bell-dot {
+    position: relative;
+    top: -6px;
+    left: -8px;
+  }
+
+  .next-check-txt {
+    font-family: "Baloo2-SemiBold";
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    margin-right: 10px;
+  }
+
+  .bell-btn:hover {
+      filter: brightness(94%);
+  }
+
+  .bell-btn div {
+      display: flex;
+  }
 
   .products-search {
     // background-color: #fff;

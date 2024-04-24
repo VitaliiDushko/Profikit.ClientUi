@@ -1,6 +1,23 @@
 <sidebar></sidebar>
 <div class="content">
-  <div class="status-bar">{{title()}}</div>
+  <div class="status-bar">
+    <div style="margin-left: 20px;">{{title()}}</div>
+    <div style="display: flex;">
+      <div class="next-check-txt">Next check at {{ nextCheck | date: 'dd.MM.yyyy' }} | {{ nextCheck | date: 'HH:mm' }}
+      </div>
+      <a role="button"
+         class="bell-btn">
+        <div>
+          <img src="assets/icons/bell_icon.svg"
+               class="bell-icon"
+               alt="icon">
+          <img class="bell-dot"
+               src="assets/icons/funnel-circle.svg"
+               alt="icon">
+        </div>
+      </a>
+    </div>
+  </div>
   <div class="products-search">
     <router-outlet></router-outlet>
     <!-- <test-comp></test-comp> -->
