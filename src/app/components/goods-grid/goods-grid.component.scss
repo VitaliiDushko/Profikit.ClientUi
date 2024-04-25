@@ -17,10 +17,24 @@
 .goods-container {
     padding: 10px;
     display: grid;
-    justify-items: center;
     grid-template-columns: repeat(3, 1fr);
     width: 100%;
 }
+
+/* Align the first column's cards to the left */
+.goods-container > .goods-item:nth-child(3n+1) {
+    justify-self: start;
+  }
+  
+  /* Keep the second column's cards centered */
+  .goods-container > .goods-item:nth-child(3n+2) {
+    justify-self: center;
+  }
+  
+  /* Align the third column's cards to the right */
+  .goods-container > .goods-item:nth-child(3n+3) {
+    justify-self: end;
+  }
 
 @media (max-width: 1750px) {
     .goods-grid-layout {
