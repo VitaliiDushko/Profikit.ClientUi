@@ -1,7 +1,8 @@
 <sidebar></sidebar>
-<div class="content">
+<div class="content"
+     [class.menu-collapsed]="isMenuCollapsed()">
   <div class="status-bar">
-    <div style="margin-left: 30px;">{{title()}}</div>
+    <div style="margin-left: 20px;">{{title()}}</div>
     <div style="display: flex;">
       <div class="next-check-txt">Next check at {{ nextCheck | date: 'dd.MM.yyyy' }} | {{ nextCheck | date: 'HH:mm' }}
       </div>
