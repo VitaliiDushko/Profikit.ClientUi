@@ -20,8 +20,50 @@
     border-radius: 15px;
     gap: 1px;
     font-family: Baloo2;
-    width: 405px;
+    width: 440px;
     height: 215px;
+}
+
+@media (max-width: 1900px) {
+    .good-card { 
+       width: 420px; 
+    }
+}
+
+@media (max-width: 1825px) {
+    .good-card { 
+       width: 400px; 
+    }
+}
+
+@media (max-width: 1800px) {
+    .good-card { 
+       width: 390px; 
+    }
+}
+
+@media (max-width: 1675px) {
+    .good-card { 
+       width: 380px; 
+    }
+}
+
+@media (max-width: 1600px) {
+    .good-card { 
+       width: 350px; 
+    }
+}
+
+@media (max-width: 1510px) {
+    .good-card { 
+       width: 335px; 
+    }
+}
+
+@media (max-width: 1440px) {
+    .good-card { 
+       width: 325px; 
+    }
 }
 
 .good-title {
@@ -60,6 +102,12 @@
     max-width: 90px;
     font-size: 12px;
     margin-left: -5px;
+}
+
+@media (max-width: 1800px) {
+    .good-brand { 
+        margin-left: 8px;
+    }
 }
 
 .good-minmaxprice {
@@ -205,6 +253,7 @@
 .good-lastpricech {
     color: $dark-gray-background;
     font-size: 13px;
+    width: 250px;
     font-family: 'Baloo2-Medium';
     grid-area: lastpricech;
     // margin-top: 5px;

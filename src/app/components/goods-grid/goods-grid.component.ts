@@ -25,6 +25,7 @@ import { FormsModule } from '@angular/forms';
 import { debounceTime, distinctUntilChanged, map, tap } from 'rxjs';
 import { ModalService } from '../modal/modal.service';
 import { ModalAddProductComponent } from '../modal-add-product/modal-add-product.component';
+import { AppStateStore } from '../../store/app-state.store';
 
 @Component({
   selector: 'goods-grid',
@@ -46,10 +47,12 @@ import { ModalAddProductComponent } from '../modal-add-product/modal-add-product
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class GoodsGridComponent implements OnInit {
+  private readonly appStateStore = inject(AppStateStore);
   private readonly store = inject(GoodsStore);
   private readonly router = inject(Router);
   private readonly modalService = inject(ModalService);
   private goods = this.store.entities;
+  isMenuCollapsed = this.appStateStore.isMenuCollapsed;
   isCardsView = true;
   searchSig = signal<string>('');
   searchSigToObserve = toSignal(

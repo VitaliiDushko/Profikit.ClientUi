@@ -1,5 +1,6 @@
 <sidebar></sidebar>
-<div class="content">
+<div class="content"
+     [class.menu-collapsed]="isMenuCollapsed()">
   <div class="status-bar">
     <div style="margin-left: 20px;">{{title()}}</div>
     <div style="display: flex;">

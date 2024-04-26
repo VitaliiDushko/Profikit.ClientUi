@@ -30,6 +30,7 @@ import { CommonModule } from '@angular/common';
 export class HomeComponent {
   private readonly store = inject(AppStateStore);
   title = this.store.title;
+  isMenuCollapsed = this.store.isMenuCollapsed;
   nextCheck = new Date();
   public isLoggedIn = false;
   public userProfile: KeycloakProfile | null = null;

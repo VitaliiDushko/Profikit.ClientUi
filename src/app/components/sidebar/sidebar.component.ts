@@ -1,7 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { AuthService } from '../../auth/auth.service';
 import { KeycloakProfile } from 'keycloak-js';
+import { AppStateStore } from '../../store/app-state.store';
 
 @Component({
   selector: 'sidebar',
@@ -14,7 +15,7 @@ export class SidebarComponent implements OnInit {
   /**
    *
    */
-
+  private readonly store = inject(AppStateStore);
   private userProfile: KeycloakProfile | null = null;
 
   email: string = '';
@@ -35,6 +36,7 @@ export class SidebarComponent implements OnInit {
 
   toogleSidebar() {
     this.expanded = !this.expanded;
+    this.store.updateMenuState(!this.expanded);
   }
 
   logout() {
