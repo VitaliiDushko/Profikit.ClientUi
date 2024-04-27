@@ -1,100 +1,100 @@
 <!-- app.component.html -->
 <div class="sidebar"
      [class.collapsed]="!expanded">
-  <div class="logo-section">
-    <div class="logo-box"
-         [class.logo-moved]="!expanded">
-      <img style="width: 45px;"
-           src="assets/icons/profikit_logo.svg"
-           alt="icon">
-    </div>
-    <div class="logo-text"
-         [class.hidden]="!expanded">
-      PROFIKIT
-    </div>
-  </div>
-  <div class="id-section"
-       [class.id-moved]="!expanded">
-    <span [class.hidden]="!expanded">{{firstPartOfEmail}}</span>
-    <span [class.at-moved]="!expanded">&#64;</span>
-    <span [class.hidden]="!expanded">{{secondPartOfEmail}}</span>
-  </div>
-  <nav class="nav-menu">
-    <ul>
-      <li>
-        <div class="menu-block"><a class="menu-anchor"
-             href="/main-profile"><img src="assets/icons/main_profile_menuicon.svg"
-                 alt="icon">
-            <div class="menu-name"
-                 [class.hidden]="!expanded">Main Profile</div>
-          </a></div>
-      </li>
-      <li class="separator-parent">
-        <div class="separator"></div>
-        <img class="collapse-icon"
-             [class.collapsed]="!expanded"
-             src="assets/icons/collapse_menuicon.svg"
-             (click)="toogleSidebar()"
-             alt="icon">
-      </li>
-      <li>
-        <div class="menu-block"><a class="menu-anchor"
-             href="/analytics"><img src="assets/icons/analytics_menuicon.svg"
-                 alt="icon">
-            <div class="menu-name"
-                 [class.hidden]="!expanded">Analytics</div>
-          </a></div>
-      </li>
-      <li>
-        <div class="menu-block"><a class="menu-anchor"
-             href="/products"><img src="assets/icons/products_menuicon.svg"
-                 alt="icon">
-            <div class="menu-name"
-                 [class.hidden]="!expanded">Products</div>
-          </a></div>
-      </li>
-      <li>
-        <div class="menu-block"><a class="menu-anchor"
-             href="/competitors"><img src="assets/icons/competitors_menuicon.svg"
-                 alt="icon">
-            <div class="menu-name"
-                 [class.hidden]="!expanded">Competitors</div>
-          </a></div>
-      </li>
-      <li>
-        <div class="menu-block"><a class="menu-anchor"
-             href="/categories-brands"><img src="assets/icons/categories_brands_menuicon.svg"
-                 alt="icon">
-            <div class="menu-name"
-                 [class.hidden]="!expanded">Categories & Brands</div>
-          </a></div>
-      </li>
-      <li class="separator"></li>
-      <li>
-        <div class="menu-block"><a class="menu-anchor"
-             href="/achievements"><img src="assets/icons/achievements_menuicon.svg"
-                 alt="icon">
-            <div class="menu-name"
-                 [class.hidden]="!expanded">Achievements</div>
-          </a></div>
-      </li>
-      <li>
-        <div class="menu-block"><a class="menu-anchor"
-             href="/settings"><img src="assets/icons/settings_menuicon.svg"
-                 alt="icon">
-            <div class="menu-name"
-                 [class.hidden]="!expanded">Settings</div>
-          </a></div>
-      </li>
-      <li>
-        <div class="menu-block"><a class="menu-anchor"
-             role="button"
-             (click)="logout()"><img src="assets/icons/logout_menuicon.svg"
-                 alt="icon">
-            <div class="menu-name"
-                 [class.hidden]="!expanded">Log out</div>
-          </a></div>
-      </li>
-    </ul>
-  </nav>
+     <div class="logo-section">
+          <div class="logo-box"
+               [class.logo-moved]="!expanded">
+               <img style="width: 45px;"
+                    src="assets/icons/profikit_logo.svg"
+                    alt="icon">
+          </div>
+          <div class="logo-text"
+               [class.hidden]="!expanded">
+               PROFIKIT
+          </div>
+     </div>
+     <div class="id-section"
+          [class.id-moved]="!expanded">
+          <span [class.hidden]="!expanded">{{firstPartOfEmail}}</span>
+          <span [class.at-moved]="!expanded">&#64;</span>
+          <span [class.hidden]="!expanded">{{secondPartOfEmail}}</span>
+     </div>
+     <nav class="nav-menu">
+          <ul>
+               <li>
+                    <div class="menu-block"><a class="menu-anchor"
+                            href="/main-profile"><img src="assets/icons/main_profile_menuicon.svg"
+                                   alt="icon">
+                              <div class="menu-name"
+                                   [class.hidden]="!expanded">Main Profile</div>
+                         </a></div>
+               </li>
+               <li class="separator-parent">
+                    <div class="separator"></div>
+                    <img class="collapse-icon"
+                         [class.collapsed]="!expanded"
+                         src="assets/icons/collapse_menuicon.svg"
+                         (click)="toogleSidebar()"
+                         alt="icon">
+               </li>
+               <li>
+                    <div class="menu-block"><a class="menu-anchor"
+                            href="/analytics"><img src="assets/icons/analytics_menuicon.svg"
+                                   alt="icon">
+                              <div class="menu-name"
+                                   [class.hidden]="!expanded">Analytics</div>
+                         </a></div>
+               </li>
+               <li>
+                    <div class="menu-block"><a class="menu-anchor"
+                            href="/products"><img src="assets/icons/products_menuicon.svg"
+                                   alt="icon">
+                              <div class="menu-name"
+                                   [class.hidden]="!expanded">Products</div>
+                         </a></div>
+               </li>
+               <li>
+                    <div class="menu-block"><a class="menu-anchor"
+                            href="/competitors"><img src="assets/icons/competitors_menuicon.svg"
+                                   alt="icon">
+                              <div class="menu-name"
+                                   [class.hidden]="!expanded">Competitors</div>
+                         </a></div>
+               </li>
+               <li>
+                    <div class="menu-block"><a class="menu-anchor"
+                            href="/categories-brands"><img src="assets/icons/categories_brands_menuicon.svg"
+                                   alt="icon">
+                              <div class="menu-name"
+                                   [class.hidden]="!expanded">Categories & Brands</div>
+                         </a></div>
+               </li>
+               <li class="separator"></li>
+               <li>
+                    <div class="menu-block"><a class="menu-anchor"
+                            href="/achievements"><img src="assets/icons/achievements_menuicon.svg"
+                                   alt="icon">
+                              <div class="menu-name"
+                                   [class.hidden]="!expanded">Achievements</div>
+                         </a></div>
+               </li>
+               <li>
+                    <div class="menu-block"><a class="menu-anchor"
+                            href="/settings"><img src="assets/icons/settings_menuicon.svg"
+                                   alt="icon">
+                              <div class="menu-name"
+                                   [class.hidden]="!expanded">Settings</div>
+                         </a></div>
+               </li>
+               <li>
+                    <div class="menu-block"><a class="menu-anchor"
+                            role="button"
+                            (click)="logout()"><img src="assets/icons/logout_menuicon.svg"
+                                   alt="icon">
+                              <div class="menu-name"
+                                   [class.hidden]="!expanded">Log out</div>
+                         </a></div>
+               </li>
+          </ul>
+     </nav>
 </div>

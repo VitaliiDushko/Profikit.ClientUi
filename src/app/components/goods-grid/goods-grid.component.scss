@@ -1,318 +1,429 @@
 .goods-grid-layout {
-    display: flex;
-    flex-direction: column;
-    justify-content: start;
-    align-items: center;
-    margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  align-items: center;
+  margin-top: 10px;
 }
 
 .btn-panel {
-    display: flex;
-    justify-content: space-between;
-    width: 100%;
-    margin-top: 10px;
-    margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 10px;
+  margin-bottom: 10px;
 }
 
 .goods-container {
-    padding: 10px;
-    margin-left: 20px;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    width: calc(100% - 20px);
-}
-
-/* Align the first column's cards to the left */
-.goods-container > .goods-item:nth-child(3n+1) {
-    justify-self: start;
-  }
-  
-  /* Keep the second column's cards centered */
-  .goods-container > .goods-item:nth-child(3n+2) {
-    justify-self: center;
-  }
-  
-  /* Align the third column's cards to the right */
-  .goods-container > .goods-item:nth-child(3n+3) {
-    justify-self: end;
-  }
-
-@media (max-width: 1750px) {
-    .goods-grid-layout {
-      padding-left: 0px;
-    }
-}
-  
-
-.add-product-button {
-    width: 161px;
-    height: 40px;
-    border-radius: 10px;
-    background: #FFE7DC;
-    display: flex;
-    justify-content: start;
-    align-items: center;
-    margin-left: 15px;
-    //align-self: flex-end;
-    cursor: pointer;
-    transition: filter 0.2s ease; 
-}
-
-.add-product-button:hover {
-    filter: brightness(94%);
-}
-
-.add-product-button-text {
-    color: #F04E04;
-    font-family: "Baloo2";
-    font-size: 16px;
-    font-style: normal;
-    font-weight: 600;
-    line-height: normal;
-    margin-left: 24px;
-    margin-right: 9px;
-}
-
-.add-product-button-icon {
-    display: flex;
+  padding: 10px;
+  margin-left: 20px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  width: calc(100% - 20px);
 }
 
 .goods-item {
-    cursor: pointer;
-    margin-bottom: 20px;
-    // width: max-content;
-    // display: flex;
-    // justify-self: center;
+  cursor: pointer;
+  margin-bottom: 20px;
+  transition: margin-left 0.5s ease-in-out;
+  transition: margin-right 0.5s ease-in-out;
+  // width: 350px;
+  // display: flex;
+  // justify-content: center;
+}
+
+.goods-item.collapsed {
+  transition: margin-left 0.5s ease-in-out;
+  transition: margin-right 0.5s ease-in-out;
+}
+
+@media (min-width: 1901px) {
+  .goods-container > .goods-item:nth-child(4n + 1) {
+    justify-self: start;
+  }
+
+  /* Center the second column's cards */
+  .goods-container > .goods-item:nth-child(4n + 2) {
+    /* Center both second and third columns */
+    justify-self: center;
+    margin-right: 4px;
+  }
+  .goods-container > .goods-item:nth-child(4n + 3) {
+    /* Center both second and third columns */
+    justify-self: center;
+    margin-left: 4px;
+  }
+
+  /* Align the fourth column's cards to the right */
+  .goods-container > .goods-item:nth-child(4n + 4) {
+    justify-self: end;
+  }
+
+  /* Center the second column's cards */
+  .goods-container > .goods-item.collapsed:nth-child(4n + 2) {
+    /* Center both second and third columns */
+    justify-self: center;
+    margin-right: 8px;
+  }
+  .goods-container > .goods-item.collapsed:nth-child(4n + 3) {
+    /* Center both second and third columns */
+    justify-self: center;
+    margin-left: 8px;
+  }
+}
+
+@media (max-width: 1900px) {
+  .goods-container {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .goods-container.collapsed {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  /* Align the first column's cards to the left */
+  .goods-container > .goods-item:nth-child(3n + 1) {
+    justify-self: start;
+  }
+
+  /* Keep the second column's cards centered */
+  .goods-container > .goods-item:nth-child(3n + 2) {
+    justify-self: center;
+  }
+
+  /* Align the third column's cards to the right */
+  .goods-container > .goods-item:nth-child(3n + 3) {
+    justify-self: end;
+  }
+
+  .goods-container > .goods-item.collapsed:nth-child(4n + 1) {
+    justify-self: start;
+  }
+
+  /* Center the second column's cards */
+  .goods-container > .goods-item.collapsed:nth-child(4n + 2) {
+    /* Center both second and third columns */
+    justify-self: center;
+    margin-right: 8px;
+  }
+  .goods-container > .goods-item.collapsed:nth-child(4n + 3) {
+    /* Center both second and third columns */
+    justify-self: center;
+    margin-left: 8px;
+  }
+
+  /* Align the fourth column's cards to the right */
+  .goods-container > .goods-item.collapsed:nth-child(4n + 4) {
+    justify-self: end;
+  }
+}
+
+@media (max-width: 1870px) {
+  .goods-container > .goods-item.collapsed:nth-child(4n + 2) {
+    /* Center both second and third columns */
+    justify-self: center;
+    margin-right: 3px;
+  }
+  .goods-container > .goods-item.collapsed:nth-child(4n + 3) {
+    /* Center both second and third columns */
+    justify-self: center;
+    margin-left: 3px;
+  }
+}
+
+@media (max-width: 1790px) {
+  .goods-container.collapsed {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .goods-container > .goods-item.collapsed:nth-child(3n + 1) {
+    justify-self: start;
+  }
+
+  /* Keep the second column's cards centered */
+  .goods-container > .goods-item.collapsed:nth-child(3n + 2) {
+    justify-self: center;
+  }
+
+  /* Align the third column's cards to the right */
+  .goods-container > .goods-item.collapsed:nth-child(3n + 3) {
+    justify-self: end;
+  }
+}
+
+@media (max-width: 1750px) {
+  .goods-grid-layout {
+    padding-left: 0px;
+  }
+}
+
+@media (max-width: 1700px) {
+  .good-card.collapsed {
+    width: 335px;
+  }
+}
+
+.add-product-button {
+  width: 161px;
+  height: 40px;
+  border-radius: 10px;
+  background: #ffe7dc;
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  margin-left: 15px;
+  //align-self: flex-end;
+  cursor: pointer;
+  transition: filter 0.2s ease;
+}
+
+.add-product-button:hover {
+  filter: brightness(94%);
+}
+
+.add-product-button-text {
+  color: #f04e04;
+  font-family: "Baloo2";
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+  margin-left: 24px;
+  margin-right: 9px;
+}
+
+.add-product-button-icon {
+  display: flex;
 }
 
 .search-view-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    align-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  align-self: stretch;
 }
 
 .buttons-and-search {
-    display: flex;
-    justify-content: start;
-    width: 447px;
-    margin-left: 20px;
+  display: flex;
+  justify-content: start;
+  width: 447px;
+  margin-left: 20px;
 }
 
 .buttons-and-search.row-view {
-    width: 100%;
-    min-width: 447px;
+  width: 100%;
+  min-width: 447px;
 }
 
 .filtering-sorting-btn {
-    width: 40px;
-    height: 40px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    cursor: pointer;
-    border-radius: 10px;
-    background: #FFE7DC;
-    transition: filter 0.2s ease; 
+  width: 40px;
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  border-radius: 10px;
+  background: #ffe7dc;
+  transition: filter 0.2s ease;
 }
 
 .filtering-sorting-btn:hover {
-    filter: brightness(94%);
+  filter: brightness(94%);
 }
 
 .filtering-sorting-btn div {
-    display: flex;
+  display: flex;
 }
 
 .view-switcher {
-    display: flex;
-    justify-content: end;
+  display: flex;
+  justify-content: end;
 }
 
 .view-switcher-list.view-switcher-selected {
-    background: #A7A7A7;
+  background: #a7a7a7;
 }
 
 .view-switcher-cards.view-switcher-selected {
-    background: #A7A7A7;
+  background: #a7a7a7;
 }
 
 .view-switcher-list {
-    width: 62px;
-    height: 40px;
-    border-radius: 10px 0px 0px 10px;
-    background: #F5F5F5;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    cursor: pointer;
-    transition: filter 0.2s ease; 
+  width: 62px;
+  height: 40px;
+  border-radius: 10px 0px 0px 10px;
+  background: #f5f5f5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: filter 0.2s ease;
 }
 
 .view-switcher-list div {
-    display: flex;
+  display: flex;
 }
 
 .view-switcher-cards {
-    width: 62px;
-    height: 40px;
-    border-radius: 0px 10px 10px 0px;
-    background: #F5F5F5;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    cursor: pointer;
-    transition: filter 0.2s ease; 
+  width: 62px;
+  height: 40px;
+  border-radius: 0px 10px 10px 0px;
+  background: #f5f5f5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: filter 0.2s ease;
 }
 
 .view-switcher-cards div {
-    display: flex;
+  display: flex;
 }
 
 .view-switcher-cards:hover {
-    filter: brightness(94%);
+  filter: brightness(94%);
 }
 
 .view-switcher-list:hover {
-    filter: brightness(94%);
+  filter: brightness(94%);
 }
 
 .search-box-icon {
-    z-index: 101;
-    position: relative;
-    left: 30px;
-    top: 5px;
+  z-index: 101;
+  position: relative;
+  left: 30px;
+  top: 5px;
 }
 
 .search-box {
-    width: 232px;
-    height: 40px;
-    border-radius: 10px;
-    border: none;
-    background: #F5F5F5;
-    padding: 0;
-    padding-left: 40px;
-    padding-right: 10px;
+  width: 232px;
+  height: 40px;
+  border-radius: 10px;
+  border: none;
+  background: #f5f5f5;
+  padding: 0;
+  padding-left: 40px;
+  padding-right: 10px;
 
-    color: black;
-    font-family: Baloo2;
-    font-size: 16px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: normal;
-    transition: filter 0.2s ease; 
+  color: black;
+  font-family: Baloo2;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  transition: filter 0.2s ease;
 }
 
 input.search-box:hover {
-    filter: brightness(94%);
+  filter: brightness(94%);
 }
 
 input.search-box:focus {
-    //outline: none; /* This removes the outline */
-    outline-color: #A7A7A7;
-    //border: 1px solid #4CAF50; /* You can define a custom border */
-    // box-shadow: 0 0 5px #4CAF50; /* Optional: Add a glow effect */
+  //outline: none; /* This removes the outline */
+  outline-color: #a7a7a7;
+  //border: 1px solid #4CAF50; /* You can define a custom border */
+  // box-shadow: 0 0 5px #4CAF50; /* Optional: Add a glow effect */
 }
 
 .search-box::placeholder {
-    color: #7F736E;
-    font-family: Baloo2;
-    font-size: 16px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: normal;
+  color: #7f736e;
+  font-family: Baloo2;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
 }
 
 .row-captions-container {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 13px;
-    margin-top:10px;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 13px;
+  margin-top: 10px;
 }
 
 .row-captions {
-    display: flex;
-    justify-content: center;
-    color: #7A7A7A;
-    font-family: "Baloo2";
-    font-size: 14px;
-    font-style: normal;
-    font-weight: 600;
-    line-height: normal;
+  display: flex;
+  justify-content: center;
+  color: #7a7a7a;
+  font-family: "Baloo2";
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
 }
 
 .row-captions-empty {
-    min-width: 35px;
-    margin-left: 22px;
+  min-width: 35px;
+  margin-left: 22px;
 }
 
 .row-captions-name {
-    margin-left: 5px;
-    margin-right: 10px;
-    min-width: calc(13vw);
-    max-width: calc(13vw);
+  margin-left: 5px;
+  margin-right: 10px;
+  min-width: calc(13vw);
+  max-width: calc(13vw);
 }
 
 .row-captions-category-brand {
-    min-width: calc(8vw);
-    max-width: calc(8vw);
+  min-width: calc(8vw);
+  max-width: calc(8vw);
 }
 
 .row-captions.row-captions-category-brand {
-    justify-content: start;
+  justify-content: start;
 }
 
 .row-captions-category-brand div {
-    min-width: 90px;
-    max-width: 90px;
-    padding: 0px 8px;
-    display: flex;
-    justify-content: center;
+  min-width: 90px;
+  max-width: 90px;
+  padding: 0px 8px;
+  display: flex;
+  justify-content: center;
 }
 
 .row-captions-brand {
-    min-width: calc(8vw);
-    max-width: calc(8vw);
+  min-width: calc(8vw);
+  max-width: calc(8vw);
 }
 
 .row-captions-position {
-    min-width: calc(8vw);
-    max-width: calc(8vw);
-    margin-right: 10px;
+  min-width: calc(8vw);
+  max-width: calc(8vw);
+  margin-right: 10px;
 }
 
 .row-captions-min-max {
-    min-width: calc(8vw);
-    max-width: calc(8vw);
+  min-width: calc(8vw);
+  max-width: calc(8vw);
 }
 
 .row-captions-your-price {
-    min-width: calc(8vw);
-    max-width: calc(8vw);
+  min-width: calc(8vw);
+  max-width: calc(8vw);
 }
 
 .row-captions-last-price-changes {
-    min-width: calc(8vw);
-    max-width: calc(8vw);
+  min-width: calc(8vw);
+  max-width: calc(8vw);
 }
 
 .row-captions-last-check {
-    min-width: calc(8vw);
-    max-width: calc(8vw);
+  min-width: calc(8vw);
+  max-width: calc(8vw);
 }
 
 .row-captions-actions {
-    min-width: 50px;
-    margin-right: 10px;
-    margin-left: 10px;
-    justify-content: end;
+  min-width: 50px;
+  margin-right: 10px;
+  margin-left: 10px;
+  justify-content: end;
 }
 
 .sort-search-bar-grid {
-    margin-bottom: 10px;
+  margin-bottom: 10px;
 }
 
 .sort-search-bar-rows {
-    margin-bottom: 10px;
-    margin-left: 20px;
+  margin-bottom: 10px;
+  margin-left: 20px;
 }

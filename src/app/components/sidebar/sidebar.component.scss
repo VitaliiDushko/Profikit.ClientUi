@@ -2,7 +2,7 @@
 @import '../../../shared.scss';
 
 .sidebar {
-    width: 350px;
+    width: 290px;
     padding-top: 25px;
     position: fixed;
     transition: width 0.5s ease-in-out;
@@ -14,7 +14,7 @@
   }
 
 .sidebar.collapsed {
-  width: 120px;
+  width: 105px;
 }
 
   @media (max-width: 1750px) {
@@ -139,7 +139,7 @@
 
   .menu-block {
     display: flex;
-    margin-left: 45px;
+    margin-left: 40px;
   }
 
   .menu-name {

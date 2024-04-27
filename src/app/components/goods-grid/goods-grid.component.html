@@ -64,8 +64,10 @@
     </div>
     <div [@fadeInOut]
          class="goods-container"
+         [class.collapsed]="isMenuCollapsed()"
          *ngIf="isCardsView">
         <div class="goods-item"
+             [class.collapsed]="isMenuCollapsed()"
              *ngFor="let good of filteredGoods()"
              (click)="onCardClick(good)">
             <good-card [good]="good"></good-card>
