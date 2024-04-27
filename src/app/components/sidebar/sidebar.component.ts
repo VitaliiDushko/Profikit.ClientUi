@@ -19,7 +19,7 @@ export class SidebarComponent implements OnInit {
   private userProfile: KeycloakProfile | null = null;
 
   email: string = '';
-  expanded = true;
+  isMenuCollapsed = this.store.isMenuCollapsed;
   firstPartOfEmail: string = '';
   secondPartOfEmail: string = '';
   constructor(private readonly authService: AuthService) {}
@@ -35,8 +35,7 @@ export class SidebarComponent implements OnInit {
   }
 
   toogleSidebar() {
-    this.expanded = !this.expanded;
-    this.store.updateMenuState(!this.expanded);
+    this.store.updateMenuState(!this.isMenuCollapsed());
   }
 
   logout() {

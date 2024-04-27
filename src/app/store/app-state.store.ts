@@ -6,6 +6,8 @@ import {
   withState,
 } from '@ngrx/signals';
 
+export const ProfikitAppState = 'ProfikitAppState';
+
 export type AppState = {
   title: string;
   currentPagePath: string;
@@ -29,11 +31,33 @@ export const AppStateStore = signalStore(
         currentPagePath: currentPagePath,
       }));
     },
-    updateMenuState(isCollapsed: boolean): void {
-      patchState(store, (state) => ({
-        ...state,
-        isMenuCollapsed: isCollapsed,
-      }));
+    updateAppState(appState: AppState): void {
+      patchState(store, (state) => {
+        return {
+          ...appState,
+        };
+      });
     },
-  }))
+    updateMenuState(isCollapsed: boolean): void {
+      patchState(store, (state) => {
+        const newState = {
+          ...state,
+          isMenuCollapsed: isCollapsed,
+        };
+        localStorage.setItem(ProfikitAppState, JSON.stringify(newState));
+        return newState;
+      });
+    },
+  })),
+  withHooks({
+    onInit: (store) => {
+      try {
+        const appStateStr = localStorage.getItem(ProfikitAppState);
+        if (appStateStr) {
+          const appState = JSON.parse(appStateStr);
+          store.updateAppState(appState);
+        }
+      } catch (e) {}
+    },
+  })
 );

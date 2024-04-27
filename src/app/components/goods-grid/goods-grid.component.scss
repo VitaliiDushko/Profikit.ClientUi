@@ -38,42 +38,43 @@
 }
 
 @media (min-width: 1901px) {
-  .goods-container > .goods-item:nth-child(4n + 1) {
+  .goods-container.expanded.cols4 > .goods-item:nth-child(4n + 1) {
     justify-self: start;
   }
 
-  /* Center the second column's cards */
-  .goods-container > .goods-item:nth-child(4n + 2) {
-    /* Center both second and third columns */
+  .goods-container.expanded.cols4 > .goods-item:nth-child(4n + 2) {
     justify-self: center;
     margin-right: 4px;
   }
-  .goods-container > .goods-item:nth-child(4n + 3) {
-    /* Center both second and third columns */
+  .goods-container.expanded.cols4 > .goods-item:nth-child(4n + 3) {
     justify-self: center;
     margin-left: 4px;
   }
 
-  /* Align the fourth column's cards to the right */
-  .goods-container > .goods-item:nth-child(4n + 4) {
+  .goods-container.expanded.cols4 > .goods-item:nth-child(4n + 4) {
     justify-self: end;
   }
 
-  /* Center the second column's cards */
-  .goods-container > .goods-item.collapsed:nth-child(4n + 2) {
-    /* Center both second and third columns */
-    justify-self: center;
-    margin-right: 8px;
+  .goods-container.collapsed.cols4 > .goods-item.collapsed:nth-child(4n + 1) {
+    justify-self: start;
   }
-  .goods-container > .goods-item.collapsed:nth-child(4n + 3) {
-    /* Center both second and third columns */
+
+  .goods-container.collapsed.cols4 > .goods-item.collapsed:nth-child(4n + 2) {
     justify-self: center;
-    margin-left: 8px;
+    margin-right: 4px;
+  }
+  .goods-container.collapsed.cols4 > .goods-item.collapsed:nth-child(4n + 3) {
+    justify-self: center;
+    margin-left: 4px;
+  }
+
+  .goods-container.collapsed.cols4 > .goods-item.collapsed:nth-child(4n + 4) {
+    justify-self: end;
   }
 }
 
 @media (max-width: 1900px) {
-  .goods-container {
+  .goods-container.expanded {
     grid-template-columns: repeat(3, 1fr);
   }
 
@@ -81,51 +82,42 @@
     grid-template-columns: repeat(4, 1fr);
   }
 
-  /* Align the first column's cards to the left */
-  .goods-container > .goods-item:nth-child(3n + 1) {
+  .goods-container.expanded.cols3 > .goods-item:nth-child(3n + 1) {
     justify-self: start;
   }
 
-  /* Keep the second column's cards centered */
-  .goods-container > .goods-item:nth-child(3n + 2) {
+  .goods-container.expanded.cols3 > .goods-item:nth-child(3n + 2) {
     justify-self: center;
   }
 
-  /* Align the third column's cards to the right */
-  .goods-container > .goods-item:nth-child(3n + 3) {
+  .goods-container.expanded.cols3 > .goods-item:nth-child(3n + 3) {
     justify-self: end;
   }
 
-  .goods-container > .goods-item.collapsed:nth-child(4n + 1) {
+  .goods-container.collapsed.cols4 > .goods-item.collapsed:nth-child(4n + 1) {
     justify-self: start;
   }
 
-  /* Center the second column's cards */
-  .goods-container > .goods-item.collapsed:nth-child(4n + 2) {
-    /* Center both second and third columns */
+  .goods-container.collapsed.cols4 > .goods-item.collapsed:nth-child(4n + 2) {
     justify-self: center;
     margin-right: 8px;
   }
-  .goods-container > .goods-item.collapsed:nth-child(4n + 3) {
-    /* Center both second and third columns */
+  .goods-container.collapsed.cols4 > .goods-item.collapsed:nth-child(4n + 3) {
     justify-self: center;
     margin-left: 8px;
   }
 
-  /* Align the fourth column's cards to the right */
-  .goods-container > .goods-item.collapsed:nth-child(4n + 4) {
+  .goods-container.collapsed.cols4 > .goods-item.collapsed:nth-child(4n + 4) {
     justify-self: end;
   }
 }
 
 @media (max-width: 1870px) {
-  .goods-container > .goods-item.collapsed:nth-child(4n + 2) {
-    /* Center both second and third columns */
+  .goods-container.collapsed.cols4 > .goods-item.collapsed:nth-child(4n + 2) {
     justify-self: center;
     margin-right: 3px;
   }
-  .goods-container > .goods-item.collapsed:nth-child(4n + 3) {
-    /* Center both second and third columns */
+  .goods-container.collapsed.cols4 > .goods-item.collapsed:nth-child(4n + 3) {
     justify-self: center;
     margin-left: 3px;
   }
@@ -136,17 +128,17 @@
     grid-template-columns: repeat(3, 1fr);
   }
 
-  .goods-container > .goods-item.collapsed:nth-child(3n + 1) {
+  .goods-container.collapsed.cols3 > .goods-item.collapsed:nth-child(3n + 1) {
     justify-self: start;
   }
 
   /* Keep the second column's cards centered */
-  .goods-container > .goods-item.collapsed:nth-child(3n + 2) {
+  .goods-container.collapsed.cols3 > .goods-item.collapsed:nth-child(3n + 2) {
     justify-self: center;
   }
 
   /* Align the third column's cards to the right */
-  .goods-container > .goods-item.collapsed:nth-child(3n + 3) {
+  .goods-container.collapsed.cols3 > .goods-item.collapsed:nth-child(3n + 3) {
     justify-self: end;
   }
 }

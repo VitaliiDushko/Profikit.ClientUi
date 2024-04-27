@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  HostListener,
   OnInit,
   computed,
   inject,
@@ -52,6 +53,7 @@ export class GoodsGridComponent implements OnInit {
   private readonly router = inject(Router);
   private readonly modalService = inject(ModalService);
   private goods = this.store.entities;
+  screenWidth: number = 0;
   isMenuCollapsed = this.appStateStore.isMenuCollapsed;
   isCardsView = true;
   searchSig = signal<string>('');
@@ -61,6 +63,15 @@ export class GoodsGridComponent implements OnInit {
       distinctUntilChanged()
     )
   );
+
+  constructor() {
+    this.onResize();
+  }
+
+  @HostListener('window:resize')
+  onResize() {
+    this.screenWidth = window.innerWidth;
+  }
 
   filteredGoods = computed(() => {
     const searchValue = this.searchSigToObserve()?.toLowerCase() || '';
@@ -74,6 +85,17 @@ export class GoodsGridComponent implements OnInit {
   onCardClick(good: Good) {
     this.router.navigate(['/products/details', good.id]);
     // this.router.navigate(['/destination-page', { data: good }]);
+  }
+
+  getThreeOrFourColsClass() {
+    const menuCollapsed = this.isMenuCollapsed();
+    if (this.screenWidth > 1900) {
+      return 'cols4';
+    } else if (menuCollapsed && this.screenWidth > 1790) {
+      return 'cols4';
+    } else {
+      return 'cols3';
+    }
   }
 
   switchViewToCards(cardViewRequested: boolean) {
