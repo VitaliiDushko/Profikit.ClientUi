@@ -103,22 +103,22 @@ export class GoodsGridComponent implements OnInit {
   }
 
   openAddProductModal() {
-    this.modalService.open(ModalAddProductComponent, {
-      animations: {
-        modal: {
-          enter: 'enter-scaling 0.3s ease-out',
-          leave: 'fade-out 0.1s forwards',
-        },
-        overlay: {
-          enter: 'fade-in 1s',
-          leave: 'fade-out 0.3s forwards',
-        },
-      },
-      size: {
-        width: '60vw',
-        height: '70vh',
-      },
-    });
+    // this.modalService.open(ModalAddProductComponent, { //TO DO
+    //   animations: {
+    //     modal: {
+    //       enter: 'enter-scaling 0.3s ease-out',
+    //       leave: 'fade-out 0.1s forwards',
+    //     },
+    //     overlay: {
+    //       enter: 'fade-in 1s',
+    //       leave: 'fade-out 0.3s forwards',
+    //     },
+    //   },
+    //   size: {
+    //     width: '60vw',
+    //     height: '70vh',
+    //   },
+    // });
   }
 
   // openModalTemplate(view: TemplateRef<Element>) {

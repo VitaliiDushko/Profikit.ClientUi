@@ -1,14 +1,4 @@
-export interface Options {
-  animations?: {
-    modal?: {
-      enter?: string;
-      leave?: string;
-    };
-    overlay?: {
-      enter?: string;
-      leave?: string;
-    };
-  };
+export interface ModalOptions {
   size?: {
     minWidth?: string;
     width?: string;
@@ -17,4 +7,8 @@ export interface Options {
     height?: string;
     maxHeight?: string;
   };
+  bodySize?: {
+    minHeight?: string;
+  };
+  noCloseOnBackgroundClick?: boolean;
 }

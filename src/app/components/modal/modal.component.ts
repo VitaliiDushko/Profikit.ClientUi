@@ -2,150 +2,123 @@ import {
   Component,
   ElementRef,
   ViewChild,
-  AfterViewInit,
   HostListener,
+  ViewContainerRef,
+  Type,
+  OnInit,
+  ComponentRef,
+  Renderer2,
 } from '@angular/core';
+import { ModalOptions } from './modal-options';
+import { IModal } from './modal-data.interface';
 import { CommonModule } from '@angular/common';
-import { ModalService } from './modal.service';
-import { Options } from './modal-options';
-import { Observable, fromEvent, zip } from 'rxjs';
 
 @Component({
-  selector: 'app-modal',
+  selector: 'modal',
   templateUrl: './modal.component.html',
   styleUrls: ['./modal.component.scss'],
   imports: [CommonModule],
   standalone: true,
 })
-export class ModalComponent implements AfterViewInit {
+export class ModalComponent implements OnInit {
   @ViewChild('modal') modal!: ElementRef<HTMLDivElement>;
-  @ViewChild('overlay') overlay!: ElementRef<HTMLDivElement>;
-  options!: Options | undefined;
-  modalAnimationEnd!: Observable<Event>;
-  modalLeaveAnimation!: string;
-  overlayLeaveAnimation!: string;
-  overlayAnimationEnd!: Observable<Event>;
-  modalLeaveTiming!: number;
-  overlayLeaveTiming!: number;
+  @ViewChild('contentPlaceholder', { read: ViewContainerRef })
+  contentPlaceholder!: ViewContainerRef;
+  childModal!: ComponentRef<any> | undefined;
+  options: ModalOptions | undefined;
+  initialBodyMinHeight: string | undefined;
+  processResult: ((data: any) => void) | undefined = undefined;
+  isOpen = false;
 
-  constructor(
-    private modalService: ModalService,
-    private element: ElementRef
-  ) {}
+  constructor(private renderer: Renderer2, private element: ElementRef) {}
+
+  ngOnInit() {
+    this.element.nativeElement.addEventListener('click', (el: any) => {
+      if (
+        !this.options?.noCloseOnBackgroundClick &&
+        el.target.className === 'modal'
+      ) {
+        this.close();
+      }
+    });
+  }
+
+  setContent<C>(
+    component: Type<C>,
+    options?: ModalOptions,
+    data?: any,
+    processResult?: (data: any) => void
+  ) {
+    this.options = options;
+    this.processResult = processResult;
+    this.insertDialogComponentAndSetup(component, data);
+    this.addOptions();
+    this.isOpen = true;
+  }
 
   @HostListener('document:keydown.escape')
   onEscape() {
-    this.modalService.close();
+    this.close();
   }
 
-  onClose() {
-    // outside click
-    this.modalService.close();
-  }
-
-  ngAfterViewInit() {
-    this.options = this.modalService.options;
-    this.addOptions();
-    this.addEnterAnimations();
-  }
-
-  addEnterAnimations() {
-    this.modal.nativeElement.style.animation =
-      this.options?.animations?.modal?.enter || '';
-    this.overlay.nativeElement.style.animation =
-      this.options?.animations?.overlay?.enter || '';
+  insertDialogComponentAndSetup<C>(component: Type<C>, data?: any) {
+    this.childModal = this.contentPlaceholder.createComponent(component);
+    if (data && (this.childModal.instance as any).setData) {
+      (this.childModal.instance as IModal<any, any>).setData(data);
+    }
   }
 
   addOptions() {
-    // Style overload
+    const modalWrapper = this.modal.nativeElement.children[0] as HTMLDivElement;
     this.modal.nativeElement.style.minWidth =
-      this.options?.size?.minWidth || 'auto';
-    this.modal.nativeElement.style.width = this.options?.size?.width || 'auto';
+      this.options?.size?.minWidth || this.modal.nativeElement.style.minWidth;
+    modalWrapper.style.minWidth = this.modal.nativeElement.style.minWidth;
+    this.modal.nativeElement.style.width =
+      this.options?.size?.width || this.modal.nativeElement.style.width;
+    modalWrapper.style.width = this.modal.nativeElement.style.width;
     this.modal.nativeElement.style.maxWidth =
-      this.options?.size?.maxWidth || 'auto';
+      this.options?.size?.maxWidth || this.modal.nativeElement.style.maxWidth;
+    modalWrapper.style.maxWidth = this.modal.nativeElement.style.maxWidth;
     this.modal.nativeElement.style.minHeight =
-      this.options?.size?.minHeight || 'auto';
+      this.options?.size?.minHeight || this.modal.nativeElement.style.minHeight;
+    modalWrapper.style.minHeight = this.modal.nativeElement.style.minHeight;
     this.modal.nativeElement.style.height =
-      this.options?.size?.height || 'auto';
+      this.options?.size?.height || this.modal.nativeElement.style.height;
+    modalWrapper.style.height = this.modal.nativeElement.style.height;
     this.modal.nativeElement.style.maxHeight =
-      this.options?.size?.maxHeight || 'auto';
-
-    this.modalLeaveAnimation = this.options?.animations?.modal?.leave || '';
-    this.overlayLeaveAnimation = this.options?.animations?.overlay?.leave || '';
-
-    this.modalAnimationEnd = this.animationendEvent(this.modal.nativeElement);
-    this.overlayAnimationEnd = this.animationendEvent(
-      this.overlay.nativeElement
-    );
-
-    this.modalLeaveTiming = this.getAnimationTime(this.modalLeaveAnimation);
-    this.overlayLeaveTiming = this.getAnimationTime(this.overlayLeaveAnimation);
-  }
-
-  animationendEvent(element: HTMLDivElement) {
-    return fromEvent(element, 'animationend');
-  }
-
-  removeElementIfNoAnimation(element: HTMLDivElement, animation: string) {
-    if (!animation) {
-      element.remove();
-    }
+      this.options?.size?.maxHeight || this.modal.nativeElement.style.maxHeight;
+    modalWrapper.style.maxHeight = this.modal.nativeElement.style.maxHeight;
+    this.setBodySize(true);
   }
 
   close() {
-    this.modal.nativeElement.style.animation = this.modalLeaveAnimation;
-    this.overlay.nativeElement.style.animation = this.overlayLeaveAnimation;
-
-    // Goal here is to clean up the DOM to not have 'dead elements'
-    // No animations on both elements
-    if (
-      !this.options?.animations?.modal?.leave &&
-      !this.options?.animations?.overlay?.leave
-    ) {
-      this.modalService.options = undefined;
-      this.element.nativeElement.remove();
-      return;
+    if (this.processResult) {
+      this.processResult(
+        (this.childModal?.instance as IModal<any, any>).getData()
+      );
     }
-
-    // Remove element if not animated
-    this.removeElementIfNoAnimation(
-      this.modal.nativeElement,
-      this.modalLeaveAnimation
-    );
-    this.removeElementIfNoAnimation(
-      this.overlay.nativeElement,
-      this.overlayLeaveAnimation
-    );
-
-    // Both elements are animated, remove modal as soon as longest one ends
-    if (this.modalLeaveTiming > this.overlayLeaveTiming) {
-      this.modalAnimationEnd.subscribe(() => {
-        this.element.nativeElement.remove();
-      });
-    } else if (this.modalLeaveTiming < this.overlayLeaveTiming) {
-      this.overlayAnimationEnd.subscribe(() => {
-        this.element.nativeElement.remove();
-      });
-    } else {
-      zip(this.modalAnimationEnd, this.overlayAnimationEnd).subscribe(() => {
-        this.element.nativeElement.remove();
-      });
-    }
-
-    this.modalService.options = undefined;
+    this.contentPlaceholder.clear();
+    this.childModal = undefined;
+    this.setBodySize();
+    this.options = undefined;
+    this.processResult = undefined;
+    this.isOpen = false;
   }
 
-  getAnimationTime(animation: string) {
-    let animationTime = 0;
-    const splittedAnimation = animation.split(' ');
-    for (const expression of splittedAnimation) {
-      const currentValue = +expression.replace(/s$/, '');
-      if (!isNaN(currentValue)) {
-        animationTime = currentValue;
-        break;
-      }
+  private setBodySize(isOpening: boolean = false) {
+    if (isOpening && this.options?.bodySize?.minHeight) {
+      this.initialBodyMinHeight = document.body.style.minHeight || '';
+      this.renderer.setStyle(
+        document.body,
+        'min-height',
+        this.options.bodySize.minHeight
+      );
+    } else if (this.options?.bodySize?.minHeight) {
+      this.renderer.setStyle(
+        document.body,
+        'min-height',
+        this.initialBodyMinHeight
+      );
     }
-
-    return animationTime;
   }
 }
