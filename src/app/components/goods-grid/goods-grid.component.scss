@@ -411,11 +411,7 @@ input.search-box:focus {
   justify-content: end;
 }
 
-.sort-search-bar-grid {
-  margin-bottom: 10px;
-}
-
-.sort-search-bar-rows {
-  margin-bottom: 10px;
+.goods-list-container {
   margin-left: 20px;
+  width: calc(100% - 20px);
 }

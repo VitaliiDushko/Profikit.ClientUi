@@ -1,8 +1,7 @@
 <div class="goods-grid-layout">
-    <div class="btn-panel"
-         [ngClass]="{'sort-search-bar-grid': isCardsView, 'sort-search-bar-rows': !isCardsView}">
+    <div class="btn-panel">
         <div class="buttons-and-search"
-             [class.row-view]="!isCardsView">
+             [class.row-view]="isProductList()">
             <a role="button"
                class="filtering-sorting-btn"
                style="margin-right: 10px">
@@ -36,7 +35,7 @@
         <div class="view-switcher">
             <a role="button"
                class="view-switcher-list"
-               [class.view-switcher-selected]="!isCardsView"
+               [class.view-switcher-selected]="isProductList()"
                (click)="switchViewToCards(false)">
                 <div>
                     <img src="assets/icons/list.svg"
@@ -45,7 +44,7 @@
             </a>
             <a role="button"
                class="view-switcher-cards"
-               [class.view-switcher-selected]="isCardsView"
+               [class.view-switcher-selected]="!isProductList()"
                (click)="switchViewToCards(true)">
                 <div>
                     <img src="assets/icons/cards.svg"
@@ -67,7 +66,7 @@
          [class.collapsed]="isMenuCollapsed()"
          [class.expanded]="!isMenuCollapsed()"
          [ngClass]="getThreeOrFourColsClass()"
-         *ngIf="isCardsView">
+         *ngIf="!isProductList()">
         <div class="goods-item"
              [class.collapsed]="isMenuCollapsed()"
              *ngFor="let good of filteredGoods()"
@@ -76,8 +75,8 @@
         </div>
     </div>
     <div [@fadeInOut]
-         *ngIf="!isCardsView"
-         style="width: 100%;">
+         *ngIf="isProductList()"
+         class="goods-list-container">
         <div class="row-captions-container">
             <div class="row-captions row-captions-empty"></div>
             <div class="row-captions row-captions-name">Name</div>

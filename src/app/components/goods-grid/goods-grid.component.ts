@@ -55,7 +55,7 @@ export class GoodsGridComponent implements OnInit {
   private goods = this.store.entities;
   screenWidth: number = 0;
   isMenuCollapsed = this.appStateStore.isMenuCollapsed;
-  isCardsView = true;
+  isProductList = this.appStateStore.isProductList;
   searchSig = signal<string>('');
   searchSigToObserve = toSignal(
     toObservable(this.searchSig).pipe(
@@ -99,7 +99,7 @@ export class GoodsGridComponent implements OnInit {
   }
 
   switchViewToCards(cardViewRequested: boolean) {
-    this.isCardsView = cardViewRequested;
+    this.appStateStore.updateProductsView(!cardViewRequested);
   }
 
   openAddProductModal() {

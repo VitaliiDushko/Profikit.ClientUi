@@ -3,11 +3,12 @@ import { CommonModule } from '@angular/common';
 import { AuthService } from '../../auth/auth.service';
 import { KeycloakProfile } from 'keycloak-js';
 import { AppStateStore } from '../../store/app-state.store';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'sidebar',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, RouterLink],
   templateUrl: './sidebar.component.html',
   styleUrl: './sidebar.component.scss',
 })

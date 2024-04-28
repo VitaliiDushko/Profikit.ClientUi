@@ -12,12 +12,14 @@ export type AppState = {
   title: string;
   currentPagePath: string;
   isMenuCollapsed: boolean;
+  isProductList: boolean;
 };
 
 const initialState: AppState = {
   title: '',
   currentPagePath: '',
   isMenuCollapsed: false,
+  isProductList: false,
 };
 
 export const AppStateStore = signalStore(
@@ -43,6 +45,16 @@ export const AppStateStore = signalStore(
         const newState = {
           ...state,
           isMenuCollapsed: isCollapsed,
+        };
+        localStorage.setItem(ProfikitAppState, JSON.stringify(newState));
+        return newState;
+      });
+    },
+    updateProductsView(isList: boolean): void {
+      patchState(store, (state) => {
+        const newState = {
+          ...state,
+          isProductList: isList,
         };
         localStorage.setItem(ProfikitAppState, JSON.stringify(newState));
         return newState;
