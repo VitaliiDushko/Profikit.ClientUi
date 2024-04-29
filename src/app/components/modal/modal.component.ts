@@ -24,6 +24,7 @@ export class ModalComponent implements OnInit {
   @ViewChild('modal') modal!: ElementRef<HTMLDivElement>;
   @ViewChild('contentPlaceholder', { read: ViewContainerRef })
   contentPlaceholder!: ViewContainerRef;
+  @ViewChild('overlay') overlay!: ElementRef<HTMLDivElement>;
   childModal!: ComponentRef<any> | undefined;
   options: ModalOptions | undefined;
   initialBodyMinHeight: string | undefined;

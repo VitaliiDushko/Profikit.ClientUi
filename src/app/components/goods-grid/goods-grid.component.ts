@@ -27,6 +27,7 @@ import { debounceTime, distinctUntilChanged, map, tap } from 'rxjs';
 import { ModalService } from '../modal/modal.service';
 import { ModalAddProductComponent } from '../modal-add-product/modal-add-product.component';
 import { AppStateStore } from '../../store/app-state.store';
+import { ModalAddProductModel } from '../modal-add-product/modal-add-product.model';
 
 @Component({
   selector: 'goods-grid',
@@ -103,22 +104,15 @@ export class GoodsGridComponent implements OnInit {
   }
 
   openAddProductModal() {
-    // this.modalService.open(ModalAddProductComponent, { //TO DO
-    //   animations: {
-    //     modal: {
-    //       enter: 'enter-scaling 0.3s ease-out',
-    //       leave: 'fade-out 0.1s forwards',
-    //     },
-    //     overlay: {
-    //       enter: 'fade-in 1s',
-    //       leave: 'fade-out 0.3s forwards',
-    //     },
-    //   },
-    //   size: {
-    //     width: '60vw',
-    //     height: '70vh',
-    //   },
-    // });
+    this.modalService.open(
+      ModalAddProductComponent,
+      {
+        //TO DO
+        noCloseOnBackgroundClick: false,
+      },
+      { data: undefined } as ModalAddProductModel,
+      (data: any) => {}
+    );
   }
 
   // openModalTemplate(view: TemplateRef<Element>) {

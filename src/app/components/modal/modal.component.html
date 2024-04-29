@@ -1,11 +1,11 @@
 <div [class.modal-closed]="!isOpen">
-  <div class="modal"
-       #modal>
-    <div class="modal-dialog-wrapper">
-      <div class="modal-content">
-        <ng-container #contentPlaceholder></ng-container>
-      </div>
+  <section class="modal"
+           #modal>
+    <div class="modal-content">
+      <ng-container #contentPlaceholder></ng-container>
     </div>
-  </div>
-  <div class="modal-backdrop show"></div>
+  </section>
+  <div class="modal-overlay"
+       #overlay
+       (click)="close()"></div>
 </div>

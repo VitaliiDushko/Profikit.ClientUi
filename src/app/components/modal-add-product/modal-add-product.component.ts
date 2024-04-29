@@ -4,6 +4,8 @@ import { FormsModule } from '@angular/forms';
 import { LinksService } from '../../services/links.service';
 import { ModalService } from '../modal/modal.service';
 import { UserStore } from '../../store/user.store';
+import { IModal } from '../modal/modal-data.interface';
+import { ModalAddProductModel } from './modal-add-product.model';
 
 @Component({
   selector: 'modal-add-product',
@@ -12,7 +14,9 @@ import { UserStore } from '../../store/user.store';
   templateUrl: './modal-add-product.component.html',
   styleUrls: ['./modal-add-product.component.scss'],
 })
-export class ModalAddProductComponent {
+export class ModalAddProductComponent
+  implements IModal<ModalAddProductModel, void>
+{
   @ViewChild('fileInput', { static: false }) fileInput!: ElementRef;
   isAutoMode: boolean = false;
   rawLinks: string = '';
@@ -25,6 +29,9 @@ export class ModalAddProductComponent {
     private modalService: ModalService,
     private linksService: LinksService
   ) {}
+
+  setData(data: ModalAddProductModel): void {}
+  getData(): void {}
 
   dragOver(event: DragEvent): void {
     event.stopPropagation();

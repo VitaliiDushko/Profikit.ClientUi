@@ -1,4 +1,10 @@
-import { Component, inject } from '@angular/core';
+import {
+  AfterViewInit,
+  Component,
+  OnInit,
+  ViewChild,
+  inject,
+} from '@angular/core';
 import { SharedModule } from '../../shared/shared.module';
 import { KeycloakProfile } from 'keycloak-js';
 import { KeycloakService } from 'keycloak-angular';
@@ -11,6 +17,8 @@ import { AuthService } from '../../auth/auth.service';
 import { PageInfoService } from '../../services/page-info.service';
 import { AppStateStore } from '../../store/app-state.store';
 import { CommonModule } from '@angular/common';
+import { ModalComponent } from '../modal/modal.component';
+import { ModalService } from '../modal/modal.service';
 
 @Component({
   selector: 'home',
@@ -22,21 +30,23 @@ import { CommonModule } from '@angular/common';
     GoodCardComponent,
     TestCompComponent,
     GoodsGridComponent,
+    ModalComponent,
     RouterOutlet,
   ],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
 })
-export class HomeComponent {
+export class HomeComponent implements OnInit, AfterViewInit {
   private readonly store = inject(AppStateStore);
   title = this.store.title;
   isMenuCollapsed = this.store.isMenuCollapsed;
   nextCheck = new Date();
   public isLoggedIn = false;
   public userProfile: KeycloakProfile | null = null;
-
+  @ViewChild(ModalComponent) parentModal!: ModalComponent;
   constructor(
     private readonly authService: AuthService,
+    private readonly modalService: ModalService,
     private readonly pageInfoService: PageInfoService
   ) {}
 
@@ -49,6 +59,10 @@ export class HomeComponent {
 
     var token = await this.authService.getToken();
     console.log(token);
+  }
+
+  ngAfterViewInit() {
+    this.modalService.setParentModalComponent(this.parentModal);
   }
 
   public login() {
