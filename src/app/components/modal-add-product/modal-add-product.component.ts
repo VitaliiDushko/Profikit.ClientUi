@@ -6,11 +6,12 @@ import { ModalService } from '../modal/modal.service';
 import { UserStore } from '../../store/user.store';
 import { IModal } from '../modal/modal-data.interface';
 import { ModalAddProductModel } from './modal-add-product.model';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'modal-add-product',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, RouterLink],
   templateUrl: './modal-add-product.component.html',
   styleUrls: ['./modal-add-product.component.scss'],
 })
@@ -20,6 +21,7 @@ export class ModalAddProductComponent
   @ViewChild('fileInput', { static: false }) fileInput!: ElementRef;
   isAutoMode: boolean = false;
   rawLinks: string = '';
+  urlToScrape: string = '';
   links: string[] = [];
   selectedFile: File | undefined = undefined;
   isFileDraggedOver: boolean = false;
@@ -82,6 +84,24 @@ export class ModalAddProductComponent
           this.rawLinks = '';
           this.fileInput.nativeElement.value = '';
           this.selectedFile = undefined;
+          console.log(err);
+          this.modalService.close();
+        },
+      });
+  }
+
+  scrapeAndParseLink() {
+    this.linksService
+      .scrapeAndParseLink({
+        ProfileId: Object.keys(this.userStore.profiles()!)[0],
+        Url: this.urlToScrape,
+      })
+      .subscribe({
+        next: (res) => {
+          console.log(res);
+          this.modalService.close();
+        },
+        error: (err) => {
           console.log(err);
           this.modalService.close();
         },

@@ -17,7 +17,7 @@
     </div>
   </div>
   <div *ngIf="!isAutoMode"
-       class="main-content-area">
+       class="main-content-area-manually">
     <div class="caption-textarea-wrapper">
       <div style="font-family: 'Baloo2'; font-size: 16px; font-weight: 600; margin-top: 16px; margin-bottom: 3px;">Type
         in product line by line or upload a
@@ -73,7 +73,38 @@
          class="btn-add-products">Add products & parse</a>
     </div>
   </div>
-  <div *ngIf="isAutoMode">
-    Auto
+  <div *ngIf="isAutoMode"
+       class="main-content-area-auto">
+    <div class="auto-text-wrapper">
+      <div class="auto-text-1">
+        <img src="assets/icons/exclamation_mark_icon.svg"
+             class="excl-mark-icon"
+             alt="icon"> If you have a website and want to scrape all the products from it automatically, then this
+        feature is for you.
+      </div>
+      <div class="auto-text-2">
+        <img src="assets/icons/exclamation_mark_yellow_icon.svg"
+             class="excl-mark-icon"
+             alt="icon"> You can scan&nbsp;<u>1 website in 24 hours</u>. If you need more capabilities, please contact
+        us at
+        &nbsp;
+        <a class="support-link"
+           [routerLink]="['/analytics']">support</a>.
+      </div>
+    </div>
+    <div class="auto-link-and-input">
+      <div class="auto-enter-link">
+        <img src="assets/icons/chain_icon.svg"
+             class="chain-icon"
+             alt="icon"> Enter a link to your website
+      </div>
+      <input class="auto-link-input"
+             type="text"
+             [(ngModel)]="urlToScrape"
+             placeholder="https://mywebsite.com" />
+    </div>
+    <a role="button"
+       (click)="scrapeAndParseLink()"
+       class="btn-add-products scrape-products">Scrape products & parse</a>
   </div>
 </div>

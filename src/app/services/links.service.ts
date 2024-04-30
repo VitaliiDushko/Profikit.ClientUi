@@ -4,6 +4,7 @@ import { Observable, map } from 'rxjs';
 import { ConfigService } from './config.service';
 import { ProfikitUrls } from '../models/profikit-urls.model';
 import { AddLinksRequest } from '../models/add-links.model';
+import { ScrapeAndParseLinkRequest } from '../models/scrape-and-parse-link.model';
 
 @Injectable({
   providedIn: 'root',
@@ -33,5 +34,18 @@ export class LinksService {
         return true;
       })
     );
+  }
+
+  scrapeAndParseLink(
+    scrapeAndParseLinkRequest: ScrapeAndParseLinkRequest
+  ): Observable<boolean> {
+    return this.http
+      .post(`${this.urls.scrapeAndParseLink}`, scrapeAndParseLinkRequest)
+      .pipe(
+        map((res) => {
+          console.log(res);
+          return true;
+        })
+      );
   }
 }
