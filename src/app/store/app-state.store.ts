@@ -10,6 +10,7 @@ export const ProfikitAppState = 'ProfikitAppState';
 
 export type AppState = {
   title: string;
+  subtitle: string;
   currentPagePath: string;
   isMenuCollapsed: boolean;
   isProductList: boolean;
@@ -17,6 +18,7 @@ export type AppState = {
 
 const initialState: AppState = {
   title: '',
+  subtitle: '',
   currentPagePath: '',
   isMenuCollapsed: false,
   isProductList: false,
@@ -30,7 +32,14 @@ export const AppStateStore = signalStore(
       patchState(store, (state) => ({
         ...state,
         title: pageTitle,
+        subtitle: '',
         currentPagePath: currentPagePath,
+      }));
+    },
+    updateSubtitle(subtitle: string): void {
+      patchState(store, (state) => ({
+        ...state,
+        subtitle,
       }));
     },
     updateAppState(appState: AppState): void {

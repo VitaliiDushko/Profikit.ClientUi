@@ -39,6 +39,7 @@ import { ModalService } from '../modal/modal.service';
 export class HomeComponent implements OnInit, AfterViewInit {
   private readonly store = inject(AppStateStore);
   title = this.store.title;
+  subtitle = this.store.subtitle;
   isMenuCollapsed = this.store.isMenuCollapsed;
   nextCheck = new Date();
   public isLoggedIn = false;

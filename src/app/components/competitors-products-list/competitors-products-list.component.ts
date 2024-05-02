@@ -1,4 +1,9 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  effect,
+  inject,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
 import { DateCustomFormatPipe } from '../../directives/date-custom-format.pipe';
@@ -7,25 +12,41 @@ import { GoodCardTallComponent } from '../good-card-tall/good-card-tall.componen
 import { SlideSwitcherComponent } from '../slide-switcher/slide-switcher.component';
 import { dumbParent } from '../../shared/animation.function';
 import { CompetitorsProductsStore } from '../../store/competitors-products.store';
+import { PageInfoService } from '../../services/page-info.service';
 
 @Component({
   selector: 'app-competitors-products-list',
   standalone: true,
-  imports: [CommonModule, DateCustomFormatPipe, DateDifferencePipe, GoodCardTallComponent, SlideSwitcherComponent],
+  imports: [
+    CommonModule,
+    DateCustomFormatPipe,
+    DateDifferencePipe,
+    GoodCardTallComponent,
+    SlideSwitcherComponent,
+  ],
   templateUrl: './competitors-products-list.component.html',
   styleUrl: './competitors-products-list.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CompetitorsProductsListComponent {
   private route = inject(ActivatedRoute);
   private store = inject(CompetitorsProductsStore);
+  private pageService = inject(PageInfoService);
 
   id: string | null = null;
-  showHideLabel: string = "show card";
+  showHideLabel: string = 'show card';
   products = this.store.entities;
 
+  constructor() {
+    effect(() => {
+      if (this.store.entities()?.length > 0) {
+        this.pageService.updateSubtitle(this.store.entities()[0].name);
+      }
+    });
+  }
+
   ngOnInit() {
-    this.route.paramMap.subscribe(params => {
+    this.route.paramMap.subscribe((params) => {
       this.id = params.get('id');
       if (this.id) {
         this.store.load(this.id);
@@ -50,14 +71,14 @@ export class CompetitorsProductsListComponent {
 /**
  * Commented out
  */
-  //  private bindingService = inject(ComponentsBindingService);
-    // isCardVisible: boolean = false; to hide card
-    // animations: [dumbParent()], //for animation
-  // to hide card this.bindingService.sliderEvent$.subscribe(isVisible => {
-  //   this.isCardVisible = isVisible;
-  //   if (this.isCardVisible) {
-  //     this.showHideLabel = "hide card";
-  //   } else {
-  //     this.showHideLabel = "show card";
-  //   }
-  // });
+//  private bindingService = inject(ComponentsBindingService);
+// isCardVisible: boolean = false; to hide card
+// animations: [dumbParent()], //for animation
+// to hide card this.bindingService.sliderEvent$.subscribe(isVisible => {
+//   this.isCardVisible = isVisible;
+//   if (this.isCardVisible) {
+//     this.showHideLabel = "hide card";
+//   } else {
+//     this.showHideLabel = "show card";
+//   }
+// });

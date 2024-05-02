@@ -1,5 +1,6 @@
 export interface CompetitorsProduct {
   id: string;
+  name: string;
   position: number;
   isOwn: boolean;
   competitorName: string;
