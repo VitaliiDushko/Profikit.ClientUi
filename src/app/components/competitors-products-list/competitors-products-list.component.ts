@@ -13,6 +13,9 @@ import { SlideSwitcherComponent } from '../slide-switcher/slide-switcher.compone
 import { dumbParent } from '../../shared/animation.function';
 import { CompetitorsProductsStore } from '../../store/competitors-products.store';
 import { PageInfoService } from '../../services/page-info.service';
+import { ModalService } from '../modal/modal.service';
+import { ModalAddCompLinksComponent } from '../modal-add-comp-links/modal-add-comp-links.component';
+import { ModalAddCompLinksModel } from '../modal-add-comp-links/modal-add-comp-links.model';
 
 @Component({
   selector: 'app-competitors-products-list',
@@ -32,6 +35,7 @@ export class CompetitorsProductsListComponent {
   private route = inject(ActivatedRoute);
   private store = inject(CompetitorsProductsStore);
   private pageService = inject(PageInfoService);
+  private readonly modalService = inject(ModalService);
   private readonly router = inject(Router);
 
   id: string | null = null;
@@ -39,6 +43,7 @@ export class CompetitorsProductsListComponent {
   products = this.store.entities;
 
   constructor() {
+    this.pageService.updateSubtitle('');
     effect(
       () => {
         if (this.store.entities()?.length > 0) {
@@ -50,7 +55,6 @@ export class CompetitorsProductsListComponent {
   }
 
   ngOnInit() {
-    this.store.removeAllEntities();
     this.route.paramMap.subscribe((params) => {
       this.id = params.get('id');
       if (this.id) {
@@ -74,6 +78,17 @@ export class CompetitorsProductsListComponent {
 
   performAction(item: any) {
     // Logic to perform action when action buttons are clicked
+  }
+
+  openAddCompLinksModal() {
+    this.modalService.open(
+      ModalAddCompLinksComponent,
+      {
+        noCloseOnBackgroundClick: true,
+      },
+      { data: undefined } as ModalAddCompLinksModel,
+      (data: any) => {}
+    );
   }
 }
 

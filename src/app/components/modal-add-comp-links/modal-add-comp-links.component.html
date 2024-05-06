@@ -1,0 +1,26 @@
+<div class="modal-container">
+  <div class="title">
+    <h2>ADDING COMPETITOR LINKS</h2>
+  </div>
+  <div class="instruction-text-wrapper">
+    <div class="instruction-text">
+      <img src="assets/icons/exclamation_mark_yellow_icon.svg"
+           class="excl-mark-icon"
+           alt="icon"> You can automatically get similar competitor products if you click on the "Competitors" tab
+      in&nbsp;
+      <a class="competitors-page-link"
+         [routerLink]="['/competitors']">left menu and customize your competitors</a>.
+    </div>
+  </div>
+  <div class="hint-text-wrapper">
+    <div class="hint-text">
+      Type in competitor links line by line</div>
+  </div>
+  <div class="textarea-wrapper">
+    <textarea class="links-textarea"
+              [(ngModel)]="rawLinks"></textarea>
+  </div>
+  <a role="button"
+     (click)="parseLinks()"
+     class="btn-add-links">Add competitor links & parse</a>
+</div>
