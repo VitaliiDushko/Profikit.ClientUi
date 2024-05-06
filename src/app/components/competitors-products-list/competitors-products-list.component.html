@@ -1,6 +1,16 @@
 <!-- Assuming 'data' is the array of objects you're iterating over -->
-<div
-     style="height: 30px; width: calc(100% - 100px); display: flex; justify-content: end; align-items: end; margin-bottom: 5px;">
+<div class="btn-wrapper">
+  <a role="button"
+     class="back-to-products"
+     (click)="backToProducts()">
+    <div class="back-to-products-text">Back to products</div>
+  </a>
+  <a role="button"
+     class="add-comp-link-button">
+    <div class="add-comp-link-button-text">Add competitor link</div>
+  </a>
+</div>
+<div style="height: 30px; width: calc(100% - 100px); display: flex; justify-content: end; align-items: end;">
   <!-- <div style="color: black;
   font-family: Baloo2-SemiBold;
   display: flex; align-items: center;

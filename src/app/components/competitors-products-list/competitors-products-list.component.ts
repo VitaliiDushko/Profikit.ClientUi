@@ -5,7 +5,7 @@ import {
   inject,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { DateCustomFormatPipe } from '../../directives/date-custom-format.pipe';
 import { DateDifferencePipe } from '../../directives/date-difference.directive';
 import { GoodCardTallComponent } from '../good-card-tall/good-card-tall.component';
@@ -32,26 +32,35 @@ export class CompetitorsProductsListComponent {
   private route = inject(ActivatedRoute);
   private store = inject(CompetitorsProductsStore);
   private pageService = inject(PageInfoService);
+  private readonly router = inject(Router);
 
   id: string | null = null;
   showHideLabel: string = 'show card';
   products = this.store.entities;
 
   constructor() {
-    effect(() => {
-      if (this.store.entities()?.length > 0) {
-        this.pageService.updateSubtitle(this.store.entities()[0].name);
-      }
-    });
+    effect(
+      () => {
+        if (this.store.entities()?.length > 0) {
+          this.pageService.updateSubtitle(this.store.entities()[0].name);
+        }
+      },
+      { allowSignalWrites: true }
+    );
   }
 
   ngOnInit() {
+    this.store.removeAllEntities();
     this.route.paramMap.subscribe((params) => {
       this.id = params.get('id');
       if (this.id) {
         this.store.load(this.id);
       }
     });
+  }
+
+  backToProducts() {
+    this.router.navigate(['/products/all']);
   }
 
   sortData(column: string) {

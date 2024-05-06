@@ -1,192 +1,258 @@
-@import '../../../shared.scss';
+@import "../../../shared.scss";
+
+.btn-wrapper {
+  display: flex;
+  justify-content: start;
+  margin-left: 20px;
+  margin-top: 20px;
+}
+
+.add-comp-link-button {
+  width: 175px;
+  height: 40px;
+  border-radius: 10px;
+  background: #ffe7dc;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  /* display: flex; */
+  transition: filter 0.2s ease;
+}
+
+.add-comp-link-button:hover {
+  filter: brightness(94%);
+}
+
+.add-comp-link-button-text {
+  color: #f04e04;
+  font-family: "Baloo2";
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+}
+
+.back-to-products {
+  width: 155px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  /* display: flex; */
+  transition: filter 0.2s ease;
+  background: #fff1dc;
+  margin-right: 15px;
+}
+
+.back-to-products:hover {
+  filter: brightness(94%);
+}
+
+.back-to-products-text {
+  color: #f09204;
+  font-family: "Baloo2";
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+}
 
 .main-container {
-    display: flex;
-    justify-content: space-between;
-    align-items: start;
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
 }
 
 .table {
-    display: grid;
-    grid-template-columns: 75px 60px minmax(150px, auto) minmax(120px, auto) minmax(120px, auto) minmax(150px, auto) 110px 100px;
-    gap: 15px 0px;
-    align-items: center;
-    flex: 1 0 1074px;
-    // grid-auto-rows: 90px; 
+  display: grid;
+  grid-template-columns:
+    minmax(55px, 75px) minmax(45px, 60px) minmax(110px, auto) minmax(
+      110px,
+      auto
+    )
+    minmax(120px, auto)
+    minmax(120px, auto) minmax(80px, 110px) minmax(60px, 100px);
+  gap: 15px 0px;
+  align-items: center;
+  width: 100%;
+  margin-left: 20px;
 }
 
 .good-tall-card {
-    flex: 1 0 309px;
+  flex: 1 0 309px;
+  display: flex;
+  justify-content: end;
 }
-  
+
 .table-header,
 .table-row {
-    display: contents;
+  display: contents;
 }
-  
+
 .header-item {
-    color: $dark-gray-color;
-    font-family: 'Baloo2-SemiBold';
-    font-size: 14px;
-    text-align: center;
+  color: $dark-gray-color;
+  font-family: "Baloo2-SemiBold";
+  font-size: 14px;
+  text-align: center;
 }
 
 .row-item {
-    display: flex;
-    align-items: center;
-    // padding: 0.5rem;
-    background-color: $light-gray-background;
-    // border-bottom: 1px solid #dee2e6; /* Light border for rows */
-    height: 70px;
-    text-align: center;
-    justify-content: center;
+  display: flex;
+  align-items: center;
+  // padding: 0.5rem;
+  background-color: $light-gray-background;
+  // border-bottom: 1px solid #dee2e6; /* Light border for rows */
+  height: 70px;
+  text-align: center;
+  justify-content: center;
 }
 
 .row-item.row-item-vertical {
-    flex-direction: column;
+  flex-direction: column;
 }
 
 .row-item.row-item-position {
-    font-family: 'Baloo2-SemiBold';
-    color: black;
-    font-size: 16px;
+  font-family: "Baloo2-SemiBold";
+  color: black;
+  font-size: 16px;
 }
 
 .row-item.row-item-competitor-name {
-    font-family: 'Baloo2-SemiBold';
-    color: $font-link-color;
-    font-size: 14px;
+  font-family: "Baloo2-SemiBold";
+  color: $font-link-color;
+  font-size: 14px;
 }
 
 .row-item .competitor-current-price {
-    font-family: 'Baloo2';
-    color: $competitor-price-current;
-    font-size: 18px;
+  font-family: "Baloo2";
+  color: $competitor-price-current;
+  font-size: 18px;
 }
 
 .row-item .competitor-previous-price {
-    font-family: 'Baloo2';
-    color: $competitor-price-previous;
-    font-size: 13px;
+  font-family: "Baloo2";
+  color: $competitor-price-previous;
+  font-size: 13px;
 }
 
 .row-item .last-changes {
-    font-family: 'Baloo2';
-    color: $dark-gray-color;
-    font-size: 11px;
+  font-family: "Baloo2";
+  color: $dark-gray-color;
+  font-size: 11px;
 }
 
 .row-item .price-difference {
-    text-align: start;
-    width: 57%;
+  text-align: start;
+  width: 57%;
+  min-width: 90px;
 }
 
 .row-item .client-price-difference {
-    font-family: 'Baloo2';
-    color: $competitor-price-previous;
-    font-size: 15px;
-    float: right;
+  font-family: "Baloo2";
+  color: $competitor-price-previous;
+  font-size: 15px;
+  float: right;
 }
 
 .row-item .average-price-difference {
-    font-family: 'Baloo2';
-    color: $competitor-price-current;
-    font-size: 15px;
-    float: right;
+  font-family: "Baloo2";
+  color: $competitor-price-current;
+  font-size: 15px;
+  float: right;
 }
 
 .row-item .price-difference-labels {
-    font-family: 'Baloo2';
-    color: $dark-gray-color;
-    font-size: 12px;
+  font-family: "Baloo2";
+  color: $dark-gray-color;
+  font-size: 12px;
 }
 
-
 .row-item .price-last-check {
-    font-family: 'Baloo2';
-    color: $dark-gray-color;
-    font-size: 13px;
+  font-family: "Baloo2";
+  color: $dark-gray-color;
+  font-size: 13px;
 }
 
 .row-item .price-last-changed {
-    font-family: 'Baloo2';
-    color: $dark-gray-color;
-    font-size: 13px;
-    margin-top: 4px;
+  font-family: "Baloo2";
+  color: $dark-gray-color;
+  font-size: 13px;
+  margin-top: 4px;
 }
 
-
 .row-item.row-item-left {
-    border-top-left-radius: 10px;
-    border-bottom-left-radius: 10px;
-    position: relative;
-    overflow: hidden;
+  border-top-left-radius: 10px;
+  border-bottom-left-radius: 10px;
+  position: relative;
+  overflow: hidden;
 }
 
 .row-item.marker-light-green::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    width: 10px; /* Width of the colored side */
-    background: $marker-light-green; /* Color of the side */
-    border-top-left-radius: 10px; /* Match the border-radius of the div */
-    border-bottom-left-radius: 10px; /* Match the border-radius of the div */
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 10px; /* Width of the colored side */
+  background: $marker-light-green; /* Color of the side */
+  border-top-left-radius: 10px; /* Match the border-radius of the div */
+  border-bottom-left-radius: 10px; /* Match the border-radius of the div */
 }
 
 .row-item.marker-light-yellow::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    width: 10px; /* Width of the colored side */
-    background: $marker-light-yellow; /* Color of the side */
-    border-top-left-radius: 10px; /* Match the border-radius of the div */
-    border-bottom-left-radius: 10px; /* Match the border-radius of the div */
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 10px; /* Width of the colored side */
+  background: $marker-light-yellow; /* Color of the side */
+  border-top-left-radius: 10px; /* Match the border-radius of the div */
+  border-bottom-left-radius: 10px; /* Match the border-radius of the div */
 }
 
 .row-item.marker-light-red::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    width: 10px; /* Width of the colored side */
-    background: $marker-light-red; /* Color of the side */
-    border-top-left-radius: 10px; /* Match the border-radius of the div */
-    border-bottom-left-radius: 10px; /* Match the border-radius of the div */
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 10px; /* Width of the colored side */
+  background: $marker-light-red; /* Color of the side */
+  border-top-left-radius: 10px; /* Match the border-radius of the div */
+  border-bottom-left-radius: 10px; /* Match the border-radius of the div */
 }
 
 .row-item.row-item-right {
-    border-top-right-radius: 10px;
-    border-bottom-right-radius: 10px;
+  border-top-right-radius: 10px;
+  border-bottom-right-radius: 10px;
 }
-  
+
 .table-header .header-item {
-    font-weight: bold;
-    cursor: pointer;
+  font-weight: bold;
+  cursor: pointer;
 }
-  
-  /* Styling for indicating delivery status */
-  .delivery-yes {
+
+/* Styling for indicating delivery status */
+.delivery-yes {
   /* Style for positive delivery status */
-  }
-  
-  .delivery-no {
+}
+
+.delivery-no {
   /* Style for negative delivery status */
-  }
+}
 
-  .button-actions {
-    font-family: Baloo2;
-    font-weight: 900;
-    font-size: 40px;
-    margin-right: 8px;
-    margin-bottom: 15px;
-  }
+.button-actions {
+  font-family: Baloo2;
+  font-weight: 900;
+  font-size: 40px;
+  margin-right: 8px;
+  margin-bottom: 15px;
+}
 
-  .button-actions .action-dot {
-    margin-left: 3px;
-  }
-  
+.button-actions .action-dot {
+  margin-left: 3px;
+}

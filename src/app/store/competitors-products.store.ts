@@ -1,39 +1,54 @@
-import { patchState, signalStore, withHooks, withMethods, withState } from "@ngrx/signals";
+import {
+  patchState,
+  signalStore,
+  withHooks,
+  withMethods,
+  withState,
+} from '@ngrx/signals';
 import { tapResponse } from '@ngrx/operators';
-import { setAllEntities, withEntities } from '@ngrx/signals/entities'
-import { Good } from "../models/good.model";
-import { inject } from "@angular/core";
-import { ProductsService } from "../services/products.service";
+import {
+  removeAllEntities,
+  setAllEntities,
+  withEntities,
+} from '@ngrx/signals/entities';
+import { Good } from '../models/good.model';
+import { inject } from '@angular/core';
+import { ProductsService } from '../services/products.service';
 import { rxMethod } from '@ngrx/signals/rxjs-interop';
-import { debounceTime, distinctUntilChanged, pipe, switchMap, tap } from "rxjs";
-import { CompetitorsProduct } from "../models/competitors-product.model";
+import { debounceTime, distinctUntilChanged, pipe, switchMap, tap } from 'rxjs';
+import { CompetitorsProduct } from '../models/competitors-product.model';
 
 interface MetaDataCompProductsStore {
   isLoading: boolean;
 }
 
 const initialState: MetaDataCompProductsStore = {
-  isLoading: false
-}
+  isLoading: false,
+};
 
 export const CompetitorsProductsStore = signalStore(
-    { providedIn: 'root' },
-    withState(initialState),
-    withEntities<CompetitorsProduct>(),
-    withMethods((store, productService = inject(ProductsService)) => ({
-        load: rxMethod<string>(pipe(
-          debounceTime(300),
-          distinctUntilChanged(),
-          tap(() => patchState(store, { isLoading: true })),
-          switchMap((id) => {
-            return productService.getCompetitorsProductsList(id).pipe(
-              tapResponse({
-                next: (products) => patchState(store, setAllEntities(products)),
-                error: console.error,
-                finalize: () => patchState(store, { isLoading: false }),
-              })
-            );
-          })
-        ))
-    }))
-  );
+  { providedIn: 'root' },
+  withState(initialState),
+  withEntities<CompetitorsProduct>(),
+  withMethods((store, productService = inject(ProductsService)) => ({
+    load: rxMethod<string>(
+      pipe(
+        debounceTime(300),
+        distinctUntilChanged(),
+        tap(() => patchState(store, { isLoading: true })),
+        switchMap((id) => {
+          return productService.getCompetitorsProductsList(id).pipe(
+            tapResponse({
+              next: (products) => patchState(store, setAllEntities(products)),
+              error: console.error,
+              finalize: () => patchState(store, { isLoading: false }),
+            })
+          );
+        })
+      )
+    ),
+    removeAllEntities: () => {
+      patchState(store, removeAllEntities());
+    },
+  }))
+);

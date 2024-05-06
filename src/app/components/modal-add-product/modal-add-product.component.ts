@@ -70,7 +70,6 @@ export class ModalAddProductComponent
       })
       .subscribe({
         next: (res) => {
-          debugger;
           this.links = [];
           this.rawLinks = '';
           this.fileInput.nativeElement.value = '';
@@ -79,7 +78,6 @@ export class ModalAddProductComponent
           this.modalService.close();
         },
         error: (err) => {
-          debugger;
           this.links = [];
           this.rawLinks = '';
           this.fileInput.nativeElement.value = '';
