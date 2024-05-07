@@ -43,7 +43,6 @@ export class CompetitorsProductsListComponent {
   products = this.store.entities;
 
   constructor() {
-    this.pageService.updateSubtitle('');
     effect(
       () => {
         if (this.store.entities()?.length > 0) {
@@ -56,6 +55,7 @@ export class CompetitorsProductsListComponent {
 
   ngOnInit() {
     this.route.paramMap.subscribe((params) => {
+      debugger;
       this.id = params.get('id');
       if (this.id) {
         this.store.load(this.id);
@@ -86,7 +86,7 @@ export class CompetitorsProductsListComponent {
       {
         noCloseOnBackgroundClick: true,
       },
-      { data: undefined } as ModalAddCompLinksModel,
+      { productId: this.id } as ModalAddCompLinksModel,
       (data: any) => {}
     );
   }

@@ -18,7 +18,7 @@ import { RouterLink } from '@angular/router';
 export class ModalAddCompLinksComponent
   implements IModal<ModalAddCompLinksModel, void>
 {
-  @ViewChild('fileInput', { static: false }) fileInput!: ElementRef;
+  productId: string = '';
   isAutoMode: boolean = false;
   rawLinks: string = '';
   urlToScrape: string = '';
@@ -32,35 +32,35 @@ export class ModalAddCompLinksComponent
     private linksService: LinksService
   ) {}
 
-  setData(data: ModalAddCompLinksModel): void {}
+  setData(data: ModalAddCompLinksModel): void {
+    this.productId = data.productId;
+  }
+
   getData(): void {}
 
   parseLinks() {
     this.links = this.rawLinks.split('\n');
-    this.modalService.close();
-    // this.linksService
-    //   .addLinks({
-    //     manualLinks: this.links,
-    //     file: this.selectedFile,
-    //     profileId: Object.keys(this.userStore.profiles()!)[0],
-    //   })
-    //   .subscribe({
-    //     next: (res) => {
-    //       this.links = [];
-    //       this.rawLinks = '';
-    //       this.fileInput.nativeElement.value = '';
-    //       this.selectedFile = undefined;
-    //       console.log(res);
-    //       this.modalService.close();
-    //     },
-    //     error: (err) => {
-    //       this.links = [];
-    //       this.rawLinks = '';
-    //       this.fileInput.nativeElement.value = '';
-    //       this.selectedFile = undefined;
-    //       console.log(err);
-    //       this.modalService.close();
-    //     },
-    //   });
+    this.linksService
+      .addCompetitorLinks({
+        links: this.links,
+        profileId: Object.keys(this.userStore.profiles()!)[0],
+        productId: this.productId,
+      })
+      .subscribe({
+        next: (res) => {
+          debugger;
+          this.links = [];
+          this.rawLinks = '';
+          console.log(res);
+          this.modalService.close();
+        },
+        error: (err) => {
+          debugger;
+          this.links = [];
+          this.rawLinks = '';
+          console.log(err);
+          this.modalService.close();
+        },
+      });
   }
 }

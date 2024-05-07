@@ -5,6 +5,7 @@ import { ConfigService } from './config.service';
 import { ProfikitUrls } from '../models/profikit-urls.model';
 import { AddLinksRequest } from '../models/add-links.model';
 import { ScrapeAndParseLinkRequest } from '../models/scrape-and-parse-link.model';
+import { AddCompetitorLinksRequest } from '../models/add-competitor-links.model';
 
 @Injectable({
   providedIn: 'root',
@@ -34,6 +35,20 @@ export class LinksService {
         return true;
       })
     );
+  }
+
+  addCompetitorLinks(
+    addLinksRequest: AddCompetitorLinksRequest
+  ): Observable<boolean> {
+    debugger;
+    return this.http
+      .post(`${this.urls.addCompetitorLinks}`, addLinksRequest)
+      .pipe(
+        map((res) => {
+          console.log(res);
+          return true;
+        })
+      );
   }
 
   scrapeAndParseLink(
