@@ -1,39 +1,130 @@
-import { patchState, signalStore, withHooks, withMethods, withState } from "@ngrx/signals";
+import {
+  patchState,
+  signalStore,
+  withHooks,
+  withMethods,
+  withState,
+} from '@ngrx/signals';
 import { tapResponse } from '@ngrx/operators';
-import { setAllEntities, withEntities } from '@ngrx/signals/entities'
-import { Good } from "../models/good.model";
-import { inject } from "@angular/core";
-import { ProductsService } from "../services/products.service";
+import {
+  removeEntities,
+  setAllEntities,
+  updateEntity,
+  withEntities,
+} from '@ngrx/signals/entities';
+import { Good } from '../models/good.model';
+import { inject } from '@angular/core';
+import { ProductsService } from '../services/products.service';
 import { rxMethod } from '@ngrx/signals/rxjs-interop';
-import { debounceTime, distinctUntilChanged, pipe, switchMap, tap } from "rxjs";
+import { debounceTime, distinctUntilChanged, pipe, switchMap, tap } from 'rxjs';
 
 interface MetaDateGoodsStore {
   isLoading: boolean;
+  selectedGoods: { [id: string]: number | undefined };
+  selectedCounter: number;
 }
 
 const initialState: MetaDateGoodsStore = {
-  isLoading: false
-}
+  isLoading: false,
+  selectedGoods: {},
+  selectedCounter: 0,
+};
 
 export const GoodsStore = signalStore(
-    { providedIn: 'root' },
-    withState(initialState),
-    withEntities<Good>(),
-    withMethods((store, productService = inject(ProductsService)) => ({
-        load: rxMethod<void>(pipe(
-          debounceTime(300),
-          distinctUntilChanged(),
-          tap(() => patchState(store, { isLoading: true })),
-          switchMap(() => {
-            return productService.getProducts().pipe(
-              tapResponse({
-                next: (goods) => patchState(store, setAllEntities(goods)),
-                error: console.error,
-                finalize: () => patchState(store, { isLoading: false }),
-              })
-            );
-          })
-        ))
-    })),
-    withHooks({ onInit: (store) => store.load() })
-  );
+  { providedIn: 'root' },
+  withState(initialState),
+  withEntities<Good>(),
+  withMethods((store, productService = inject(ProductsService)) => ({
+    load: rxMethod<void>(
+      pipe(
+        debounceTime(300),
+        distinctUntilChanged(),
+        tap(() => patchState(store, { isLoading: true })),
+        switchMap(() => {
+          return productService.getProducts().pipe(
+            tapResponse({
+              next: (goods) => patchState(store, setAllEntities(goods)),
+              error: console.error,
+              finalize: () => patchState(store, { isLoading: false }),
+            })
+          );
+        })
+      )
+    ),
+    removeSelectedProducts: rxMethod<void>(
+      pipe(
+        tap(() => patchState(store, { isLoading: true })),
+        switchMap(() => {
+          const idsToRemove = Object.keys(store.selectedGoods());
+          return productService.removeProducts(idsToRemove).pipe(
+            tapResponse({
+              next: (res) => patchState(store, removeEntities(idsToRemove)),
+              error: console.error,
+              finalize: () => {
+                patchState(store, (state) => {
+                  return {
+                    ...state,
+                    selectedGoods: {},
+                    selectedCounter: 0,
+                    isLoading: false,
+                  };
+                });
+              },
+            })
+          );
+        })
+      )
+    ),
+    selectAllProducts() {
+      patchState(store, (state) => {
+        const selectedGoods: { [id: string]: number | undefined } = {};
+        const goods = store.entities();
+        let counter = 0;
+        for (const good of goods) {
+          counter++;
+          selectedGoods[good.id] = counter;
+        }
+        return {
+          ...state,
+          selectedGoods,
+          selectedCounter: counter,
+        };
+      });
+    },
+    unselectAllProducts() {
+      patchState(store, (state) => {
+        return {
+          ...state,
+          selectedGoods: {},
+          selectedCounter: 0,
+        };
+      });
+    },
+    selectUnSelectProduct(id: string) {
+      if (store.selectedGoods()[id]) {
+        // patchState(store, updateEntity({ id, changes: { selected: false } }));
+        patchState(store, (state) => {
+          const selectedGoods = { ...state.selectedGoods };
+          selectedGoods[id] = undefined;
+          return {
+            ...state,
+            selectedGoods,
+            selectedCounter: state.selectedCounter - 1,
+          };
+        });
+        return;
+      }
+      // patchState(store, updateEntity({ id, changes: { selected: true } }));
+      patchState(store, (state) => {
+        const selectedGoods = { ...state.selectedGoods };
+        selectedGoods[id] = state.selectedCounter + 1;
+        return {
+          ...state,
+          selectedGoods,
+          selectedCounter: state.selectedCounter + 1,
+        };
+      });
+    },
+  })),
+  withHooks({ onInit: (store) => store.load() })
+);

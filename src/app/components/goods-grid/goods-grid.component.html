@@ -1,9 +1,10 @@
 <div class="goods-grid-layout">
-    <div class="btn-panel">
+    <div *ngIf="!selectMode"
+         class="btn-panel">
         <div class="buttons-and-search"
              [class.row-view]="isProductList()">
             <a role="button"
-               class="filtering-sorting-btn"
+               class="square-pnl-btn"
                style="margin-right: 10px">
                 <div>
                     <img src="assets/icons/funnel.svg"
@@ -15,7 +16,7 @@
                 </div>
             </a>
             <a role="button"
-               class="filtering-sorting-btn">
+               class="square-pnl-btn">
                 <div>
                     <img src="assets/icons/sorting-arrows.svg"
                          alt="icon">
@@ -33,6 +34,14 @@
             </div>
         </div>
         <div class="view-switcher">
+            <a role="button"
+               class="square-pnl-btn"
+               (click)="switchModeToSelectCards()">
+                <div>
+                    <img src="assets/icons/ch_mode_to_select_icon.svg"
+                         alt="icon">
+                </div>
+            </a>
             <a role="button"
                class="view-switcher-list"
                [class.view-switcher-selected]="isProductList()"
@@ -61,6 +70,60 @@
             </a>
         </div>
     </div>
+    <div *ngIf="selectMode"
+         class="btn-panel">
+        <div class="left-select-btns">
+            <a role="button"
+               class="square-pnl-btn blue">
+                <div>
+                    <img src="assets/icons/trademark_icon.svg"
+                         alt="icon">
+                </div>
+            </a>
+            <a role="button"
+               class="square-pnl-btn blue">
+                <div>
+                    <img src="assets/icons/squares_circle_icon.svg"
+                         alt="icon">
+                </div>
+            </a>
+            <a role="button"
+               class="square-pnl-btn"
+               [class.remove-products-disabled]="selectedCounter() === 0"
+               (click)="removeSelectedProducts()">
+                <div>
+                    <img src="assets/icons/trash_bin_icon.svg"
+                         alt="icon">
+                </div>
+            </a>
+        </div>
+        <div class="right-select-btns">
+            <a role="button"
+               class="square-pnl-btn blue"
+               (click)="selectAllCards()">
+                <div>
+                    <img src="assets/icons/select_all_icon.svg"
+                         alt="icon">
+                </div>
+            </a>
+            <a role="button"
+               class="square-pnl-btn blue"
+               (click)="unselectAllCards()">
+                <div>
+                    <img src="assets/icons/unselect_all_icon.svg"
+                         alt="icon">
+                </div>
+            </a>
+            <a role="button"
+               class="square-pnl-btn"
+               (click)="switchToRegularMode()">
+                <div>
+                    <img src="assets/icons/red_cross_icon.svg"
+                         alt="icon">
+                </div>
+            </a>
+        </div>
+    </div>
     <div [@fadeInOut]
          class="goods-container"
          [class.collapsed]="isMenuCollapsed()"
@@ -71,7 +134,19 @@
              [class.collapsed]="isMenuCollapsed()"
              *ngFor="let good of filteredGoods()"
              (click)="onCardClick(good)">
-            <good-card [good]="good"></good-card>
+            <div class="selected-icon"
+                 *ngIf="selectMode">
+                <div *ngIf="!!selectedGoods()[good.id]">
+                    <img src="assets/icons/selected-mark.svg"
+                         alt="icon">
+                </div>
+                <div *ngIf="!selectedGoods()[good.id]">
+                    <img src="assets/icons/select-mode-mark.svg"
+                         alt="icon">
+                </div>
+            </div>
+            <good-card [good]="good"
+                       [selected]="!!selectedGoods()[good.id]"></good-card>
         </div>
     </div>
     <div [@fadeInOut]
@@ -95,7 +170,16 @@
         </div>
         <div *ngFor="let good of filteredGoods()"
              (click)="onCardClick(good)">
-            <good-row [good]="good"></good-row>
+            <div class="selected-icon"
+                 *ngIf="selectMode">
+                <div *ngIf="!!selectedGoods()[good.id]"
+                     class="selected-icon-list-view">
+                    <img src="assets/icons/selected-mark-list-view.svg"
+                         alt="icon">
+                </div>
+            </div>
+            <good-row [good]="good"
+                      [selected]="!!selectedGoods()[good.id]"></good-row>
         </div>
     </div>
 </div>

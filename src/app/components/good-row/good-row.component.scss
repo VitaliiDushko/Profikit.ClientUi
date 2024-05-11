@@ -1,107 +1,110 @@
-@import '../../../shared.scss';
+@import "../../../shared.scss";
 
 .main-container {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    width: 100%;
-    height: 50px;
-    border-radius: 10px;
-    background: #f5f5f5;
-    margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  height: 50px;
+  border-radius: 10px;
+  background: #f5f5f5;
+  margin-bottom: 10px;
+}
+
+.main-container.selected {
+  background-color: rgba(142, 152, 252, 0.2); /* #8E98FC with 20% opacity */
 }
 
 .image-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 35px;
-    height: 35px;
-    min-width: 35px;
-    margin-left: 20px;
-    background-color: #f5f5f5;
-    border-radius: 5px;
-    border: solid 1px #a7a7a7;
-    overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 35px;
+  height: 35px;
+  min-width: 35px;
+  margin-left: 20px;
+  background-color: #f5f5f5;
+  border-radius: 5px;
+  border: solid 1px #a7a7a7;
+  overflow: hidden;
 }
 
 .image-container img {
-    max-width: 100%;
-    max-height: 100%;
-    height: auto;
-    width: auto;
+  max-width: 100%;
+  max-height: 100%;
+  height: auto;
+  width: auto;
 }
 
-
 .good-title {
-    color: #343434;
-    margin-left: 5px;
-    font-family: Baloo2-Medium;
-    font-size: 15px;
-    color: black;
-    min-width: calc(13vw);
-    max-width: calc(13vw);
-    margin-right: 10px;
-    white-space: nowrap; /* Prevent text from wrapping to the next line */
-    overflow: hidden; /* Hide overflow text */
-    text-overflow: ellipsis; /* Show ellipsis (...) for overflow text */
+  color: #343434;
+  margin-left: 5px;
+  font-family: Baloo2-Medium;
+  font-size: 15px;
+  color: black;
+  min-width: calc(13vw);
+  max-width: calc(13vw);
+  margin-right: 10px;
+  white-space: nowrap; /* Prevent text from wrapping to the next line */
+  overflow: hidden; /* Hide overflow text */
+  text-overflow: ellipsis; /* Show ellipsis (...) for overflow text */
 }
 
 .good-category-brand-container {
-    min-width: calc(8vw);
-    max-width: calc(8vw);
+  min-width: calc(8vw);
+  max-width: calc(8vw);
 }
 
 .good-category {
-    background-color: $dark-gray-background;
-    border-radius: 5px;
-    color: white;
-    text-align: center;
-    padding: 0px 8px;
-    min-width: 90px;
-    max-width: 90px;
-    height: 20px;
-    margin-right: 10px;
-    font-size: 12px;
-    font-family: Baloo2-Medium;
-    font-size: 12px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+  background-color: $dark-gray-background;
+  border-radius: 5px;
+  color: white;
+  text-align: center;
+  padding: 0px 8px;
+  min-width: 90px;
+  max-width: 90px;
+  height: 20px;
+  margin-right: 10px;
+  font-size: 12px;
+  font-family: Baloo2-Medium;
+  font-size: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .good-brand {
-    background-color: $dark-gray-background;
-    border-radius: 5px;
-    color: white;
-    text-align: center;
-    padding: 0px 8px;
-    min-width: 90px;
-    max-width: 90px;
-    height: 20px;
-    margin-right: 10px;
-    font-size: 12px;
-    font-family: Baloo2-Medium;
-    font-size: 12px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+  background-color: $dark-gray-background;
+  border-radius: 5px;
+  color: white;
+  text-align: center;
+  padding: 0px 8px;
+  min-width: 90px;
+  max-width: 90px;
+  height: 20px;
+  margin-right: 10px;
+  font-size: 12px;
+  font-family: Baloo2-Medium;
+  font-size: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
-  /* Medium devices (tablets, 768px and up) */
-  @media (max-width: 1200px) {
-    .good-brand {
-        min-width: 60px;
-        max-width: 60px;
-        font-size: 10px;
-    }
-    .good-category {
-        min-width: 60px;
-        max-width: 60px;
-        font-size: 10px;
-    }
+/* Medium devices (tablets, 768px and up) */
+@media (max-width: 1200px) {
+  .good-brand {
+    min-width: 60px;
+    max-width: 60px;
+    font-size: 10px;
   }
-  
+  .good-category {
+    min-width: 60px;
+    max-width: 60px;
+    font-size: 10px;
+  }
+}
+
 //   /* Large devices (desktops, 992px and up) */
 //   @media (min-width: 992px) {
 //     .width-for-name {
@@ -109,7 +112,7 @@
 //       max-width: 170px; /* Adjust as needed */
 //     }
 //   }
-  
+
 //   /* Extra large devices (large desktops, 1200px and up) */
 //   @media (min-width: 1200px) {
 //     .width-for-name {
@@ -118,142 +121,141 @@
 //     }
 //   }
 
-
 .good-ranking {
-    align-items: center;
-    justify-content: center;
-    display: flex;
-    margin-top: -20px;
-    min-width: calc(8vw);
-    max-width: calc(8vw);
-    margin-right: 10px;
+  align-items: center;
+  justify-content: center;
+  display: flex;
+  margin-top: -20px;
+  min-width: calc(8vw);
+  max-width: calc(8vw);
+  margin-right: 10px;
 }
 
 .good-ranking div {
-    width: 79px;
-    background: $light-gray-background;
-    z-index: 100;
-    height: 43px;
-    display: flex;
-    margin-left: -50px;
-    margin-top: 20px;
-    align-items: center;
-    justify-content: center;
-    padding-bottom: 20px;
-    border: 1px solid $light-gray-border;
-    border-radius: 10px;
+  width: 79px;
+  background: $light-gray-background;
+  z-index: 100;
+  height: 43px;
+  display: flex;
+  margin-left: -50px;
+  margin-top: 20px;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 20px;
+  border: 1px solid $light-gray-border;
+  border-radius: 10px;
 }
 
 .ranking-number-first {
-    font-family: 'Baloo2-ExtraBold';
-    font-size: 24px;
-    margin-top: 10px;
-    color: $red-orange;
+  font-family: "Baloo2-ExtraBold";
+  font-size: 24px;
+  margin-top: 10px;
+  color: $red-orange;
 }
 
 .ranking-number-delimiter {
-    font-family: 'Baloo2-SemiBold';
-    font-size: 24px;
-    background: linear-gradient(to right, $regular-orange, $red-orange);
-    margin-top: 22px;
-    margin-left: 1px;
-    margin-right: 1px;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    /* Hide the text color */
-    -webkit-text-fill-color: transparent;
-    /* For WebKit browsers */
+  font-family: "Baloo2-SemiBold";
+  font-size: 24px;
+  background: linear-gradient(to right, $regular-orange, $red-orange);
+  margin-top: 22px;
+  margin-left: 1px;
+  margin-right: 1px;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  /* Hide the text color */
+  -webkit-text-fill-color: transparent;
+  /* For WebKit browsers */
 }
 
 .ranking-number-second {
-    font-family: 'Baloo2-SemiBold';
-    font-size: 24px;
-    margin-top: 35px;
-    color: $regular-orange;
+  font-family: "Baloo2-SemiBold";
+  font-size: 24px;
+  margin-top: 35px;
+  color: $regular-orange;
 }
 
 .good-minmaxpricevalue {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 16px;
-    min-width: calc(8vw);
-    max-width: calc(8vw);
-    font-family: 'Baloo2-SemiBold';
-    font-weight: 600;
-    color: $dark-gray-background;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  min-width: calc(8vw);
+  max-width: calc(8vw);
+  font-family: "Baloo2-SemiBold";
+  font-weight: 600;
+  color: $dark-gray-background;
 }
 
 .good-minmaxpricevalue span:nth-child(1) {
-    color: $regular-orange;
+  color: $regular-orange;
 }
 
 .good-minmaxpricevalue span:nth-child(2) {
-    background: linear-gradient(to right, $regular-orange, $red-orange);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    /* Hide the text color */
-    -webkit-text-fill-color: transparent;
-    /* For WebKit browsers */
+  background: linear-gradient(to right, $regular-orange, $red-orange);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  /* Hide the text color */
+  -webkit-text-fill-color: transparent;
+  /* For WebKit browsers */
 }
 
 .good-minmaxpricevalue span:nth-child(3) {
-    color: $red-orange;
+  color: $red-orange;
 }
 
 .good-clientpricevalue {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 16px;
-    font-family: 'Baloo2-SemiBold';
-    font-weight: 600;
-    min-width: calc(8vw);
-    max-width: calc(8vw);
-    color: $regular-scarlet
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 16px;
+  font-family: "Baloo2-SemiBold";
+  font-weight: 600;
+  min-width: calc(8vw);
+  max-width: calc(8vw);
+  color: $regular-scarlet;
 }
 
 .good-lastcheckchangevalue-container {
-    display: flex;
-    justify-content: center;
-    min-width: calc(8vw);
-    max-width: calc(8vw);
+  display: flex;
+  justify-content: center;
+  min-width: calc(8vw);
+  max-width: calc(8vw);
 }
 
 .good-lastcheckchangevalue {
-    display: flex;
-    align-items: center;
-    justify-content: end;
-    font-size: 13px;
-    color: #7A7A7A;
-    font-family: "Baloo2";
-    font-style: normal;
-    font-weight: 400;
-    line-height: normal;
-    margin-left: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  font-size: 13px;
+  color: #7a7a7a;
+  font-family: "Baloo2";
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  margin-left: 8px;
 }
 
 .good-lastpricechvalue {
-    text-align: right;
-    font-size: 13px;
-    font-family: 'Baloo2-SemiBold';
+  text-align: right;
+  font-size: 13px;
+  font-family: "Baloo2-SemiBold";
 }
 
 .button-actions {
-    font-family: Baloo2;
-    font-weight: 900;
-    font-size: 40px;
-    margin-right: 20px;
-    margin-bottom: 18px;
-    min-width: 50px;
-    display: flex;
-    justify-content: end;
-    color: black;
-    text-decoration: none;
+  font-family: Baloo2;
+  font-weight: 900;
+  font-size: 40px;
+  margin-right: 20px;
+  margin-bottom: 18px;
+  min-width: 50px;
+  display: flex;
+  justify-content: end;
+  color: black;
+  text-decoration: none;
 }
 
 .button-actions .action-dot {
-    margin-left: 3px;
+  margin-left: 3px;
 }

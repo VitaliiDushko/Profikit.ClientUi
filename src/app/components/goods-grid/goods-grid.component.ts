@@ -28,6 +28,8 @@ import { ModalService } from '../modal/modal.service';
 import { ModalAddProductComponent } from '../modal-add-product/modal-add-product.component';
 import { AppStateStore } from '../../store/app-state.store';
 import { ModalAddProductModel } from '../modal-add-product/modal-add-product.model';
+import { ModalConfirm } from '../modal-confirm/modal-confirm.component';
+import { ModalConfirmModel } from '../modal-confirm/modal-confirm.model';
 
 @Component({
   selector: 'goods-grid',
@@ -54,6 +56,9 @@ export class GoodsGridComponent implements OnInit {
   private readonly router = inject(Router);
   private readonly modalService = inject(ModalService);
   private goods = this.store.entities;
+  selectMode = false;
+  selectedGoods = this.store.selectedGoods;
+  selectedCounter = this.store.selectedCounter;
   screenWidth: number = 0;
   isMenuCollapsed = this.appStateStore.isMenuCollapsed;
   isProductList = this.appStateStore.isProductList;
@@ -84,6 +89,10 @@ export class GoodsGridComponent implements OnInit {
   ngOnInit(): void {}
 
   onCardClick(good: Good) {
+    if (this.selectMode) {
+      this.selectCard(good.id);
+      return;
+    }
     this.router.navigate(['/products/details', good.id]);
     // this.router.navigate(['/destination-page', { data: good }]);
   }
@@ -115,6 +124,26 @@ export class GoodsGridComponent implements OnInit {
     );
   }
 
+  removeSelectedProducts() {
+    this.modalService.open(
+      ModalConfirm,
+      {
+        noCloseOnBackgroundClick: true,
+        smallMode: true,
+      },
+      {
+        title: 'Confirm removal',
+        message: `Are you sure you want to delete ${this.selectedCounter()} selected products?`,
+      } as ModalConfirmModel,
+      (confirmed: boolean) => {
+        if (confirmed) {
+          debugger;
+          this.store.removeSelectedProducts();
+        }
+      }
+    );
+  }
+
   // openModalTemplate(view: TemplateRef<Element>) {
   //   this.modalService.open(this.vcr, view, {
   //     animations: {
@@ -134,5 +163,26 @@ export class GoodsGridComponent implements OnInit {
 
   close() {
     this.modalService.close();
+  }
+
+  switchModeToSelectCards() {
+    this.selectMode = true;
+  }
+
+  switchToRegularMode() {
+    this.store.unselectAllProducts();
+    this.selectMode = false;
+  }
+
+  selectAllCards() {
+    this.store.selectAllProducts();
+  }
+
+  unselectAllCards() {
+    this.store.unselectAllProducts();
+  }
+
+  private selectCard(id: string) {
+    this.store.selectUnSelectProduct(id);
   }
 }

@@ -1,4 +1,5 @@
 <div class="good-card"
+     [class.selected]="selected"
      [class.collapsed]="isMenuCollapsed()">
   <h3 class="good-title">
     {{ good?.name }}
@@ -8,7 +9,8 @@
   <div class="good-category">{{ good?.category }}</div>
   <div class="good-brand">{{ good?.brand }}</div>
   <div class="good-minmaxprice">Min / max</div>
-  <div class="good-ranking">
+  <div class="good-ranking"
+       [class.selected]="selected">
     <div>
       <span class="ranking-number-first">{{good?.ranking}}</span><span class="ranking-number-delimiter">/</span><span
             class="ranking-number-second">{{good?.numberOfGoods}}</span>

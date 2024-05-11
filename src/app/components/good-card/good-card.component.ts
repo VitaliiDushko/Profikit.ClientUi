@@ -12,6 +12,7 @@ import { AppStateStore } from '../../store/app-state.store';
   styleUrl: './good-card.component.scss',
 })
 export class GoodCardComponent {
+  @Input() selected: boolean = false;
   @Input() good: Good | undefined = undefined;
   private readonly appStateStore = inject(AppStateStore);
   isMenuCollapsed = this.appStateStore.isMenuCollapsed;

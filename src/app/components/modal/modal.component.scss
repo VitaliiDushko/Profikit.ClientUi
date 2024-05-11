@@ -9,9 +9,19 @@
   padding: 25px 30px 30px 30px;
 }
 
+.modal-content.small-mode {
+  border-radius: 4px;
+  aspect-ratio: 90 / 49;
+  min-width: 35vw;
+  padding: 25px 30px 30px 30px;
+}
+
 @media (min-width: 1901px) {
   .modal-content {
     min-width: 60vw;
+  }
+  .modal-content.small-mode {
+    min-width: 35vw;
   }
 }
 
@@ -19,11 +29,17 @@
   .modal-content {
     min-width: 70vw;
   }
+  .modal-content.small-mode {
+    min-width: 35vw;
+  }
 }
 
 @media (max-width: 1600px) {
   .modal-content {
     min-width: 75vw;
+  }
+  .modal-content.small-mode {
+    min-width: 35vw;
   }
 }
 
@@ -31,11 +47,17 @@
   .modal-content {
     min-width: 80vw;
   }
+  .modal-content.small-mode {
+    min-width: 35vw;
+  }
 }
 
 @media (max-width: 1390px) {
   .modal-content {
     min-width: 85vw;
+  }
+  .modal-content.small-mode {
+    min-width: 35vw;
   }
 }
 

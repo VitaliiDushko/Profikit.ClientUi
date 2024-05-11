@@ -5,4 +5,5 @@ export interface ProfikitUrls {
   addCompetitorLinks: string;
   scrapeAndParseLink: string;
   getUserProfiles: string;
+  removeProducts: string;
 }

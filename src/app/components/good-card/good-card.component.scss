@@ -25,6 +25,10 @@
   transition: width 0.5s ease-in-out;
 }
 
+.good-card.selected {
+  background-color: rgba(142, 152, 252, 0.2); /* #8E98FC with 20% opacity */
+}
+
 .good-card.collapsed {
   width: 385px;
 }
@@ -302,6 +306,10 @@
   padding-bottom: 20px;
   border: 1px solid $light-gray-border;
   border-radius: 10px;
+}
+
+.good-ranking.selected div {
+  background-color: rgba(142, 152, 252, 0.02); /* #8E98FC with 20% opacity */
 }
 
 .ranking-number-first {

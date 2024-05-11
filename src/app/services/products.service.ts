@@ -6,6 +6,7 @@ import { ConfigService } from './config.service';
 import { ProfikitUrls } from '../models/profikit-urls.model';
 import { mapCompetitorsProducts, mapGoods } from './mapper.functions';
 import { CompetitorsProduct } from '../models/competitors-product.model';
+import { RemoveProductsModel } from '../models/remove-products.model';
 
 @Injectable({
   providedIn: 'root',
@@ -23,6 +24,20 @@ export class ProductsService {
         return mapGoods(res);
       })
     );
+  }
+
+  removeProducts(ids: string[]): Observable<boolean> {
+    return this.http
+      .delete(this.urls.removeProducts, {
+        body: {
+          idsToRemove: ids,
+        } as RemoveProductsModel,
+      })
+      .pipe(
+        map((res) => {
+          return true;
+        })
+      );
   }
 
   getCompetitorsProductsList(

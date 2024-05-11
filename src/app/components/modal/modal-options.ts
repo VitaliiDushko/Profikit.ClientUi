@@ -10,5 +10,6 @@ export interface ModalOptions {
   bodySize?: {
     minHeight?: string;
   };
+  smallMode?: boolean;
   noCloseOnBackgroundClick?: boolean;
 }

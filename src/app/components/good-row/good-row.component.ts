@@ -8,8 +8,9 @@ import { Good } from '../../models/good.model';
   standalone: true,
   imports: [CommonModule, DateCustomFormatPipe],
   templateUrl: './good-row.component.html',
-  styleUrl: './good-row.component.scss'
+  styleUrl: './good-row.component.scss',
 })
 export class GoodRowComponent {
+  @Input() selected: boolean = false;
   @Input() good: Good | undefined = undefined;
 }

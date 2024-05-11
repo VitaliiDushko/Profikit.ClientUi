@@ -1,7 +1,8 @@
 <div [class.modal-closed]="!isOpen">
   <section class="modal"
            #modal>
-    <div class="modal-content">
+    <div class="modal-content"
+         [class.small-mode]="!!options?.smallMode">
       <ng-container #contentPlaceholder></ng-container>
     </div>
   </section>

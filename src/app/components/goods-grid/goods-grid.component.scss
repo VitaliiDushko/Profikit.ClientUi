@@ -207,7 +207,7 @@
   min-width: 447px;
 }
 
-.filtering-sorting-btn {
+.square-pnl-btn {
   width: 40px;
   height: 40px;
   display: flex;
@@ -219,12 +219,30 @@
   transition: filter 0.2s ease;
 }
 
-.filtering-sorting-btn:hover {
+.square-pnl-btn.blue {
+  background: #d8dbff;
+}
+
+.square-pnl-btn:hover {
   filter: brightness(94%);
 }
 
-.filtering-sorting-btn div {
+.square-pnl-btn div {
   display: flex;
+}
+
+.selected-icon {
+  height: 0px;
+}
+
+.selected-icon span {
+  left: -21px;
+  position: relative;
+  top: -5px;
+  font-family: "Baloo2";
+  font-size: 14px;
+  font-weight: 500;
+  color: white;
 }
 
 .view-switcher {
@@ -248,6 +266,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  margin-left: 15px;
   cursor: pointer;
   transition: filter 0.2s ease;
 }
@@ -278,6 +297,21 @@
 
 .view-switcher-list:hover {
   filter: brightness(94%);
+}
+
+.left-select-btns {
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  gap: 15px;
+  margin-left: 20px;
+}
+
+.right-select-btns {
+  display: flex;
+  justify-content: end;
+  gap: 15px;
+  align-items: center;
 }
 
 .search-box-icon {
@@ -414,4 +448,20 @@ input.search-box:focus {
 .goods-list-container {
   margin-left: 20px;
   width: calc(100% - 20px);
+}
+
+.square-pnl-btn.remove-products-disabled {
+  background-color: #ddd;
+  cursor: not-allowed;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.square-pnl-btn.remove-products-disabled img {
+  filter: grayscale(100%) brightness(50%) contrast(70%);
+}
+
+.selected-icon-list-view {
+  display: flex;
+  justify-content: end;
 }
