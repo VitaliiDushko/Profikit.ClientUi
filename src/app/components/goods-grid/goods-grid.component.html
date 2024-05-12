@@ -172,9 +172,14 @@
              (click)="onCardClick(good)">
             <div class="selected-icon"
                  *ngIf="selectMode">
+                <div *ngIf="!selectedGoods()[good.id]"
+                     class="selected-icon-list-view">
+                    <img src="assets/icons/select-mode-mark-lv.svg"
+                         alt="icon">
+                </div>
                 <div *ngIf="!!selectedGoods()[good.id]"
                      class="selected-icon-list-view">
-                    <img src="assets/icons/selected-mark-list-view.svg"
+                    <img src="assets/icons/selected-mark-lv.svg"
                          alt="icon">
                 </div>
             </div>
