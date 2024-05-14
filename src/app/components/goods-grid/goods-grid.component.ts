@@ -30,11 +30,12 @@ import { AppStateStore } from '../../store/app-state.store';
 import { ModalAddProductModel } from '../modal-add-product/modal-add-product.model';
 import { ModalConfirm } from '../modal-confirm/modal-confirm.component';
 import { ModalConfirmModel } from '../modal-confirm/modal-confirm.model';
+import { GoodsBtnBarComponent } from '../goods-btn-bar/goods-btn-bar.component';
 
 @Component({
   selector: 'goods-grid',
   standalone: true,
-  imports: [CommonModule, GoodCardComponent, GoodRowComponent, FormsModule],
+  imports: [CommonModule, GoodCardComponent, GoodRowComponent, GoodsBtnBarComponent, FormsModule],
   templateUrl: './goods-grid.component.html',
   styleUrl: './goods-grid.component.scss',
   animations: [
@@ -56,19 +57,13 @@ export class GoodsGridComponent implements OnInit {
   private readonly router = inject(Router);
   private readonly modalService = inject(ModalService);
   private goods = this.store.entities;
-  selectMode = false;
   selectedGoods = this.store.selectedGoods;
   selectedCounter = this.store.selectedCounter;
+  goodsFilter = this.appStateStore.productsFilter;
+  isSelectMode = this.appStateStore.isProductsSelectMode;
   screenWidth: number = 0;
   isMenuCollapsed = this.appStateStore.isMenuCollapsed;
   isProductList = this.appStateStore.isProductList;
-  searchSig = signal<string>('');
-  searchSigToObserve = toSignal(
-    toObservable(this.searchSig).pipe(
-      debounceTime(300), // Wait for 300ms pause in events
-      distinctUntilChanged()
-    )
-  );
 
   constructor() {
     this.onResize();
@@ -80,7 +75,7 @@ export class GoodsGridComponent implements OnInit {
   }
 
   filteredGoods = computed(() => {
-    const searchValue = this.searchSigToObserve()?.toLowerCase() || '';
+    const searchValue = this.goodsFilter()?.toLowerCase() || '';
     return searchValue
       ? this.goods()?.filter((g) => g.name.toLowerCase().includes(searchValue))
       : this.goods();
@@ -89,7 +84,7 @@ export class GoodsGridComponent implements OnInit {
   ngOnInit(): void {}
 
   onCardClick(good: Good) {
-    if (this.selectMode) {
+    if (this.isSelectMode()) {
       this.selectCard(good.id);
       return;
     }
@@ -106,42 +101,6 @@ export class GoodsGridComponent implements OnInit {
     } else {
       return 'cols3';
     }
-  }
-
-  switchViewToCards(cardViewRequested: boolean) {
-    this.appStateStore.updateProductsView(!cardViewRequested);
-  }
-
-  openAddProductModal() {
-    this.modalService.open(
-      ModalAddProductComponent,
-      {
-        //TO DO
-        noCloseOnBackgroundClick: false,
-      },
-      { data: undefined } as ModalAddProductModel,
-      (data: any) => {}
-    );
-  }
-
-  removeSelectedProducts() {
-    this.modalService.open(
-      ModalConfirm,
-      {
-        noCloseOnBackgroundClick: true,
-        smallMode: true,
-      },
-      {
-        title: 'Confirm removal',
-        message: `Are you sure you want to delete ${this.selectedCounter()} selected products?`,
-      } as ModalConfirmModel,
-      (confirmed: boolean) => {
-        if (confirmed) {
-          debugger;
-          this.store.removeSelectedProducts();
-        }
-      }
-    );
   }
 
   // openModalTemplate(view: TemplateRef<Element>) {
@@ -163,23 +122,6 @@ export class GoodsGridComponent implements OnInit {
 
   close() {
     this.modalService.close();
-  }
-
-  switchModeToSelectCards() {
-    this.selectMode = true;
-  }
-
-  switchToRegularMode() {
-    this.store.unselectAllProducts();
-    this.selectMode = false;
-  }
-
-  selectAllCards() {
-    this.store.selectAllProducts();
-  }
-
-  unselectAllCards() {
-    this.store.unselectAllProducts();
   }
 
   private selectCard(id: string) {

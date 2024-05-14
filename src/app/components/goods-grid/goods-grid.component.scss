@@ -1,17 +1,10 @@
 .goods-grid-layout {
+  padding-top: 125px;
   display: flex;
   flex-direction: column;
   justify-content: start;
   align-items: center;
   margin-top: 10px;
-}
-
-.btn-panel {
-  display: flex;
-  justify-content: space-between;
-  width: 100%;
-  margin-top: 10px;
-  margin-bottom: 10px;
 }
 
 .goods-container {
@@ -155,80 +148,11 @@
   }
 }
 
-.add-product-button {
-  width: 161px;
-  height: 40px;
-  border-radius: 10px;
-  background: #ffe7dc;
-  display: flex;
-  justify-content: start;
-  align-items: center;
-  margin-left: 15px;
-  //align-self: flex-end;
-  cursor: pointer;
-  transition: filter 0.2s ease;
-}
-
-.add-product-button:hover {
-  filter: brightness(94%);
-}
-
-.add-product-button-text {
-  color: #f04e04;
-  font-family: "Baloo2";
-  font-size: 16px;
-  font-style: normal;
-  font-weight: 600;
-  line-height: normal;
-  margin-left: 24px;
-  margin-right: 9px;
-}
-
-.add-product-button-icon {
-  display: flex;
-}
-
 .search-view-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   align-self: stretch;
-}
-
-.buttons-and-search {
-  display: flex;
-  justify-content: start;
-  width: 447px;
-  margin-left: 20px;
-}
-
-.buttons-and-search.row-view {
-  width: 100%;
-  min-width: 447px;
-}
-
-.square-pnl-btn {
-  width: 40px;
-  height: 40px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  cursor: pointer;
-  border-radius: 10px;
-  background: #ffe7dc;
-  transition: filter 0.2s ease;
-}
-
-.square-pnl-btn.blue {
-  background: #d8dbff;
-}
-
-.square-pnl-btn:hover {
-  filter: brightness(94%);
-}
-
-.square-pnl-btn div {
-  display: flex;
 }
 
 .selected-icon {
@@ -245,119 +169,11 @@
   color: white;
 }
 
-.view-switcher {
-  display: flex;
-  justify-content: end;
-}
-
-.view-switcher-list.view-switcher-selected {
-  background: #a7a7a7;
-}
-
-.view-switcher-cards.view-switcher-selected {
-  background: #a7a7a7;
-}
-
-.view-switcher-list {
-  width: 62px;
-  height: 40px;
-  border-radius: 10px 0px 0px 10px;
-  background: #f5f5f5;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin-left: 15px;
-  cursor: pointer;
-  transition: filter 0.2s ease;
-}
-
-.view-switcher-list div {
-  display: flex;
-}
-
-.view-switcher-cards {
-  width: 62px;
-  height: 40px;
-  border-radius: 0px 10px 10px 0px;
-  background: #f5f5f5;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  cursor: pointer;
-  transition: filter 0.2s ease;
-}
-
-.view-switcher-cards div {
-  display: flex;
-}
-
-.view-switcher-cards:hover {
-  filter: brightness(94%);
-}
-
-.view-switcher-list:hover {
-  filter: brightness(94%);
-}
-
-.left-select-btns {
-  display: flex;
-  justify-content: start;
-  align-items: center;
-  gap: 15px;
-  margin-left: 20px;
-}
-
 .right-select-btns {
   display: flex;
   justify-content: end;
   gap: 15px;
   align-items: center;
-}
-
-.search-box-icon {
-  z-index: 101;
-  position: relative;
-  left: 30px;
-  top: 5px;
-}
-
-.search-box {
-  width: 232px;
-  height: 40px;
-  border-radius: 10px;
-  border: none;
-  background: #f5f5f5;
-  padding: 0;
-  padding-left: 40px;
-  padding-right: 10px;
-
-  color: black;
-  font-family: Baloo2;
-  font-size: 16px;
-  font-style: normal;
-  font-weight: 400;
-  line-height: normal;
-  transition: filter 0.2s ease;
-}
-
-input.search-box:hover {
-  filter: brightness(94%);
-}
-
-input.search-box:focus {
-  //outline: none; /* This removes the outline */
-  outline-color: #a7a7a7;
-  //border: 1px solid #4CAF50; /* You can define a custom border */
-  // box-shadow: 0 0 5px #4CAF50; /* Optional: Add a glow effect */
-}
-
-.search-box::placeholder {
-  color: #7f736e;
-  font-family: Baloo2;
-  font-size: 16px;
-  font-style: normal;
-  font-weight: 400;
-  line-height: normal;
 }
 
 .row-captions-container {
@@ -448,17 +264,6 @@ input.search-box:focus {
 .goods-list-container {
   margin-left: 20px;
   width: calc(100% - 20px);
-}
-
-.square-pnl-btn.remove-products-disabled {
-  background-color: #ddd;
-  cursor: not-allowed;
-  opacity: 0.5;
-  pointer-events: none;
-}
-
-.square-pnl-btn.remove-products-disabled img {
-  filter: grayscale(100%) brightness(50%) contrast(70%);
 }
 
 .selected-icon-list-view {

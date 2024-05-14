@@ -12,6 +12,8 @@ export type AppState = {
   title: string;
   subtitle: string;
   currentPagePath: string;
+  productsFilter: string;
+  isProductsSelectMode: boolean;
   isMenuCollapsed: boolean;
   isProductList: boolean;
 };
@@ -20,6 +22,8 @@ const initialState: AppState = {
   title: '',
   subtitle: '',
   currentPagePath: '',
+  productsFilter: '',
+  isProductsSelectMode: false,
   isMenuCollapsed: false,
   isProductList: false,
 };
@@ -34,6 +38,18 @@ export const AppStateStore = signalStore(
         title: pageTitle,
         subtitle: '',
         currentPagePath: currentPagePath,
+      }));
+    },
+    updateProductsFilter(filter: string): void {
+      patchState(store, (state) => ({
+        ...state,
+        productsFilter: filter,
+      }));
+    },
+    updateProductsSelectMode(isSelectable: boolean): void {
+      patchState(store, (state) => ({
+        ...state,
+        isProductsSelectMode: isSelectable,
       }));
     },
     updateSubtitle(subtitle: string): void {
