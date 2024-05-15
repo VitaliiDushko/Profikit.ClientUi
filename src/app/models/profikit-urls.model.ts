@@ -6,4 +6,8 @@ export interface ProfikitUrls {
   scrapeAndParseLink: string;
   getUserProfiles: string;
   removeProducts: string;
+  getCategories: string;
+  getBrands: string;
+  removeCategories: string;
+  removeBrands: string;
 }
