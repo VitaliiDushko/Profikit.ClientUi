@@ -59,8 +59,6 @@ export class GoodsGridComponent implements OnInit {
   selectMode = false;
   selectedGoods = this.store.selectedGoods;
   selectedCounter = this.store.selectedCounter;
-  screenWidth: number = 0;
-  isMenuCollapsed = this.appStateStore.isMenuCollapsed;
   isProductList = this.appStateStore.isProductList;
   searchSig = signal<string>('');
   searchSigToObserve = toSignal(
@@ -71,13 +69,8 @@ export class GoodsGridComponent implements OnInit {
   );
 
   constructor() {
-    this.onResize();
   }
 
-  @HostListener('window:resize')
-  onResize() {
-    this.screenWidth = window.innerWidth;
-  }
 
   filteredGoods = computed(() => {
     const searchValue = this.searchSigToObserve()?.toLowerCase() || '';
@@ -95,17 +88,6 @@ export class GoodsGridComponent implements OnInit {
     }
     this.router.navigate(['/products/details', good.id]);
     // this.router.navigate(['/destination-page', { data: good }]);
-  }
-
-  getThreeOrFourColsClass() {
-    const menuCollapsed = this.isMenuCollapsed();
-    if (this.screenWidth > 1900) {
-      return 'cols4';
-    } else if (menuCollapsed && this.screenWidth > 1790) {
-      return 'cols4';
-    } else {
-      return 'cols3';
-    }
   }
 
   switchViewToCards(cardViewRequested: boolean) {
