@@ -13,6 +13,9 @@ export type AppState = {
   subtitle: string;
   currentPagePath: string;
   productsFilter: string;
+  productsCurrentPage: number;
+  productsTotalPages: number;
+  productsItemsOnPage: number;
   isProductsSelectMode: boolean;
   isMenuCollapsed: boolean;
   isProductList: boolean;
@@ -23,6 +26,9 @@ const initialState: AppState = {
   subtitle: '',
   currentPagePath: '',
   productsFilter: '',
+  productsCurrentPage: 1,
+  productsTotalPages: 1,
+  productsItemsOnPage: 0,
   isProductsSelectMode: false,
   isMenuCollapsed: false,
   isProductList: false,
@@ -62,6 +68,33 @@ export const AppStateStore = signalStore(
       patchState(store, (state) => {
         return {
           ...appState,
+        };
+      });
+    },
+    updateProductPageState(
+      productsCurrentPage: number | undefined = undefined,
+      productsTotalPages: number | undefined = undefined,
+      productsItemsOnPage: number | undefined = undefined
+    ): void {
+      debugger;
+      patchState(store, (state) => {
+        const pCp =
+          productsCurrentPage === undefined
+            ? state.productsCurrentPage
+            : productsCurrentPage;
+        const pTp =
+          productsTotalPages === undefined
+            ? state.productsTotalPages
+            : productsTotalPages;
+        const pIoP =
+          productsItemsOnPage === undefined
+            ? state.productsItemsOnPage
+            : productsItemsOnPage;
+        return {
+          ...state,
+          productsCurrentPage: pCp,
+          productsTotalPages: pTp,
+          productsItemsOnPage: pIoP,
         };
       });
     },

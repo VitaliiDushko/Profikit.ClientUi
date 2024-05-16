@@ -35,7 +35,13 @@ import { GoodsBtnBarComponent } from '../goods-btn-bar/goods-btn-bar.component';
 @Component({
   selector: 'goods-grid',
   standalone: true,
-  imports: [CommonModule, GoodCardComponent, GoodRowComponent, GoodsBtnBarComponent, FormsModule],
+  imports: [
+    CommonModule,
+    GoodCardComponent,
+    GoodRowComponent,
+    GoodsBtnBarComponent,
+    FormsModule,
+  ],
   templateUrl: './goods-grid.component.html',
   styleUrl: './goods-grid.component.scss',
   animations: [
@@ -65,6 +71,10 @@ export class GoodsGridComponent implements OnInit {
   isMenuCollapsed = this.appStateStore.isMenuCollapsed;
   isProductList = this.appStateStore.isProductList;
 
+  productsCurrentPage = this.appStateStore.productsCurrentPage;
+  productsTotalPages = this.appStateStore.productsTotalPages;
+  productsItemsOnPage = this.appStateStore.productsItemsOnPage;
+
   constructor() {
     this.onResize();
   }
@@ -76,9 +86,21 @@ export class GoodsGridComponent implements OnInit {
 
   filteredGoods = computed(() => {
     const searchValue = this.goodsFilter()?.toLowerCase() || '';
-    return searchValue
+    const filteredGoods = searchValue
       ? this.goods()?.filter((g) => g.name.toLowerCase().includes(searchValue))
       : this.goods();
+    if (filteredGoods.length <= this.productsItemsOnPage()) {
+      return filteredGoods;
+    } else {
+      const itemsToSkip =
+        (this.productsCurrentPage() - 1) * this.productsItemsOnPage();
+      debugger;
+      const result = filteredGoods.slice(
+        itemsToSkip,
+        this.productsItemsOnPage()
+      );
+      return result;
+    }
   });
 
   ngOnInit(): void {}

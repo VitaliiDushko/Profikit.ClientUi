@@ -32,6 +32,31 @@
                    class="search-box" />
         </div>
     </div>
+    <div>
+        Total products: {{products().length}}
+    </div>
+    <div>
+        <span>Items on page: </span>
+        <select (change)="onItemsOnPageSelected($event.target)">
+            <option *ngFor="let item of possibleItemsOnPage"
+                    [value]="item">{{ item }}</option>
+        </select>
+    </div>
+    <div style="display: flex;"
+         (click)="onPreviousPageClick()">
+        <span style="cursor: pointer;">&lt;&lt;</span>
+    </div>
+    <div style="display: flex;">
+        <div *ngFor="let page of pages()"
+             class="paginator-number"
+             [class.selected]="page == this.currentPage().toString()">
+            <span>{{ page }}</span>
+        </div>
+    </div>
+    <div style="display: flex;"
+         (click)="onNextPageClick()">
+        <span style="cursor: pointer;">&gt;&gt;</span>
+    </div>
     <div class="view-switcher">
         <a role="button"
            class="square-pnl-btn"

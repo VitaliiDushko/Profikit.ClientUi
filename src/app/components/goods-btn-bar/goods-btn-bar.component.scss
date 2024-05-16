@@ -201,3 +201,17 @@ input.search-box:focus {
   gap: 15px;
   margin-left: 20px;
 }
+
+.paginator-number {
+  width: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 20px;
+  margin-right: 1px;
+  margin-left: 1px;
+}
+
+.paginator-number.selected {
+  background: #2199e8;
+}
