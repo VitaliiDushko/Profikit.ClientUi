@@ -18,18 +18,15 @@
   padding: 10px;
   margin-left: 20px;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px,1fr));
+  grid-template-columns: repeat(auto-fill, minmax(360px,1fr));
   width: calc(100% - 20px);
+  gap: 20px;
 }
 
 .goods-item {
   cursor: pointer;
-  margin-bottom: 20px;
   transition: margin-left 0.5s ease-in-out;
   transition: margin-right 0.5s ease-in-out;
-  // width: 350px;
-  // display: flex;
-  // justify-content: center;
 }
 
 .goods-item.collapsed {
