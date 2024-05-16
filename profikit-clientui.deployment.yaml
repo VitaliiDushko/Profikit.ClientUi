@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
       - name: profikit-clientui
-        image: registry.dev.profikit.com/profikit-clientui:1.0.24-testgoodcard-4
+        image: registry.dev.profikit.com/profikit-clientui:1.0.24-testgoodcard-5
         ports:
         - containerPort: 80
       imagePullSecrets:
