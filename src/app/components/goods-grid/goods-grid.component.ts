@@ -94,10 +94,14 @@ export class GoodsGridComponent implements OnInit {
     } else {
       const itemsToSkip =
         (this.productsCurrentPage() - 1) * this.productsItemsOnPage();
-      debugger;
       const result = filteredGoods.slice(
         itemsToSkip,
-        this.productsItemsOnPage()
+        this.productsItemsOnPage() + itemsToSkip
+      );
+      console.log(
+        `ITEMS TO SKIP = ${itemsToSkip}, products on page ${this.productsItemsOnPage()} filtered product length = ${
+          filteredGoods.length
+        } ON PAGE = ${result.length}`
       );
       return result;
     }

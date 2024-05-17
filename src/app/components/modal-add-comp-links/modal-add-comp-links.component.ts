@@ -48,14 +48,12 @@ export class ModalAddCompLinksComponent
       })
       .subscribe({
         next: (res) => {
-          debugger;
           this.links = [];
           this.rawLinks = '';
           console.log(res);
           this.modalService.close();
         },
         error: (err) => {
-          debugger;
           this.links = [];
           this.rawLinks = '';
           console.log(err);

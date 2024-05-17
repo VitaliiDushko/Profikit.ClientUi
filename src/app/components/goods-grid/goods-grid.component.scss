@@ -1,5 +1,5 @@
 .goods-grid-layout {
-  padding-top: 125px;
+  padding-top: 119px;
   display: flex;
   flex-direction: column;
   justify-content: start;
@@ -9,6 +9,7 @@
 
 .goods-container {
   padding: 10px;
+  padding-top: 0;
   margin-left: 20px;
   display: grid;
   grid-template-columns: repeat(4, 1fr);

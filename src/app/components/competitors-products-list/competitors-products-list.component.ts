@@ -55,7 +55,6 @@ export class CompetitorsProductsListComponent {
 
   ngOnInit() {
     this.route.paramMap.subscribe((params) => {
-      debugger;
       this.id = params.get('id');
       if (this.id) {
         this.store.load(this.id);

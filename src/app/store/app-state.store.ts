@@ -53,6 +53,7 @@ export const AppStateStore = signalStore(
       }));
     },
     updateProductsSelectMode(isSelectable: boolean): void {
+      debugger;
       patchState(store, (state) => ({
         ...state,
         isProductsSelectMode: isSelectable,
@@ -125,7 +126,8 @@ export const AppStateStore = signalStore(
         const appStateStr = localStorage.getItem(ProfikitAppState);
         if (appStateStr) {
           const appState = JSON.parse(appStateStr);
-          store.updateAppState(appState);
+          store.updateMenuState(appState.isMenuCollapsed);
+          store.updateProductsView(appState.isProductList);
         }
       } catch (e) {}
     },

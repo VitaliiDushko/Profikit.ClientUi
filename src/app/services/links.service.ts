@@ -40,7 +40,6 @@ export class LinksService {
   addCompetitorLinks(
     addLinksRequest: AddCompetitorLinksRequest
   ): Observable<boolean> {
-    debugger;
     return this.http
       .post(`${this.urls.addCompetitorLinks}`, addLinksRequest)
       .pipe(

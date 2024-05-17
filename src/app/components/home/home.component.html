@@ -1,7 +1,8 @@
 <sidebar></sidebar>
 <div class="content"
      [class.menu-collapsed]="isMenuCollapsed()">
-  <div class="status-bar">
+  <div class="status-bar"
+       [class.menu-collapsed]="isMenuCollapsed()">
     <div style="margin-left: 20px;"><span>{{title()}}</span><span class="subtitle-separator"
             *ngIf="subtitle()">&nbsp;|</span><span class="subtitle"
             *ngIf="subtitle()">&nbsp;{{subtitle()}}</span></div>

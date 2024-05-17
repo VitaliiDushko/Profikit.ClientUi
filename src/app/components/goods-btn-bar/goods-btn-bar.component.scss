@@ -1,9 +1,14 @@
 :host {
   position: fixed;
-  padding-top: 65px;
+  padding-top: 51px;
+  padding-bottom: 7px;
   width: calc(100% - 310px);
   background: white;
   z-index: 101;
+}
+
+:host.menu-collapsed {
+  width: calc(100% - 120px);
 }
 
 .btn-panel {
@@ -22,7 +27,6 @@
 }
 
 .buttons-and-search.row-view {
-  width: 100%;
   min-width: 447px;
 }
 
@@ -202,6 +206,14 @@ input.search-box:focus {
   margin-left: 20px;
 }
 
+.paginator-items-per-page {
+  margin-left: 5px;
+  font-family: "Baloo2-SemiBold";
+  font-size: 16px;
+  color: #343434;
+  border-radius: 5px;
+}
+
 .paginator-number {
   width: 20px;
   display: flex;
@@ -214,4 +226,41 @@ input.search-box:focus {
 
 .paginator-number.selected {
   background: #2199e8;
+}
+
+.paginator {
+  font-family: "Baloo2-SemiBold";
+  font-size: 16px;
+  color: #343434;
+  width: 600px;
+  margin-left: -150px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  -webkit-user-select: none; /* Safari */
+  -moz-user-select: none; /* Firefox */
+  -ms-user-select: none; /* Internet Explorer/Edge */
+  user-select: none; /* Standard syntax */
+}
+
+.paginator-core {
+  font-family: "Baloo2";
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 600;
+  color: #343434;
+}
+
+.paginator-item {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.paginator-item-previous {
+  margin-right: 10px;
+}
+
+.paginator-item-next {
+  margin-left: 10px;
 }
