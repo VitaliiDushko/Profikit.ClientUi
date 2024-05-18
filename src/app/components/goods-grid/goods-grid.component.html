@@ -2,12 +2,8 @@
 <div class="goods-grid-layout">
     <div [@fadeInOut]
          class="goods-container"
-         [class.collapsed]="isMenuCollapsed()"
-         [class.expanded]="!isMenuCollapsed()"
-         [ngClass]="getThreeOrFourColsClass()"
          *ngIf="!isProductList()">
         <div class="goods-item"
-             [class.collapsed]="isMenuCollapsed()"
              *ngFor="let good of filteredGoods()"
              (click)="onCardClick(good)">
             <div class="selected-icon"
