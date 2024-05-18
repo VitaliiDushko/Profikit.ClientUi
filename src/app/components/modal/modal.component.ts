@@ -55,6 +55,8 @@ export class ModalComponent implements OnInit {
     this.insertDialogComponentAndSetup(component, data);
     this.addOptions();
     this.isOpen = true;
+    debugger;
+    this.renderer.addClass(document.body, 'no-scroll');
   }
 
   @HostListener('document:keydown.escape')
@@ -104,6 +106,7 @@ export class ModalComponent implements OnInit {
     this.options = undefined;
     this.processResult = undefined;
     this.isOpen = false;
+    this.renderer.removeClass(document.body, 'no-scroll');
   }
 
   private setBodySize(isOpening: boolean = false) {

@@ -1,8 +1,12 @@
 /* You can add global styles to this file, and also import other style files */
-@import './shared.scss';
+@import "./shared.scss";
+
+.no-scroll {
+  overflow: hidden;
+}
 
 .date-pipe-style {
-    color: $dark-gray-background; 
-    font-family: 'Baloo2-Medium';
-    font-size: 13px;
+  color: $dark-gray-background;
+  font-family: "Baloo2-Medium";
+  font-size: 13px;
 }

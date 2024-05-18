@@ -1,4 +1,4 @@
-import { Injectable, Type } from '@angular/core';
+import { Injectable, Renderer2, Type } from '@angular/core';
 import { ModalComponent } from './modal.component';
 import { ModalOptions } from './modal-options';
 

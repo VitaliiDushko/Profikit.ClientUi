@@ -67,7 +67,6 @@ export class GoodsGridComponent implements OnInit {
   selectedCounter = this.store.selectedCounter;
   goodsFilter = this.appStateStore.productsFilter;
   isSelectMode = this.appStateStore.isProductsSelectMode;
-  screenWidth: number = 0;
   isMenuCollapsed = this.appStateStore.isMenuCollapsed;
   isProductList = this.appStateStore.isProductList;
 
@@ -75,14 +74,7 @@ export class GoodsGridComponent implements OnInit {
   productsTotalPages = this.appStateStore.productsTotalPages;
   productsItemsOnPage = this.appStateStore.productsItemsOnPage;
 
-  constructor() {
-    this.onResize();
-  }
-
-  @HostListener('window:resize')
-  onResize() {
-    this.screenWidth = window.innerWidth;
-  }
+  constructor() {}
 
   filteredGoods = computed(() => {
     const searchValue = this.goodsFilter()?.toLowerCase() || '';
@@ -117,34 +109,6 @@ export class GoodsGridComponent implements OnInit {
     this.router.navigate(['/products/details', good.id]);
     // this.router.navigate(['/destination-page', { data: good }]);
   }
-
-  getThreeOrFourColsClass() {
-    const menuCollapsed = this.isMenuCollapsed();
-    if (this.screenWidth > 1900) {
-      return 'cols4';
-    } else if (menuCollapsed && this.screenWidth > 1790) {
-      return 'cols4';
-    } else {
-      return 'cols3';
-    }
-  }
-
-  // openModalTemplate(view: TemplateRef<Element>) {
-  //   this.modalService.open(this.vcr, view, {
-  //     animations: {
-  //       modal: {
-  //         enter: 'enter-slide-down 0.8s',
-  //       },
-  //       overlay: {
-  //         enter: 'fade-in 0.8s',
-  //         leave: 'fade-out 0.3s forwards',
-  //       },
-  //     },
-  //     size: {
-  //       width: '40rem',
-  //     },
-  //   });
-  // }
 
   close() {
     this.modalService.close();

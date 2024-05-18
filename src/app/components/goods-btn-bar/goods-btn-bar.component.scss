@@ -5,10 +5,23 @@
   width: calc(100% - 310px);
   background: white;
   z-index: 101;
+  transition: width 0.5s ease-in-out;
+}
+
+@media (max-width: 1750px) {
+  :host {
+    width: calc(100% - 260px);
+  }
 }
 
 :host.menu-collapsed {
-  width: calc(100% - 120px);
+  width: calc(100% - 125px);
+}
+
+@media (max-width: 1750px) {
+  :host.menu-collapsed {
+    width: calc(100% - 125px);
+  }
 }
 
 .btn-panel {
@@ -22,12 +35,12 @@
 .buttons-and-search {
   display: flex;
   justify-content: start;
-  width: 447px;
+  min-width: 387px;
   margin-left: 20px;
 }
 
 .buttons-and-search.row-view {
-  min-width: 447px;
+  min-width: 387px;
 }
 
 .square-pnl-btn {
@@ -224,23 +237,57 @@ input.search-box:focus {
   margin-left: 1px;
 }
 
+.paginator-number.cursor-pointer {
+  cursor: pointer;
+}
+
 .paginator-number.selected {
   background: #2199e8;
 }
 
 .paginator {
+  margin-left: 20px;
   font-family: "Baloo2-SemiBold";
   font-size: 16px;
   color: #343434;
-  width: 600px;
-  margin-left: -150px;
+  min-width: 480px;
+  flex-grow: 1;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: start;
+  gap: 20px;
   -webkit-user-select: none; /* Safari */
   -moz-user-select: none; /* Firefox */
   -ms-user-select: none; /* Internet Explorer/Edge */
   user-select: none; /* Standard syntax */
+}
+
+@media (max-width: 1620px) {
+  .paginator span.hide-products-word {
+    display: none;
+  }
+}
+
+@media (max-width: 1550px) {
+  .paginator {
+    min-width: 440px;
+  }
+  .paginator span.hide-items-word {
+    display: none;
+  }
+}
+
+@media (max-width: 1500px) {
+  .paginator {
+    gap: 10px;
+    min-width: 350px;
+  }
+  .paginator span.hide-items-on-page {
+    display: none;
+  }
+  .paginator-items-per-page {
+    margin-right: 10px;
+  }
 }
 
 .paginator-core {

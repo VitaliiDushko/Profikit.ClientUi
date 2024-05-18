@@ -32,8 +32,14 @@
   transition: width 0.5s ease-in-out;
 }
 
+@media (max-width: 1750px) {
+  .status-bar {
+    width: calc(100% - 240px);
+  }
+}
+
 .status-bar.menu-collapsed {
-  width: calc(100% - 100px);
+  width: calc(100% - 105px);
 }
 
 .bell-btn {

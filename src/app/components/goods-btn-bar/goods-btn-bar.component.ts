@@ -103,6 +103,14 @@ export class GoodsBtnBarComponent {
     return ['1', '...', ...arr.slice(arr.length - 6, arr.length)];
   });
 
+  pageNumberClicked(pageNumber: string) {
+    debugger;
+    const pageNum = +pageNumber;
+    if (!Number.isNaN(pageNum) && pageNum !== this.currentPage()) {
+      this.appStateStore.updateProductPageState(pageNum);
+    }
+  }
+
   onPreviousPageClick() {
     let currentPage = this.currentPage();
     if (currentPage === 1) {

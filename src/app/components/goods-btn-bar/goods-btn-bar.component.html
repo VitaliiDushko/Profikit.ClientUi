@@ -34,10 +34,10 @@
     </div>
     <div class="paginator">
         <div>
-            Total products: {{products().length}}
+            total<span class="hide-products-word"> products</span>: {{products().length}}
         </div>
         <div>
-            <span>Items on page: </span>
+            <span class="hide-items-on-page"><span class="hide-items-word">items </span>on page: </span>
             <select class="paginator-items-per-page"
                     (change)="onItemsOnPageSelected($event.target)">
                 <option *ngFor="let item of possibleItemsOnPage"
@@ -52,6 +52,8 @@
                 </div>
                 <div *ngFor="let page of pages()"
                      class="paginator-number"
+                     [class.cursor-pointer]="page !== '...'"
+                     (click)="pageNumberClicked(page)"
                      [class.selected]="page == this.currentPage().toString()">
                     <span>{{ page }}</span>
                 </div>
