@@ -219,6 +219,13 @@ input.search-box:focus {
   margin-left: 20px;
 }
 
+.right-select-btns {
+  display: flex;
+  justify-content: end;
+  gap: 15px;
+  align-items: center;
+}
+
 .paginator-items-per-page {
   margin-left: 5px;
   font-family: "Baloo2-SemiBold";

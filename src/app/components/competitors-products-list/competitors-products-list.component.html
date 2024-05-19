@@ -11,17 +11,9 @@
     <div class="add-comp-link-button-text">Add competitor link</div>
   </a>
 </div>
-<div style="height: 30px; width: calc(100% - 100px); display: flex; justify-content: end; align-items: end;">
-  <!-- <div style="color: black;
-  font-family: Baloo2-SemiBold;
-  display: flex; align-items: center;
-  padding-right: 5px;
-  margin-top: 15px;
-  font-size: 14px;">{{showHideLabel}}</div> -->
-  <!-- <slide-switcher></slide-switcher> -->
-</div>
-<div class="main-container">
-  <div class="table">
+<div class="table-header-wrapper"
+     [class.menu-collapsed]="isMenuCollapsed()">
+  <div class="table-header-wrapper2">
     <div class="table-header">
       <div class="header-item"></div>
       <div class="header-item"
@@ -38,7 +30,14 @@
            (click)="sortData('freeDelivery')">Free Delivery</div>
       <div class="header-item">Actions</div>
     </div>
+  </div>
+  <div class="table-header-filler"
+       [class.menu-collapsed]="isMenuCollapsed()">
 
+  </div>
+</div>
+<div class="main-container">
+  <div class="table">
     <div class="table-row"
          *ngFor="let item of products(); let i = index;">
       <div class="row-item row-item-left"

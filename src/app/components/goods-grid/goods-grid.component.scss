@@ -12,7 +12,7 @@
   padding-top: 0;
   margin-left: 20px;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(370px,1fr));
+  grid-template-columns: repeat(auto-fill, minmax(370px, 1fr));
   width: calc(100% - 20px);
   gap: 20px;
 }
@@ -47,13 +47,6 @@
   font-size: 14px;
   font-weight: 500;
   color: white;
-}
-
-.right-select-btns {
-  display: flex;
-  justify-content: end;
-  gap: 15px;
-  align-items: center;
 }
 
 .row-captions-container {

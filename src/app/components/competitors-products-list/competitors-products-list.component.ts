@@ -16,6 +16,7 @@ import { PageInfoService } from '../../services/page-info.service';
 import { ModalService } from '../modal/modal.service';
 import { ModalAddCompLinksComponent } from '../modal-add-comp-links/modal-add-comp-links.component';
 import { ModalAddCompLinksModel } from '../modal-add-comp-links/modal-add-comp-links.model';
+import { AppStateStore } from '../../store/app-state.store';
 
 @Component({
   selector: 'app-competitors-products-list',
@@ -33,10 +34,13 @@ import { ModalAddCompLinksModel } from '../modal-add-comp-links/modal-add-comp-l
 })
 export class CompetitorsProductsListComponent {
   private route = inject(ActivatedRoute);
+  private readonly appStateStore = inject(AppStateStore);
   private store = inject(CompetitorsProductsStore);
   private pageService = inject(PageInfoService);
   private readonly modalService = inject(ModalService);
   private readonly router = inject(Router);
+
+  isMenuCollapsed = this.appStateStore.isMenuCollapsed;
 
   id: string | null = null;
   showHideLabel: string = 'show card';
