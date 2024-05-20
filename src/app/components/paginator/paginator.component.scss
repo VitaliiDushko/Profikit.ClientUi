@@ -1,0 +1,68 @@
+.paginator-items-per-page {
+  margin-left: 5px;
+  font-family: "Baloo2-SemiBold";
+  font-size: 16px;
+  color: #343434;
+  border-radius: 5px;
+}
+
+.paginator-number {
+  width: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 20px;
+  margin-right: 1px;
+  margin-left: 1px;
+}
+
+.paginator-number.cursor-pointer {
+  cursor: pointer;
+}
+
+.paginator-number.selected {
+  background: #2199e8;
+}
+
+@media (max-width: 1620px) {
+  span.hide-products-word {
+    display: none;
+  }
+}
+
+@media (max-width: 1550px) {
+  span.hide-items-word {
+    display: none;
+  }
+}
+
+@media (max-width: 1500px) {
+  span.hide-items-on-page {
+    display: none;
+  }
+  .paginator-items-per-page {
+    margin-right: 10px;
+  }
+}
+
+.paginator-core {
+  font-family: "Baloo2";
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 600;
+  color: #343434;
+}
+
+.paginator-item {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.paginator-item-previous {
+  margin-right: 10px;
+}
+
+.paginator-item-next {
+  margin-left: 10px;
+}

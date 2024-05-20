@@ -75,7 +75,30 @@ export const GoodsStore = signalStore(
         })
       )
     ),
+    selectProducts(idsToSelect: string[]) {
+      patchState(store, (state) => {
+        const selectedGoods: { [id: string]: number | undefined } =
+          structuredClone(state.selectedGoods);
+        const goods = store
+          .entities()
+          .filter((g) => idsToSelect.includes(g.id));
+        let pageCounter = state.selectedCounter;
+        for (const good of goods) {
+          if (selectedGoods[good.id] !== undefined) {
+            continue;
+          }
+          pageCounter++;
+          selectedGoods[good.id] = pageCounter;
+        }
+        return {
+          ...state,
+          selectedGoods,
+          selectedCounter: pageCounter,
+        };
+      });
+    },
     selectAllProducts() {
+      //not in use now
       patchState(store, (state) => {
         const selectedGoods: { [id: string]: number | undefined } = {};
         const goods = store.entities();

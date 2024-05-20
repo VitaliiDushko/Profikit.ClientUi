@@ -1,0 +1,31 @@
+<div>
+    total<span class="hide-products-word"> products</span>: {{products().length}}
+</div>
+<div>
+    <span class="hide-items-on-page"><span class="hide-items-word">items </span>on page: </span>
+    <select class="paginator-items-per-page"
+            [ngModel]="itemsPerPage()"
+            (change)="onItemsOnPageSelected($event.target)">
+        <option *ngFor="let item of possibleItemsOnPage"
+                [value]="item">{{ item }}</option>
+    </select>
+</div>
+<div class="paginator-core">
+    <div class="paginator-item">
+        <div class="paginator-item-previous"
+             (click)="onPreviousPageClick()">
+            <span style="cursor: pointer;">&lt;&lt;</span>
+        </div>
+        <div *ngFor="let page of pages()"
+             class="paginator-number"
+             [class.cursor-pointer]="page !== '...'"
+             (click)="pageNumberClicked(page)"
+             [class.selected]="page == this.currentPage().toString()">
+            <span>{{ page }}</span>
+        </div>
+        <div class="paginator-item-next"
+             (click)="onNextPageClick()">
+            <span style="cursor: pointer;">&gt;&gt;</span>
+        </div>
+    </div>
+</div>

@@ -10,13 +10,14 @@ import { ModalConfirm } from '../modal-confirm/modal-confirm.component';
 import { ModalConfirmModel } from '../modal-confirm/modal-confirm.model';
 import { GoodsStore } from '../../store/goods.store';
 import { AppStateStore } from '../../store/app-state.store';
+import { PaginatorComponent } from '../paginator/paginator.component';
 
 @Component({
   selector: 'goods-btn-bar',
   standalone: true,
-  imports: [CommonModule, FormsModule],
   templateUrl: './goods-btn-bar.component.html',
   styleUrl: './goods-btn-bar.component.scss',
+  imports: [CommonModule, FormsModule, PaginatorComponent],
 })
 export class GoodsBtnBarComponent {
   private readonly appStateStore = inject(AppStateStore);
@@ -25,36 +26,18 @@ export class GoodsBtnBarComponent {
   isProductList = this.appStateStore.isProductList;
   selectedCounter = this.productsStore.selectedCounter;
   products = this.productsStore.entities;
+  goodsFilter = this.appStateStore.productsFilter;
   currentPage = this.appStateStore.productsCurrentPage;
   itemsOnPage = this.appStateStore.productsItemsOnPage;
   totalPages = this.appStateStore.productsTotalPages;
   isSelectMode = this.appStateStore.isProductsSelectMode;
-  possibleItemsOnPage = [10, 20, 50, 100];
-  itemsOnPageSelected = 10;
+  totalSelected = this.productsStore.selectedCounter;
   searchSig = signal<string>('');
   searchSigToObserve = toObservable(this.searchSig).pipe(
     debounceTime(300),
     distinctUntilChanged()
   );
   subscriptions: Subscription[] = [];
-
-  constructor() {
-    effect(
-      () => {
-        if (this.products().length) {
-          const productTotalPages = Math.ceil(
-            this.products().length / this.itemsOnPageSelected
-          );
-          this.appStateStore.updateProductPageState(
-            undefined,
-            productTotalPages,
-            this.itemsOnPageSelected
-          );
-        }
-      },
-      { allowSignalWrites: true }
-    );
-  }
 
   ngOnInit() {
     this.subscriptions.push(
@@ -66,67 +49,6 @@ export class GoodsBtnBarComponent {
 
   ngOnDestroy() {
     this.subscriptions.forEach((s) => s.unsubscribe());
-  }
-
-  onItemsOnPageSelected(target: any) {
-    const itemsOnPage = +target.value;
-    this.itemsOnPageSelected = itemsOnPage;
-    const productTotalPages = Math.ceil(this.products().length / itemsOnPage);
-    this.appStateStore.updateProductPageState(
-      1,
-      productTotalPages,
-      itemsOnPage
-    );
-  }
-
-  pages = computed(() => {
-    const arr = Array.from({ length: this.totalPages() }, (v, i) =>
-      (i + 1).toString()
-    );
-    if (arr.length <= 7) {
-      return arr;
-    }
-    const pageNumber = this.currentPage();
-    if (pageNumber < 5) {
-      return [...arr.slice(0, 5), '...', arr[arr.length - 1]];
-    } else if (pageNumber < this.totalPages() - 3) {
-      return [
-        '1',
-        '...',
-        (pageNumber - 1).toString(),
-        pageNumber.toString(),
-        (pageNumber + 1).toString(),
-        '...',
-        arr[arr.length - 1],
-      ];
-    }
-    return ['1', '...', ...arr.slice(arr.length - 6, arr.length)];
-  });
-
-  pageNumberClicked(pageNumber: string) {
-    debugger;
-    const pageNum = +pageNumber;
-    if (!Number.isNaN(pageNum) && pageNum !== this.currentPage()) {
-      this.appStateStore.updateProductPageState(pageNum);
-    }
-  }
-
-  onPreviousPageClick() {
-    let currentPage = this.currentPage();
-    if (currentPage === 1) {
-      return;
-    }
-    currentPage = currentPage - 1;
-    this.appStateStore.updateProductPageState(currentPage);
-  }
-
-  onNextPageClick() {
-    let currentPage = this.currentPage();
-    if (currentPage === this.totalPages()) {
-      return;
-    }
-    currentPage = currentPage + 1;
-    this.appStateStore.updateProductPageState(currentPage);
   }
 
   switchModeToSelectCards() {
@@ -173,8 +95,24 @@ export class GoodsBtnBarComponent {
     this.appStateStore.updateProductsSelectMode(false);
   }
 
-  selectAllCards() {
-    this.productsStore.selectAllProducts();
+  selectAllCardsOnPage() {
+    debugger;
+    const searchValue = this.goodsFilter()?.toLowerCase() || '';
+    const filteredGoods = searchValue
+      ? this.products()?.filter((g) =>
+          g.name.toLowerCase().includes(searchValue)
+        )
+      : this.products();
+    if (filteredGoods.length <= this.itemsOnPage()) {
+      this.productsStore.selectProducts(filteredGoods.map((g) => g.id));
+    } else {
+      const itemsToSkip = (this.currentPage() - 1) * this.itemsOnPage();
+      const goodsOnPage = filteredGoods.slice(
+        itemsToSkip,
+        this.itemsOnPage() + itemsToSkip
+      );
+      this.productsStore.selectProducts(goodsOnPage.map((g) => g.id));
+    }
   }
 
   unselectAllCards() {
