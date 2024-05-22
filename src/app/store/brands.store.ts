@@ -35,8 +35,8 @@ export const BrandsStore = signalStore(
         debounceTime(300),
         distinctUntilChanged(),
         tap(() => patchState(store, { isLoading: true })),
-        switchMap(() => {
-          return brandsService.getBrands().pipe(
+        switchMap((profileId) => {
+          return brandsService.getBrands(profileId).pipe(
             tapResponse({
               next: (items) => patchState(store, setAllEntities(items)),
               error: console.error,

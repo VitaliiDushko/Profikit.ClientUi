@@ -1,17 +1,26 @@
 <div class="wrapper">
   <div class="categories_brands">
-      <div class="tab_categories">
-        <p>Categories</p>
-        <span class="tab_underline"></span>
-      </div>
+    <div class="tab_categories"
+         (click)="switchTab()">
+      <p>Categories</p>
+      <span class="tab_underline"
+            [class.tab_underline_fixed]="isCategories"></span>
+    </div>
 
-      <div class="tab_brands">
-        <p>Brands</p>
-        <span class="tab_underline"></span>
-      </div>
+    <div class="tab_brands"
+         (click)="switchTab()">
+      <p>Brands</p>
+      <span class="tab_underline"
+            [class.tab_underline_fixed]="!isCategories"></span>
+    </div>
   </div>
 
-  <div class="categories_brands_block">
-    <categories-brands-block></categories-brands-block>
+  <div class="categories_brands_block"
+       *ngIf="isCategories">
+    <categories-brands-block [cbItems]="categories()"></categories-brands-block>
+  </div>
+  <div class="categories_brands_block"
+       *ngIf="!isCategories">
+    <categories-brands-block [cbItems]="brands()"></categories-brands-block>
   </div>
 </div>

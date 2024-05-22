@@ -35,8 +35,8 @@ export const CategoryStore = signalStore(
         debounceTime(300),
         distinctUntilChanged(),
         tap(() => patchState(store, { isLoading: true })),
-        switchMap(() => {
-          return categoriesService.getCategories().pipe(
+        switchMap((profileId) => {
+          return categoriesService.getCategories(profileId).pipe(
             tapResponse({
               next: (items) => patchState(store, setAllEntities(items)),
               error: console.error,
