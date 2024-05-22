@@ -1,0 +1,70 @@
+.wrapper{
+  padding: 20px 0 20px 20px;
+}
+
+.categories_brands{
+  display: flex;
+}
+
+.tab_categories{
+  text-align: center;
+  p{
+    color: #343434;
+    font-family: Baloo2;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+    height: 32px;
+    margin: 0;
+  }
+  &:hover{
+    .tab_underline{
+      display: block;
+      height: 3px;
+      background-color: #F04E04;
+      width: 200px;
+      transition: background-color 0.3s;
+    }
+    cursor: pointer;
+  }
+}
+
+.tab_brands{
+  text-align: center;
+  p{
+    color: #343434;
+    font-family: Baloo2;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+    margin: 0;
+  }
+  &:hover{
+    .tab_underline{
+      display: block;
+      height: 3px;
+      background-color: #F04E04;
+      width: 200px;
+      transition: background-color 0.3s;
+    }
+    cursor: pointer;
+  }
+}
+
+.tab_underline{
+  display: block;
+  height: 3px;
+  background-color: #F5F5F5;
+  width: 200px;
+  transition: background-color 0.3s;
+}
+
+.tab_underline_fixed{
+  background-color: #F04E04;
+}
+
+.categories_brands_block{
+  
+}
