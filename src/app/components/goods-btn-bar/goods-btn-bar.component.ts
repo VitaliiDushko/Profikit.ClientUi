@@ -60,19 +60,14 @@ export class GoodsBtnBarComponent {
   }
 
   openAddProductModal() {
-    this.appStateStore.loadingWithSpinner(true);
-    setTimeout(() => {
-      this.appStateStore.loadingWithSpinner(false);
-    }, 9000);
-    // this.modalService.open( //debNow
-    //   ModalAddProductComponent,
-    //   {
-    //     //TO DO
-    //     noCloseOnBackgroundClick: false,
-    //   },
-    //   { data: undefined } as ModalAddProductModel,
-    //   (data: any) => {}
-    // );
+    this.modalService.open(
+      ModalAddProductComponent,
+      {
+        noCloseOnBackgroundClick: false,
+      },
+      { data: undefined } as ModalAddProductModel,
+      (data: any) => {}
+    );
   }
 
   removeSelectedProducts() {

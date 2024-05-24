@@ -24,4 +24,20 @@ export class CategoriesService {
         })
       );
   }
+
+  addCategories(profileId: string, name: string, color: string) {
+    return this.http
+      .post(`${this.urls.addCategory}`, {
+        category: {
+          name,
+        },
+        profileId,
+      })
+      .pipe(
+        map((res) => {
+          debugger;
+          return res as Category;
+        })
+      );
+  }
 }

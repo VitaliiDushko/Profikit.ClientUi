@@ -24,6 +24,7 @@ export const environment: EnvironmentConfig = {
     scrapeAndParseLink: '/api/v1/links/scrape-and-parse',
     getUserProfiles: '/api/v1/user/profiles',
     getCategories: '/api/v1/categories',
+    addCategory: '/api/v1/categories',
     getBrands: '/api/v1/brands',
   } as ProfikitUrls,
 };

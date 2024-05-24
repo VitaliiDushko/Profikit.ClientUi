@@ -7,6 +7,7 @@ import {
 } from '@ngrx/signals';
 import { tapResponse } from '@ngrx/operators';
 import {
+  addEntity,
   removeAllEntities,
   setAllEntities,
   withEntities,
@@ -43,6 +44,33 @@ export const CategoryStore = signalStore(
               finalize: () => patchState(store, { isLoading: false }),
             })
           );
+        })
+      )
+    ),
+    addCategory: rxMethod<{
+      name: string;
+      profileId: string;
+      color: string;
+    }>(
+      pipe(
+        tap(() => patchState(store, { isLoading: true })),
+        switchMap((param) => {
+          return categoriesService
+            .addCategories(param.profileId, param.name, param.color)
+            .pipe(
+              tapResponse({
+                next: (res) => patchState(store, addEntity(res)),
+                error: console.error,
+                finalize: () => {
+                  patchState(store, (state) => {
+                    return {
+                      ...state,
+                      isLoading: false,
+                    };
+                  });
+                },
+              })
+            );
         })
       )
     ),

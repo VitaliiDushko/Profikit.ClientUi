@@ -7,5 +7,6 @@ export interface ProfikitUrls {
   getUserProfiles: string;
   getCategories: string;
   getBrands: string;
+  addCategory: string;
   removeProducts: string;
 }

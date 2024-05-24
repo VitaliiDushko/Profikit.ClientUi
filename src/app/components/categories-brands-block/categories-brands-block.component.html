@@ -2,20 +2,22 @@
   <div class="panel">
     <div class="search">
       <img class="search-box-icon"
-      src="assets/icons/lens.svg"
-      alt="icon">
+           src="assets/icons/lens.svg"
+           alt="icon">
       <input type="text"
-              placeholder="Search"
-              class="search-box" />
+             placeholder="Search"
+             class="search-box" />
     </div>
     <div class="add_button">
       <a role="button"
-      class="add-item-button">
+         (click)="openAddCategoryModal()"
+         class="add-item-button">
         <div class="add-item-button-text">Add category</div>
       </a>
     </div>
   </div>
   <div class="items">
-    <categories-brands-item *ngFor="let item of cbItems" [cbItem]="item"></categories-brands-item>
+    <categories-brands-item *ngFor="let item of cbItems"
+                            [cbItem]="item"></categories-brands-item>
   </div>
 </div>

@@ -1,0 +1,19 @@
+<div class="dropdown-container">
+    <div class="selected-option"
+         (click)="toggleDropdown()">
+        <div class="color-box"
+             [style.background-color]="selectedColor.hex"></div>
+        {{selectedColor.hex}}
+        <div class="arrow">{{ isOpen ? '▲' : '▼' }}</div>
+    </div>
+    <div class="options-container"
+         *ngIf="isOpen">
+        <div class="option"
+             *ngFor="let color of colors"
+             (click)="selectColor(color)">
+            <div class="color-box"
+                 [style.background-color]="color.hex"></div>
+            {{color.hex}}
+        </div>
+    </div>
+</div>
