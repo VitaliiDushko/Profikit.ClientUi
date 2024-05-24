@@ -1,0 +1,8 @@
+<div class="spinner-overlay"
+     [style]="StylesForOverlay">
+    <div class="spinner">
+        <div class="dot"
+             *ngFor="let dot of dots; let i = index"
+             [ngStyle]="getDotStyle(i)"></div>
+    </div>
+</div>

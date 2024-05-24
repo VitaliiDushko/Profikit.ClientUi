@@ -19,6 +19,7 @@ export type AppState = {
   isProductsSelectMode: boolean;
   isMenuCollapsed: boolean;
   isProductList: boolean;
+  isLoadingWithSpinner: boolean;
 };
 
 const initialState: AppState = {
@@ -32,6 +33,7 @@ const initialState: AppState = {
   isProductsSelectMode: false,
   isMenuCollapsed: false,
   isProductList: false,
+  isLoadingWithSpinner: false,
 };
 
 export const AppStateStore = signalStore(
@@ -117,6 +119,14 @@ export const AppStateStore = signalStore(
         };
         localStorage.setItem(ProfikitAppState, JSON.stringify(newState));
         return newState;
+      });
+    },
+    loadingWithSpinner(isLoading: boolean): void {
+      patchState(store, (state) => {
+        return {
+          ...state,
+          isLoadingWithSpinner: isLoading,
+        };
       });
     },
   })),

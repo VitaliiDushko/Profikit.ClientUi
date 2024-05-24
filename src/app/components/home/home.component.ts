@@ -19,6 +19,7 @@ import { AppStateStore } from '../../store/app-state.store';
 import { CommonModule } from '@angular/common';
 import { ModalComponent } from '../modal/modal.component';
 import { ModalService } from '../modal/modal.service';
+import { SpinnerComponent } from '../spinner/spinner.component';
 
 @Component({
   selector: 'home',
@@ -30,6 +31,7 @@ import { ModalService } from '../modal/modal.service';
     GoodCardComponent,
     TestCompComponent,
     GoodsGridComponent,
+    SpinnerComponent,
     ModalComponent,
     RouterOutlet,
   ],
@@ -38,6 +40,7 @@ import { ModalService } from '../modal/modal.service';
 })
 export class HomeComponent implements OnInit, AfterViewInit {
   private readonly store = inject(AppStateStore);
+  isLoadingWithSpinner = this.store.isLoadingWithSpinner;
   title = this.store.title;
   subtitle = this.store.subtitle;
   isMenuCollapsed = this.store.isMenuCollapsed;

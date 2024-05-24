@@ -31,6 +31,7 @@ import { ModalAddProductModel } from '../modal-add-product/modal-add-product.mod
 import { ModalConfirm } from '../modal-confirm/modal-confirm.component';
 import { ModalConfirmModel } from '../modal-confirm/modal-confirm.model';
 import { GoodsBtnBarComponent } from '../goods-btn-bar/goods-btn-bar.component';
+import { SpinnerComponent } from '../spinner/spinner.component';
 
 @Component({
   selector: 'goods-grid',
@@ -41,6 +42,7 @@ import { GoodsBtnBarComponent } from '../goods-btn-bar/goods-btn-bar.component';
     GoodRowComponent,
     GoodsBtnBarComponent,
     FormsModule,
+    SpinnerComponent,
   ],
   templateUrl: './goods-grid.component.html',
   styleUrl: './goods-grid.component.scss',
@@ -69,6 +71,7 @@ export class GoodsGridComponent implements OnInit {
   isSelectMode = this.appStateStore.isProductsSelectMode;
   isMenuCollapsed = this.appStateStore.isMenuCollapsed;
   isProductList = this.appStateStore.isProductList;
+  isLoading = this.store.isLoading;
 
   productsCurrentPage = this.appStateStore.productsCurrentPage;
   productsTotalPages = this.appStateStore.productsTotalPages;
