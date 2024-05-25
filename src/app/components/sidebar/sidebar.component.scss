@@ -36,14 +36,17 @@
 }
 
 .collapse-icon {
-  margin-right: -14px;
+  margin-right: -12px;
   cursor: pointer;
-  transition: transform 0.2s ease-in-out;
+  transition: transform 0.2s ease-in-out, margin-right 0.2s ease-in-out;
+
   /* Apply the transition effect */
 }
 
 .collapse-icon.collapsed {
   transform: scaleX(-1);
+  margin-right: -14px;
+  transition: transform 0.2s ease-in-out, margin-right 0.2s ease-in-out;
 }
 
 .collapse-icon.collapsed:hover {
@@ -80,16 +83,12 @@
   transition: transform 0.5s ease-in-out, opacity 0.5s ease-in-out;
 }
 
-@media (max-width: 1750px) {
-  .id-section span.at-moved {
-    transform: translateX(2px);
-    /* Adjust as needed */
-  }
+.id-section span.at-moved {
+  transform: translateX(4px);
 }
 
 .id-section span.hidden {
   transform: translateX(-100%);
-  /* Adjust as needed */
   opacity: 0;
 }
 
@@ -116,7 +115,7 @@
   /* This should be equal to the width to make a circle */
   border-radius: 50%;
   /* This will make the div circular */
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+  //box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
   /* Adjust as necessary */
   display: flex;
   justify-content: center;
@@ -129,7 +128,7 @@
 }
 
 .logo-box.logo-moved {
-  transform: translateX(67px);
+  transform: translateX(70px);
   /* Adjust as needed */
 }
 
@@ -199,12 +198,16 @@
 .nav-menu li a.menu-anchor {
   width: 90%;
   border-radius: 10px;
-
 }
 
 .nav-menu li a.menu-anchor:hover {
-  background-color: #f5f5f5;
+  background-color: #f5f5ff;
   cursor: pointer;
+  color: #5d67da;
+
+  .menu-block img {
+    filter: brightness(0) saturate(100%) invert(40%) sepia(43%) saturate(865%) hue-rotate(198deg) brightness(98%) contrast(96%);
+  }
 }
 
 .nav-menu li.separator-parent:hover {

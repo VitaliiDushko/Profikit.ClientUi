@@ -37,6 +37,7 @@
   justify-content: start;
   min-width: 387px;
   margin-left: 20px;
+
 }
 
 .buttons-and-search.row-view {
@@ -53,7 +54,17 @@
   border-radius: 10px;
   background: #ffe7dc;
   transition: filter 0.2s ease;
+
+  img {
+    filter: brightness(0) saturate(100%) invert(40%) sepia(75%) saturate(643%) hue-rotate(338deg) brightness(95%) contrast(97%);
+  }
+
+  .funnel-dot {
+    filter: brightness(0) saturate(100%) invert(48%) sepia(88%) saturate(5234%) hue-rotate(3deg) brightness(98%) contrast(98%);
+  }
 }
+
+
 
 .view-switcher .square-pnl-btn img {
   height: 25px;
@@ -61,6 +72,10 @@
 
 .square-pnl-btn.blue {
   background: #d8dbff;
+
+  img {
+    filter: brightness(0) saturate(100%) invert(40%) sepia(43%) saturate(865%) hue-rotate(198deg) brightness(98%) contrast(96%);
+  }
 }
 
 .square-pnl-btn:hover {

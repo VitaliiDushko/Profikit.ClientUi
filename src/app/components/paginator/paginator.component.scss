@@ -21,7 +21,8 @@
 }
 
 .paginator-number.selected {
-  background: #2199e8;
+  background: #ffe7dc;
+  border-radius: 5px;
 }
 
 @media (max-width: 1620px) {
@@ -40,6 +41,7 @@
   span.hide-items-on-page {
     display: none;
   }
+
   .paginator-items-per-page {
     margin-right: 10px;
   }

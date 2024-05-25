@@ -57,6 +57,7 @@
 
 .bell-icon {
   margin-left: 6px;
+  filter: brightness(0) saturate(100%) invert(40%) sepia(75%) saturate(643%) hue-rotate(338deg) brightness(95%) contrast(97%);
 }
 
 .bell-dot {
