@@ -17,6 +17,7 @@ import { ModalService } from '../modal/modal.service';
 import { ModalAddCompLinksComponent } from '../modal-add-comp-links/modal-add-comp-links.component';
 import { ModalAddCompLinksModel } from '../modal-add-comp-links/modal-add-comp-links.model';
 import { AppStateStore } from '../../store/app-state.store';
+import { animate, state, style, transition, trigger } from '@angular/animations';
 
 @Component({
   selector: 'app-competitors-products-list',
@@ -30,6 +31,14 @@ import { AppStateStore } from '../../store/app-state.store';
   ],
   templateUrl: './competitors-products-list.component.html',
   styleUrl: './competitors-products-list.component.scss',
+  animations: [
+    trigger('fadeInOut', [
+      state('void', style({
+        opacity: 0
+      })),
+      transition('void <=> *', animate(300)), // Adjust time as needed
+    ])
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CompetitorsProductsListComponent {
@@ -90,7 +99,7 @@ export class CompetitorsProductsListComponent {
         noCloseOnBackgroundClick: true,
       },
       { productId: this.id } as ModalAddCompLinksModel,
-      (data: any) => {}
+      (data: any) => { }
     );
   }
 }

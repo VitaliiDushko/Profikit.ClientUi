@@ -76,12 +76,8 @@
 .table {
   display: grid;
   grid-template-columns:
-    minmax(55px, 75px) minmax(45px, 60px) minmax(110px, auto) minmax(
-      110px,
-      auto
-    )
-    minmax(120px, auto)
-    minmax(120px, auto) minmax(80px, 110px) minmax(60px, 100px);
+    minmax(55px, 75px) minmax(45px, 60px) minmax(110px, auto) minmax(110px,
+      auto) minmax(120px, auto) minmax(120px, auto) minmax(80px, 110px) minmax(60px, 100px);
   gap: 15px 0px;
   align-items: center;
   width: 100%;
@@ -122,12 +118,8 @@
   background: white;
   display: grid;
   grid-template-columns:
-    minmax(55px, 75px) minmax(45px, 60px) minmax(110px, auto)
-    minmax(110px, auto) minmax(120px, auto) minmax(120px, auto) minmax(
-      80px,
-      110px
-    )
-    minmax(60px, 100px);
+    minmax(55px, 75px) minmax(45px, 60px) minmax(110px, auto) minmax(110px, auto) minmax(120px, auto) minmax(120px, auto) minmax(80px,
+      110px) minmax(60px, 100px);
   gap: 15px 0px;
   align-items: center;
 }
@@ -270,10 +262,14 @@
   left: 0;
   top: 0;
   bottom: 0;
-  width: 10px; /* Width of the colored side */
-  background: $marker-light-green; /* Color of the side */
-  border-top-left-radius: 10px; /* Match the border-radius of the div */
-  border-bottom-left-radius: 10px; /* Match the border-radius of the div */
+  width: 10px;
+  /* Width of the colored side */
+  background: $marker-light-green;
+  /* Color of the side */
+  border-top-left-radius: 10px;
+  /* Match the border-radius of the div */
+  border-bottom-left-radius: 10px;
+  /* Match the border-radius of the div */
 }
 
 .row-item.marker-light-yellow::before {
@@ -282,10 +278,14 @@
   left: 0;
   top: 0;
   bottom: 0;
-  width: 10px; /* Width of the colored side */
-  background: $marker-light-yellow; /* Color of the side */
-  border-top-left-radius: 10px; /* Match the border-radius of the div */
-  border-bottom-left-radius: 10px; /* Match the border-radius of the div */
+  width: 10px;
+  /* Width of the colored side */
+  background: $marker-light-yellow;
+  /* Color of the side */
+  border-top-left-radius: 10px;
+  /* Match the border-radius of the div */
+  border-bottom-left-radius: 10px;
+  /* Match the border-radius of the div */
 }
 
 .row-item.marker-light-red::before {
@@ -294,10 +294,14 @@
   left: 0;
   top: 0;
   bottom: 0;
-  width: 10px; /* Width of the colored side */
-  background: $marker-light-red; /* Color of the side */
-  border-top-left-radius: 10px; /* Match the border-radius of the div */
-  border-bottom-left-radius: 10px; /* Match the border-radius of the div */
+  width: 10px;
+  /* Width of the colored side */
+  background: $marker-light-red;
+  /* Color of the side */
+  border-top-left-radius: 10px;
+  /* Match the border-radius of the div */
+  border-bottom-left-radius: 10px;
+  /* Match the border-radius of the div */
 }
 
 .row-item.row-item-right {

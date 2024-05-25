@@ -12,7 +12,8 @@
 }
 
 .main-container.selected {
-  background-color: rgba(142, 152, 252, 0.2); /* #8E98FC with 20% opacity */
+  background-color: rgba(142, 152, 252, 0.2);
+  /* #8E98FC with 20% opacity */
 }
 
 .image-container {
@@ -25,8 +26,9 @@
   margin-left: 20px;
   background-color: #f5f5f5;
   border-radius: 5px;
-  border: solid 1px #a7a7a7;
+  border: solid 1px #dddddd;
   overflow: hidden;
+  mix-blend-mode: multiply;
 }
 
 .image-container img {
@@ -45,9 +47,12 @@
   min-width: calc(13vw);
   max-width: calc(13vw);
   margin-right: 10px;
-  white-space: nowrap; /* Prevent text from wrapping to the next line */
-  overflow: hidden; /* Hide overflow text */
-  text-overflow: ellipsis; /* Show ellipsis (...) for overflow text */
+  white-space: nowrap;
+  /* Prevent text from wrapping to the next line */
+  overflow: hidden;
+  /* Hide overflow text */
+  text-overflow: ellipsis;
+  /* Show ellipsis (...) for overflow text */
 }
 
 .good-category-brand-container {
@@ -98,6 +103,7 @@
     max-width: 60px;
     font-size: 10px;
   }
+
   .good-category {
     min-width: 60px;
     max-width: 60px;
