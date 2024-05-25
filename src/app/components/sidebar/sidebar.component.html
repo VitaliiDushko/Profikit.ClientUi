@@ -1,100 +1,125 @@
 <!-- app.component.html -->
 <div class="sidebar"
      [class.collapsed]="isMenuCollapsed()">
-     <div class="logo-section">
-          <div class="logo-box"
-               [class.logo-moved]="isMenuCollapsed()">
-               <img style="width: 45px;"
-                    src="assets/icons/profikit_logo.svg"
-                    alt="icon">
+  <div class="logo-section">
+    <div class="logo-box"
+         [class.logo-moved]="isMenuCollapsed()">
+      <img style="width: 45px;"
+           src="assets/icons/profikit_logo.svg"
+           alt="icon">
+    </div>
+    <div class="logo-text"
+         [class.hidden]="isMenuCollapsed()">
+      PROFIKIT
+    </div>
+  </div>
+  <div class="id-section"
+       [class.id-moved]="isMenuCollapsed()">
+    <span [class.hidden]="isMenuCollapsed()">{{firstPartOfEmail}}</span>
+    <span [class.at-moved]="isMenuCollapsed()">&#64;</span>
+    <span [class.hidden]="isMenuCollapsed()">{{secondPartOfEmail}}</span>
+  </div>
+  <nav class="nav-menu">
+    <ul>
+      <li>
+        <a class="menu-anchor"
+           [routerLink]="['/main-profile']">
+          <div class="menu-block">
+            <img src="assets/icons/main_profile_menuicon.svg"
+                 alt="icon">
+            <div class="menu-name"
+                 [class.hidden]="isMenuCollapsed()">Main&nbsp;Profile</div>
           </div>
-          <div class="logo-text"
-               [class.hidden]="isMenuCollapsed()">
-               PROFIKIT
+        </a>
+      </li>
+      <li class="separator-parent">
+        <div class="separator"></div>
+        <img class="collapse-icon"
+             [class.collapsed]="isMenuCollapsed()"
+             src="assets/icons/collapse_menuicon.svg"
+             (click)="toogleSidebar()"
+             alt="icon">
+      </li>
+      <li>
+        <a class="menu-anchor"
+           [routerLink]="['/analytics']">
+
+          <div class="menu-block">
+            <img src="assets/icons/analytics_menuicon.svg"
+                 alt="icon">
+            <div class="menu-name"
+                 [class.hidden]="isMenuCollapsed()">Analytics</div>
           </div>
-     </div>
-     <div class="id-section"
-          [class.id-moved]="isMenuCollapsed()">
-          <span [class.hidden]="isMenuCollapsed()">{{firstPartOfEmail}}</span>
-          <span [class.at-moved]="isMenuCollapsed()">&#64;</span>
-          <span [class.hidden]="isMenuCollapsed()">{{secondPartOfEmail}}</span>
-     </div>
-     <nav class="nav-menu">
-          <ul>
-               <li>
-                    <div class="menu-block"><a class="menu-anchor"
-                            [routerLink]="['/main-profile']"><img src="assets/icons/main_profile_menuicon.svg"
-                                   alt="icon">
-                              <div class="menu-name"
-                                   [class.hidden]="isMenuCollapsed()">Main Profile</div>
-                         </a></div>
-               </li>
-               <li class="separator-parent">
-                    <div class="separator"></div>
-                    <img class="collapse-icon"
-                         [class.collapsed]="isMenuCollapsed()"
-                         src="assets/icons/collapse_menuicon.svg"
-                         (click)="toogleSidebar()"
-                         alt="icon">
-               </li>
-               <li>
-                    <div class="menu-block"><a class="menu-anchor"
-                            [routerLink]="['/analytics']"><img src="assets/icons/analytics_menuicon.svg"
-                                   alt="icon">
-                              <div class="menu-name"
-                                   [class.hidden]="isMenuCollapsed()">Analytics</div>
-                         </a></div>
-               </li>
-               <li>
-                    <div class="menu-block"><a class="menu-anchor"
-                            [routerLink]="['/products']"><img src="assets/icons/products_menuicon.svg"
-                                   alt="icon">
-                              <div class="menu-name"
-                                   [class.hidden]="isMenuCollapsed()">Products</div>
-                         </a></div>
-               </li>
-               <li>
-                    <div class="menu-block"><a class="menu-anchor"
-                            [routerLink]="['/competitors']"><img src="assets/icons/competitors_menuicon.svg"
-                                   alt="icon">
-                              <div class="menu-name"
-                                   [class.hidden]="isMenuCollapsed()">Competitors</div>
-                         </a></div>
-               </li>
-               <li>
-                    <div class="menu-block"><a class="menu-anchor"
-                            [routerLink]="['/categories-brands']"><img src="assets/icons/categories_brands_menuicon.svg"
-                                   alt="icon">
-                              <div class="menu-name"
-                                   [class.hidden]="isMenuCollapsed()">Categories & Brands</div>
-                         </a></div>
-               </li>
-               <li class="separator"></li>
-               <li>
-                    <div class="menu-block"><a class="menu-anchor"
-                            [routerLink]="['/achievements']"><img src="assets/icons/achievements_menuicon.svg"
-                                   alt="icon">
-                              <div class="menu-name"
-                                   [class.hidden]="isMenuCollapsed()">Achievements</div>
-                         </a></div>
-               </li>
-               <li>
-                    <div class="menu-block"><a class="menu-anchor"
-                            [routerLink]="['/settings']"><img src="assets/icons/settings_menuicon.svg"
-                                   alt="icon">
-                              <div class="menu-name"
-                                   [class.hidden]="isMenuCollapsed()">Settings</div>
-                         </a></div>
-               </li>
-               <li>
-                    <div class="menu-block"><a class="menu-anchor"
-                            role="button"
-                            (click)="logout()"><img src="assets/icons/logout_menuicon.svg"
-                                   alt="icon">
-                              <div class="menu-name"
-                                   [class.hidden]="isMenuCollapsed()">Log out</div>
-                         </a></div>
-               </li>
-          </ul>
-     </nav>
+        </a>
+      </li>
+      <li>
+        <a class="menu-anchor"
+           [routerLink]="['/products']">
+          <div class="menu-block">
+            <img src="assets/icons/products_menuicon.svg"
+                 alt="icon">
+            <div class="menu-name"
+                 [class.hidden]="isMenuCollapsed()">Products</div>
+          </div>
+        </a>
+      </li>
+      <li>
+        <a class="menu-anchor"
+           [routerLink]="['/competitors']">
+          <div class="menu-block">
+            <img src="assets/icons/competitors_menuicon.svg"
+                 alt="icon">
+            <div class="menu-name"
+                 [class.hidden]="isMenuCollapsed()">Competitors</div>
+          </div>
+        </a>
+      </li>
+      <li>
+        <a class="menu-anchor"
+           [routerLink]="['/categories-brands']">
+          <div class="menu-block">
+            <img src="assets/icons/categories_brands_menuicon.svg"
+                 alt="icon">
+            <div class="menu-name"
+                 [class.hidden]="isMenuCollapsed()">Categories&nbsp;&&nbsp;Brands</div>
+          </div>
+        </a>
+      </li>
+      <li class="separator"></li>
+      <li>
+        <a class="menu-anchor"
+           [routerLink]="['/achievements']">
+          <div class="menu-block">
+            <img src="assets/icons/achievements_menuicon.svg"
+                 alt="icon">
+            <div class="menu-name"
+                 [class.hidden]="isMenuCollapsed()">Achievements</div>
+          </div>
+        </a>
+      </li>
+      <li>
+        <a class="menu-anchor"
+           [routerLink]="['/settings']">
+          <div class="menu-block">
+            <img src="assets/icons/settings_menuicon.svg"
+                 alt="icon">
+            <div class="menu-name"
+                 [class.hidden]="isMenuCollapsed()">Settings</div>
+          </div>
+        </a>
+      </li>
+      <li>
+        <a class="menu-anchor"
+           role="button"
+           (click)="logout()">
+          <div class="menu-block">
+            <img src="assets/icons/logout_menuicon.svg"
+                 alt="icon">
+            <div class="menu-name"
+                 [class.hidden]="isMenuCollapsed()">Log&nbsp;out</div>
+          </div>
+        </a>
+      </li>
+    </ul>
+  </nav>
 </div>

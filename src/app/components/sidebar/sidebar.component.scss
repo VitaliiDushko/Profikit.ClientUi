@@ -38,7 +38,8 @@
 .collapse-icon {
   margin-right: -14px;
   cursor: pointer;
-  transition: transform 0.2s ease-in-out; /* Apply the transition effect */
+  transition: transform 0.2s ease-in-out;
+  /* Apply the transition effect */
 }
 
 .collapse-icon.collapsed {
@@ -50,7 +51,8 @@
 }
 
 .collapse-icon:hover {
-  transform: scale(1.1); /* Increase the size of the icon to 150% */
+  transform: scale(1.1);
+  /* Increase the size of the icon to 150% */
 }
 
 .logo-section {
@@ -80,12 +82,14 @@
 
 @media (max-width: 1750px) {
   .id-section span.at-moved {
-    transform: translateX(2px); /* Adjust as needed */
+    transform: translateX(2px);
+    /* Adjust as needed */
   }
 }
 
 .id-section span.hidden {
-  transform: translateX(-100%); /* Adjust as needed */
+  transform: translateX(-100%);
+  /* Adjust as needed */
   opacity: 0;
 }
 
@@ -100,30 +104,40 @@
 }
 
 .logo-text.hidden {
-  transform: translateX(-100%); /* Adjust as needed */
+  transform: translateX(-100%);
+  /* Adjust as needed */
   opacity: 0;
 }
 
 .logo-box {
-  width: 45px; /* Adjust to the size of your logo */
-  height: 45px; /* This should be equal to the width to make a circle */
-  border-radius: 50%; /* This will make the div circular */
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5); /* Adjust as necessary */
+  width: 45px;
+  /* Adjust to the size of your logo */
+  height: 45px;
+  /* This should be equal to the width to make a circle */
+  border-radius: 50%;
+  /* This will make the div circular */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+  /* Adjust as necessary */
   display: flex;
-  justify-content: center; /* Horizontally center the image in the div */
-  align-items: center; /* Vertically center the image in the div */
+  justify-content: center;
+  /* Horizontally center the image in the div */
+  align-items: center;
+  /* Vertically center the image in the div */
   transform: translateX(0);
   opacity: 1;
   transition: transform 0.5s ease-in-out, opacity 0.5s ease-in-out;
 }
 
 .logo-box.logo-moved {
-  transform: translateX(67px); /* Adjust as needed */
+  transform: translateX(67px);
+  /* Adjust as needed */
 }
 
 .logo-box img {
-  width: 100%; /* Adjust if you want some padding around the logo */
-  height: auto; /* Maintains aspect ratio */
+  width: 100%;
+  /* Adjust if you want some padding around the logo */
+  height: auto;
+  /* Maintains aspect ratio */
 }
 
 .nav-menu ul {
@@ -138,25 +152,26 @@
 
 .menu-block {
   display: flex;
-  margin-left: 40px;
+  margin-left: 10px;
 }
 
 .menu-name {
   padding: 10px 10px;
   transform: translateX(0);
   opacity: 1;
-  transition: opacity 0.1s ease-in-out;
+  transition: transform 0.5s ease-in-out, opacity 0.5s ease-in-out;
 }
 
 .menu-name.hidden {
   opacity: 0;
+  transition: transform 0.5s ease-in-out, opacity 0.5s ease-in-out;
+  transform: translateX(-200%);
 }
 
 .nav-menu li a.menu-anchor {
   height: 50px;
   display: flex;
   align-items: center;
-  justify-content: center;
   color: $black-menu-items;
   font-family: "Baloo2";
   font-size: 16px;
@@ -165,11 +180,30 @@
   text-align: left;
   text-decoration: none;
   padding: 0;
+  margin-left: 10px;
 }
 
-.nav-menu li:hover {
-  background-color: #f5f5f5;
+.nav-menu li a.menu-anchor .menu-block img {
+  transition: margin 0.5s ease-in-out;
+}
+
+.collapsed .nav-menu li a.menu-anchor .menu-block img {
+  margin-left: 20px;
+  transition: margin 0.5s ease-in-out;
+}
+
+.collapsed .nav-menu li a.menu-anchor {
+  width: 85px;
+}
+
+.nav-menu li a.menu-anchor {
+  width: 90%;
   border-radius: 10px;
+
+}
+
+.nav-menu li a.menu-anchor:hover {
+  background-color: #f5f5f5;
   cursor: pointer;
 }
 
