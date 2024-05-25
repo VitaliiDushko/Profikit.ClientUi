@@ -1,130 +1,127 @@
 <div *ngIf="!isSelectMode()"
      class="btn-panel">
-    <div class="buttons-and-search"
-         [class.row-view]="isProductList()">
-        <a role="button"
-           class="square-pnl-btn"
-           style="margin-right: 10px">
-            <div>
-                <img src="assets/icons/funnel.svg"
-                     style="margin-left: -2px;"
-                     alt="icon">
-                <img style="margin-left: -11px;"
-                     src="assets/icons/funnel-circle.svg"
-                     alt="icon">
-            </div>
-        </a>
-        <a role="button"
-           class="square-pnl-btn">
-            <div>
-                <img src="assets/icons/sorting-arrows.svg"
-                     alt="icon">
-            </div>
-        </a>
-        <div style="margin-left: -5px;">
-            <img class="search-box-icon"
-                 src="assets/icons/lens.svg"
-                 alt="icon">
-            <input type="text"
-                   [ngModel]="searchSig()"
-                   (ngModelChange)="searchSig.set($event)"
-                   placeholder="Search"
-                   class="search-box" />
-        </div>
+  <div class="buttons-and-search"
+       [class.row-view]="isProductList()">
+    <a role="button"
+       class="square-pnl-btn"
+       style="margin-right: 10px">
+      <div>
+        <img src="assets/icons/funnel.svg"
+             style="margin-left: -2px;"
+             alt="icon">
+        <img style="margin-left: -11px;"
+             src="assets/icons/funnel-circle.svg"
+             alt="icon">
+      </div>
+    </a>
+    <a role="button"
+       class="square-pnl-btn">
+      <div>
+        <img src="assets/icons/sorting-arrows.svg"
+             alt="icon">
+      </div>
+    </a>
+    <div style="margin-left: -5px;">
+      <img class="search-box-icon"
+           src="assets/icons/lens.svg"
+           alt="icon">
+      <input type="text"
+             [ngModel]="searchSig()"
+             (ngModelChange)="searchSig.set($event)"
+             placeholder="Search"
+             class="search-box" />
     </div>
-    <paginator class="paginator"></paginator>
-    <div class="view-switcher">
-        <a role="button"
-           class="square-pnl-btn"
-           (click)="switchModeToSelectCards()">
-            <div>
-                <img src="assets/icons/ch_mode_to_select_icon.svg"
-                     alt="icon">
-            </div>
-        </a>
-        <a role="button"
-           class="view-switcher-list"
-           [class.view-switcher-selected]="isProductList()"
-           (click)="switchViewToCards(false)">
-            <div>
-                <img src="assets/icons/list.svg"
-                     alt="icon">
-            </div>
-        </a>
-        <a role="button"
-           class="view-switcher-cards"
-           [class.view-switcher-selected]="!isProductList()"
-           (click)="switchViewToCards(true)">
-            <div>
-                <img src="assets/icons/cards.svg"
-                     alt="icon">
-            </div>
-        </a>
-        <a role="button"
-           class="add-product-button"
-           (click)="openAddProductModal()">
-            <div class="add-product-button-text">Add product</div>
-            <div class="add-product-button-icon"><img src="assets/icons/plus.svg"
-                     alt="icon">
-            </div>
-        </a>
-    </div>
+  </div>
+  <paginator class="paginator"></paginator>
+  <div class="view-switcher">
+    <a role="button"
+       class="square-pnl-btn"
+       (click)="switchModeToSelectCards()">
+      <div>
+        <img src="assets/icons/ch_mode_to_select_icon.svg"
+             alt="icon">
+      </div>
+    </a>
+    <a role="button"
+       class="view-switcher-list"
+       [class.view-switcher-selected]="isProductList()"
+       (click)="switchViewToCards(false)">
+      <div>
+        <img src="assets/icons/list.svg"
+             alt="icon">
+      </div>
+    </a>
+    <a role="button"
+       class="view-switcher-cards"
+       [class.view-switcher-selected]="!isProductList()"
+       (click)="switchViewToCards(true)">
+      <div>
+        <img src="assets/icons/cards.svg"
+             alt="icon">
+      </div>
+    </a>
+    <a role="button"
+       class="add-product-button"
+       (click)="openAddProductModal()">
+      <div class="add-product-button-text">Add product</div>
+    </a>
+  </div>
 </div>
 <div *ngIf="isSelectMode()"
      class="btn-panel">
-    <div class="left-select-btns">
-        <a role="button"
-           class="square-pnl-btn blue">
-            <div>
-                <img src="assets/icons/trademark_icon.svg"
-                     alt="icon">
-            </div>
-        </a>
-        <a role="button"
-           class="square-pnl-btn blue">
-            <div>
-                <img src="assets/icons/squares_circle_icon.svg"
-                     alt="icon">
-            </div>
-        </a>
-        <a role="button"
-           class="square-pnl-btn"
-           [class.remove-products-disabled]="selectedCounter() === 0"
-           (click)="removeSelectedProducts()">
-            <div>
-                <img src="assets/icons/trash_bin_icon.svg"
-                     alt="icon">
-            </div>
-        </a>
-    </div>
-    <paginator class="paginator"></paginator>
-    <div class="selected-counter">
-        selected: {{totalSelected()}}
-    </div>
-    <div class="right-select-btns">
-        <a role="button"
-           class="square-pnl-btn blue"
-           (click)="selectAllCardsOnPage()">
-            <div>
-                <img src="assets/icons/select_all_icon.svg"
-                     alt="icon">
-            </div>
-        </a>
-        <a role="button"
-           class="square-pnl-btn blue"
-           (click)="unselectAllCards()">
-            <div>
-                <img src="assets/icons/unselect_all_icon.svg"
-                     alt="icon">
-            </div>
-        </a>
-        <a role="button"
-           class="square-pnl-btn"
-           (click)="switchToRegularMode()">
-            <div>
-                <img src="assets/icons/red_cross_icon.svg"
-                     alt="icon">
-            </div>
-        </a>
-    </div>
+  <div class="left-select-btns">
+    <a role="button"
+       class="square-pnl-btn blue">
+      <div>
+        <img src="assets/icons/trademark_icon.svg"
+             alt="icon">
+      </div>
+    </a>
+    <a role="button"
+       class="square-pnl-btn blue">
+      <div>
+        <img src="assets/icons/squares_circle_icon.svg"
+             alt="icon">
+      </div>
+    </a>
+    <a role="button"
+       class="square-pnl-btn"
+       [class.remove-products-disabled]="selectedCounter() === 0"
+       (click)="removeSelectedProducts()">
+      <div>
+        <img src="assets/icons/trash_bin_icon.svg"
+             alt="icon">
+      </div>
+    </a>
+  </div>
+  <paginator class="paginator"></paginator>
+  <div class="selected-counter">
+    selected: {{totalSelected()}}
+  </div>
+  <div class="right-select-btns">
+    <a role="button"
+       class="square-pnl-btn blue"
+       (click)="selectAllCardsOnPage()">
+      <div>
+        <img src="assets/icons/select_all_icon.svg"
+             alt="icon">
+      </div>
+    </a>
+    <a role="button"
+       class="square-pnl-btn blue"
+       (click)="unselectAllCards()">
+      <div>
+        <img src="assets/icons/unselect_all_icon.svg"
+             alt="icon">
+      </div>
+    </a>
+    <a role="button"
+       class="square-pnl-btn"
+       (click)="switchToRegularMode()">
+      <div>
+        <img src="assets/icons/red_cross_icon.svg"
+             alt="icon">
+      </div>
+    </a>
+  </div>
 </div>
