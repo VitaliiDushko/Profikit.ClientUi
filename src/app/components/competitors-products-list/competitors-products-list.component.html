@@ -26,9 +26,9 @@
       <div class="header-item"
            (click)="sortData('difference')">Difference</div>
       <div class="header-item"
-           (click)="sortData('lastUpdate')">Last Update</div>
+           (click)="sortData('available')">Available</div>
       <div class="header-item"
-           (click)="sortData('freeDelivery')">Free Delivery</div>
+           (click)="sortData('lastUpdate')">Last Update</div>
       <div class="header-item">Actions</div>
     </div>
   </div>
@@ -48,7 +48,9 @@
              [src]="item.linkToIcon" />
       </div>
       <div class="row-item row-item-position">{{ item.position }}</div>
-      <div class="row-item row-item-competitor-name">{{ item.competitorName }}</div>
+      <div class="row-item row-item-competitor-name"><a href="{{ item.linkToProduct }}"
+           target="_blank">{{ item.competitorName
+          }}</a></div>
       <div class="row-item row-item-vertical">
         <div class="competitor-previous-price">
           {{ item.previousPrice | currency:'USD':'symbol':'1.2-2':'en-US' }}
@@ -70,18 +72,30 @@
             item.averageDifference }}%</span>
         </div>
       </div>
-      <div class="row-item row-item-vertical">
-        <div class="price-last-check"
-             [innerHTML]="item?.lastCheck | dateCustomFormat:false"></div>
-        <div class="price-last-changed"
-             [innerHTML]="item?.lastPriceChanged | dateCustomFormat:false"></div>
-      </div>
-      <!-- <div class="row-item"></div>{{ item.lastCheck | dateCustomFormat }} / {{ item.lastPriceChanged | dateCustomFormat }}</div> -->
       <div class="row-item">
-        <img *ngIf="!item.isFreeDelivery"
+        <img *ngIf="item.isAvailable"
              src="assets/images/check-mark.png" />
+        <img *ngIf="!item.isAvailable"
+             src="assets/icons/red-cross.svg" />
         <!-- <span [class]="item.isFreeDelivery ? 'delivery-yes' : 'delivery-no'">{{item.isFreeDelivery ? 'v' : '-'}}</span> -->
       </div>
+      <div class="row-item row-item-vertical">
+        <div class="price-last">
+          <img class="price-last-check-img"
+               src="assets/icons/last-check.svg"
+               alt="icon" />
+          <div class="price-last-check"
+               [innerHTML]="item?.lastCheck | dateCustomFormat:false"></div>
+        </div>
+        <div class="price-last">
+          <img class="price-last-changed-img"
+               src="assets/icons/price-changed.svg"
+               alt="icon" />
+          <div class="price-last-changed"
+               [innerHTML]="item?.lastPriceChanged | dateCustomFormat:false"></div>
+        </div>
+      </div>
+      <!-- <div class="row-item"></div>{{ item.lastCheck | dateCustomFormat }} / {{ item.lastPriceChanged | dateCustomFormat }}</div> -->
       <div class="row-item row-item-right">
         <!-- Placeholder for actions (e.g., buttons, menus) -->
         <div class="button-actions"><span class="action-dot">.</span><span class="action-dot">.</span><span

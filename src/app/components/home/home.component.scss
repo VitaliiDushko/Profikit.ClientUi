@@ -30,6 +30,7 @@
   background: white;
   width: calc(100% - 290px);
   transition: width 0.5s ease-in-out;
+  height: 40px;
 }
 
 @media (max-width: 1750px) {
@@ -72,6 +73,13 @@
   display: flex;
   align-items: center;
   margin-right: 10px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.next-check-bell {
+  display: flex;
+  height: 40px;
 }
 
 .bell-btn:hover {
@@ -96,10 +104,19 @@
   font-weight: 400;
 }
 
+.title {
+  margin-left: 20px;
+  max-width: calc(100% - 320px);
+  display: flex;
+}
+
 .subtitle {
   margin-left: 2px;
   font-family: "Baloo2";
   font-weight: 400;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
 }
 
 // .spinner-container {

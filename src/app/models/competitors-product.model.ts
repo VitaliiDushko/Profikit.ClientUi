@@ -12,4 +12,6 @@ export interface CompetitorsProduct {
   lastPriceChanged: Date;
   isFreeDelivery: boolean;
   linkToIcon: string;
+  isAvailable: boolean;
+  linkToProduct: string;
 }
