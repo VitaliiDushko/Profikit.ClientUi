@@ -4,6 +4,7 @@
   height: 100%;
   width: 100%;
 }
+
 .title {
   display: flex;
   align-items: center;
@@ -22,6 +23,7 @@
   line-height: 1.4;
   font-size: 1.1rem;
 }
+
 .content .current {
   color: rgb(24, 71, 129);
   font-weight: 700;
@@ -120,8 +122,8 @@
 }
 
 .links-textarea {
-  width: 100%;
-  height: 100%;
+  width: calc(100% - 40px);
+  height: calc(100% - 40px);
   border: none;
   background-color: transparent;
   outline-color: transparent;

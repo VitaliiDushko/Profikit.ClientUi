@@ -1,5 +1,6 @@
 import {
   ChangeDetectionStrategy,
+  ChangeDetectorRef,
   Component,
   effect,
   inject,
@@ -50,12 +51,13 @@ export class CompetitorsProductsListComponent {
   private readonly router = inject(Router);
 
   isMenuCollapsed = this.appStateStore.isMenuCollapsed;
+  copyInProgress = false;
 
   id: string | null = null;
   showHideLabel: string = 'show card';
   products = this.store.entities;
 
-  constructor() {
+  constructor(private cdr: ChangeDetectorRef) {
     effect(
       () => {
         if (this.store.entities()?.length > 0) {
@@ -101,6 +103,20 @@ export class CompetitorsProductsListComponent {
       { productId: this.id } as ModalAddCompLinksModel,
       (data: any) => { }
     );
+  }
+
+  async copyToClipboard(): Promise<void> {
+    try {
+      await navigator.clipboard.writeText(this.id!);
+      this.copyInProgress = true;
+      this.cdr.detectChanges();
+      setTimeout(() => {
+        this.copyInProgress = false;
+        this.cdr.detectChanges()
+      }, 2000);
+    } catch (err) {
+      console.error('Failed to copy text: ', err);
+    }
   }
 }
 

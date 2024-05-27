@@ -64,6 +64,17 @@
       </li>
       <li>
         <a class="menu-anchor"
+           [routerLink]="['/my-stores']">
+          <div class="menu-block">
+            <img src="assets/icons/mystores_menuicon.svg"
+                 alt="icon">
+            <div class="menu-name"
+                 [class.hidden]="isMenuCollapsed()">My&nbsp;Stores</div>
+          </div>
+        </a>
+      </li>
+      <li>
+        <a class="menu-anchor"
            [routerLink]="['/competitors']">
           <div class="menu-block">
             <img src="assets/icons/competitors_menuicon.svg"
@@ -87,12 +98,12 @@
       <li class="separator"></li>
       <li>
         <a class="menu-anchor"
-           [routerLink]="['/achievements']">
+           [routerLink]="['/support']">
           <div class="menu-block">
-            <img src="assets/icons/achievements_menuicon.svg"
+            <img src="assets/icons/support.svg"
                  alt="icon">
             <div class="menu-name"
-                 [class.hidden]="isMenuCollapsed()">Achievements</div>
+                 [class.hidden]="isMenuCollapsed()">Support</div>
           </div>
         </a>
       </li>

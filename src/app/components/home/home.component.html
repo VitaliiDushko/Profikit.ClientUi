@@ -8,7 +8,17 @@
       <div class="subtitle-separator"
            *ngIf="subtitle()">&nbsp;|&nbsp;</div>
       <div class="subtitle"
-           *ngIf="subtitle()">{{subtitle()}}
+           *ngIf="subtitle()">
+        <p>
+          {{subtitle()}}
+        </p>
+        <img *ngIf="!copyInProgress"
+             src="assets/icons/copy_icon.svg"
+             alt="copy"
+             (click)="copyToClipboard()">
+        <img *ngIf="copyInProgress"
+             src="assets/icons/copy_icon_done.svg"
+             alt="copied">
       </div>
     </div>
     <div class="next-check-bell">

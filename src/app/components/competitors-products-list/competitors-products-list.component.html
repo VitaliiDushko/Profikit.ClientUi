@@ -1,16 +1,32 @@
 <!-- Assuming 'data' is the array of objects you're iterating over -->
 <div [@fadeInOut]
-     class="btn-wrapper">
-  <a role="button"
-     class="back-to-products"
-     (click)="backToProducts()">
-    <div class="back-to-products-text">Back to products</div>
-  </a>
-  <a role="button"
-     class="add-comp-link-button"
-     (click)="openAddCompLinksModal()">
-    <div class="add-comp-link-button-text">Add competitor link</div>
-  </a>
+     class="btn-wrapper"
+     [class.menu-collapsed]="isMenuCollapsed()">
+  <div class="control_buttons">
+    <a role="button"
+       class="back-to-products"
+       (click)="backToProducts()">
+      <div class="back-to-products-text">Back to products</div>
+    </a>
+    <a role="button"
+       class="add-comp-link-button"
+       (click)="openAddCompLinksModal()">
+      <div class="add-comp-link-button-text">Add competitor link</div>
+    </a>
+  </div>
+  <div class="product_id_block">
+    <p>Product ID</p>
+    <div class="product_id_copy">
+      <img *ngIf="!copyInProgress"
+           src="assets/icons/copy_icon.svg"
+           alt="copy"
+           (click)="copyToClipboard()">
+      <img *ngIf="copyInProgress"
+           src="assets/icons/copy_icon_done.svg"
+           alt="copied">
+      <p class="id_container">{{ id }}</p>
+    </div>
+  </div>
 </div>
 <div class="table-header-wrapper"
      [class.menu-collapsed]="isMenuCollapsed()">

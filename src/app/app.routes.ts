@@ -1,15 +1,15 @@
 import { Routes } from '@angular/router';
 import { HomeComponent } from './components/home/home.component';
 import { LandingPageComponent } from './components/landing-page/landing-page.component';
-import { TestCompComponent } from './components/test-comp/test-comp.component';
 import { AuthGuard } from './auth/auth.guard';
 import { GoodsGridComponent } from './components/goods-grid/goods-grid.component';
 import { CompetitorsProductsListComponent } from './components/competitors-products-list/competitors-products-list.component';
 import { CompetitorsComponent } from './components/competitors/competitors.component';
 import { AnalyticsComponent } from './components/analytics/analytics.component';
 import { CategoriesBrandsComponent } from './components/categories-brands/categories-brands.component';
-import { AchievementsComponent } from './components/achievements/achievements.component';
 import { SettingsComponent } from './components/settings/settings.component';
+import { SupportComponent } from './components/support/support.component';
+import { MyStoresComponent } from './components/my-stores/my-stores.component';
 //import { AuthGuard } from './auth/auth.guard';
 
 export const routes: Routes = [
@@ -55,11 +55,18 @@ export const routes: Routes = [
     data: { title: 'CATEGORIES AND BRANDS' },
   },
   {
-    path: 'achievements',
+    path: 'support',
     component: HomeComponent,
-    children: [{ path: '', component: AchievementsComponent }],
+    children: [{ path: '', component: SupportComponent }],
     canActivate: [AuthGuard],
-    data: { title: 'ACHIEVEMENTS' },
+    data: { title: 'SUPPORT' },
+  },
+  {
+    path: 'my-stores',
+    component: HomeComponent,
+    children: [{ path: '', component: MyStoresComponent }],
+    canActivate: [AuthGuard],
+    data: { title: 'MY STORES' },
   },
   {
     path: 'settings',
