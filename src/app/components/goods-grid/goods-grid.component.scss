@@ -38,6 +38,12 @@
 
 .selected-icon {
   height: 0px;
+  position: absolute;
+  z-index: 103;
+}
+
+.selected-icon-lv {
+  height: 0px;
 }
 
 .selected-icon span {

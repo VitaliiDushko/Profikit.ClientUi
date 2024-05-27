@@ -23,6 +23,20 @@
   font-family: Baloo2;
   height: 215px;
   transition: width 0.5s ease-in-out;
+  position: relative;
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #8E98FC;
+  opacity: 0.2;
+  pointer-events: none;
+  z-index: 102;
+  border-radius: 15px;
 }
 
 .good-card.selected {

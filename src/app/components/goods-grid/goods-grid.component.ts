@@ -54,7 +54,7 @@ import { SpinnerComponent } from '../spinner/spinner.component';
           opacity: 0,
         })
       ),
-      transition('void <=> *', animate(200)), // Adjust time as needed
+      transition('void <=> *', animate(0)), // Adjust time as needed
     ]),
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -77,7 +77,7 @@ export class GoodsGridComponent implements OnInit {
   productsTotalPages = this.appStateStore.productsTotalPages;
   productsItemsOnPage = this.appStateStore.productsItemsOnPage;
 
-  constructor() {}
+  constructor() { }
 
   filteredGoods = computed(() => {
     const searchValue = this.goodsFilter()?.toLowerCase() || '';
@@ -94,15 +94,14 @@ export class GoodsGridComponent implements OnInit {
         this.productsItemsOnPage() + itemsToSkip
       );
       console.log(
-        `ITEMS TO SKIP = ${itemsToSkip}, products on page ${this.productsItemsOnPage()} filtered product length = ${
-          filteredGoods.length
+        `ITEMS TO SKIP = ${itemsToSkip}, products on page ${this.productsItemsOnPage()} filtered product length = ${filteredGoods.length
         } ON PAGE = ${result.length}`
       );
       return result;
     }
   });
 
-  ngOnInit(): void {}
+  ngOnInit(): void { }
 
   onCardClick(good: Good) {
     if (this.isSelectMode()) {

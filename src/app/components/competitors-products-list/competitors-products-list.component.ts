@@ -37,7 +37,7 @@ import { animate, state, style, transition, trigger } from '@angular/animations'
       state('void', style({
         opacity: 0
       })),
-      transition('void <=> *', animate(300)), // Adjust time as needed
+      transition('void <=> *', animate(0)), // Adjust time as needed
     ])
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
