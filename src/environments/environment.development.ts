@@ -6,13 +6,14 @@ export const environment: EnvironmentConfig = {
   production: false,
   auth: {
     config: {
-      url: 'https://auth.dev.profikit.com/auth',
       realm: 'main-realm',
+      url: 'https://auth.dev.profikit.com',
       clientId: 'profikit-clientui',
     },
     initOptions: {
-      onLoad: 'login-required',
-      checkLoginIframe: false,
+      onLoad: 'check-sso',
+      silentCheckSsoRedirectUri:
+        window.location.origin + '/assets/silent-check-sso.html',
     },
   } as KeycloakOptions,
   urls: {
