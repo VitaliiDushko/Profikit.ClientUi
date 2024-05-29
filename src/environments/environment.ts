@@ -6,8 +6,8 @@ export const environment: EnvironmentConfig = {
   production: true,
   auth: {
     config: {
-      url: 'https://auth.dev.profikit.com',
       realm: 'main-realm',
+      url: 'https://auth.dev.profikit.com',
       clientId: 'profikit-clientui',
     },
     initOptions: {
