@@ -11,7 +11,7 @@ export class DateCustomFormatPipe implements PipeTransform {
       return ``;
     }
     if (value === null || value.getTime() === new Date(0).getTime()) {
-      return "--.--.-- | --:--";
+      return showTimeDifference ? "--.--.-- | --:--&nbsp;<span class=\"date-pipe-style\">(never)</span>" : "--.--.-- | --:--";
     }
     const formattedDate = this.formatDate(value);
     const timeDiff = this.calculateTimeDiff(value);
