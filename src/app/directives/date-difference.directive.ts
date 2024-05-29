@@ -6,11 +6,13 @@ import { Pipe, PipeTransform } from '@angular/core';
 })
 export class DateDifferencePipe implements PipeTransform {
 
-  transform(value: Date | undefined, compareTo: Date | undefined): string {
+  transform(value: Date | null | undefined, compareTo: Date | undefined): string {
     if (value === undefined || compareTo === undefined) {
       return ``;
     }
-
+    if (value === null || value.getTime() === new Date(0).getTime()) {
+      return "never";
+    }
     const timeDiff = this.calculateTimeDiff(value, compareTo);
 
     return `${timeDiff}`;

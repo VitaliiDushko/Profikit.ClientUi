@@ -12,5 +12,5 @@ import { Good } from '../../models/good.model';
 })
 export class GoodRowComponent {
   @Input() selected: boolean = false;
-  @Input() good: Good | undefined = undefined;
+  @Input() good: Good | undefined;
 }
