@@ -61,7 +61,8 @@
           Min
         </div>
         <div class="min-max-average-percentage-cell-number baloo2-semibold-16 color-regular-orange margin-top-11">
-          {{good()?.minPriceDev}}%
+          {{ good()?.minPriceDev !== undefined && good()?.minPriceDev! > 0 ? '+' + good()?.minPriceDev :
+          good()?.minPriceDev }}%
         </div>
       </div>
       <div class="width-100pr">
@@ -69,7 +70,8 @@
           Max
         </div>
         <div class="min-max-average-percentage-cell-number baloo2-semibold-16 color-red-orange margin-top-11">
-          {{good()?.maxPriceDev}}%
+          {{ good()?.maxPriceDev !== undefined && good()?.maxPriceDev! > 0 ? '+' + good()?.maxPriceDev :
+          good()?.maxPriceDev }}%
         </div>
       </div>
       <div class="width-100pr margin-left-10">
@@ -77,7 +79,8 @@
           Average
         </div>
         <div class="min-max-average-percentage-cell-number baloo2-semibold-16 color-light-scarlet margin-top-11">
-          {{good()?.averagePriceDev}}%
+          {{ good()?.averagePriceDev !== undefined && good()?.averagePriceDev! > 0 ? '+' + good()?.averagePriceDev :
+          good()?.averagePriceDev }}%
         </div>
       </div>
     </div>

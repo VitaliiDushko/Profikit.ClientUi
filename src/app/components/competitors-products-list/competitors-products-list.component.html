@@ -1,4 +1,3 @@
-<!-- Assuming 'data' is the array of objects you're iterating over -->
 <div [@fadeInOut]
      class="btn-wrapper"
      [class.menu-collapsed]="isMenuCollapsed()">
@@ -80,11 +79,11 @@
       <div class="row-item row-item-vertical">
         <div class="price-difference">
           <span class="price-difference-labels">You</span><span class="client-price-difference">{{ item.clientDifference
-            }}%</span>
+            > 0 ? '+' + item.clientDifference : item.clientDifference }}%</span>
         </div>
         <div class="price-difference">
           <span class="price-difference-labels">Average</span><span class="average-price-difference">{{
-            item.averageDifference }}%</span>
+            item.averageDifference > 0 ? '+' + item.averageDifference : item.averageDifference }}%</span>
         </div>
       </div>
       <div class="row-item">
