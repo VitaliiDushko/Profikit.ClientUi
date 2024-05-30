@@ -73,7 +73,7 @@
           {{ item.currentPrice | currency:'USD':'symbol':'1.2-2':'en-US' }}
         </div>
         <div class="last-changes">
-          {{ item.lastPriceChanged | dateDifference:item.lastCheck }}
+          {{ item.lastPriceChanged | dateDifference }}
         </div>
       </div>
       <div class="row-item row-item-vertical">
