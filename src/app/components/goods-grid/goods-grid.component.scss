@@ -38,6 +38,12 @@
 
 .selected-icon {
   height: 0px;
+  position: absolute;
+  z-index: 103;
+}
+
+.selected-icon-lv {
+  height: 0px;
 }
 
 .selected-icon span {
@@ -105,7 +111,6 @@
 .row-captions-position {
   min-width: calc(8vw);
   max-width: calc(8vw);
-  margin-right: 10px;
 }
 
 .row-captions-min-max {
@@ -138,6 +143,9 @@
 .goods-list-container {
   margin-left: 20px;
   width: calc(100% - 20px);
+  gap: 10px;
+  flex-direction: column;
+  display: flex;
 }
 
 .selected-icon-list-view {

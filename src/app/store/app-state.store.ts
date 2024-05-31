@@ -79,7 +79,6 @@ export const AppStateStore = signalStore(
       productsTotalPages: number | undefined = undefined,
       productsItemsOnPage: number | undefined = undefined
     ): void {
-      debugger;
       patchState(store, (state) => {
         const pCp =
           productsCurrentPage === undefined
@@ -139,7 +138,7 @@ export const AppStateStore = signalStore(
           store.updateMenuState(appState.isMenuCollapsed);
           store.updateProductsView(appState.isProductList);
         }
-      } catch (e) {}
+      } catch (e) { }
     },
   })
 );

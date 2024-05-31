@@ -6,14 +6,17 @@ import { Pipe, PipeTransform } from '@angular/core';
 })
 export class DateCustomFormatPipe implements PipeTransform {
 
-  transform(value: Date | undefined, showTimeDifference: boolean = true): string {
+  transform(value: Date | null | undefined, showTimeDifference: boolean = true): string {
     if (value === undefined) {
       return ``;
+    }
+    if (value === null || value.getTime() === new Date(0).getTime()) {
+      return showTimeDifference ? "--.--.-- | --:--&nbsp;<span class=\"date-pipe-style\">(never)</span>" : "--.--.-- | --:--";
     }
     const formattedDate = this.formatDate(value);
     const timeDiff = this.calculateTimeDiff(value);
 
-    const differencePart = showTimeDifference ? `&nbsp;<span class="date-pipe-style">(${timeDiff})</span>` : ''; 
+    const differencePart = showTimeDifference ? `&nbsp;<span class="date-pipe-style">(${timeDiff})</span>` : '';
     return `<span>${formattedDate}</span>${differencePart}`;
   }
 

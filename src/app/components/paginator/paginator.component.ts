@@ -18,19 +18,19 @@ export class PaginatorComponent {
   currentPage = this.appStateStore.productsCurrentPage;
   totalPages = this.appStateStore.productsTotalPages;
   itemsPerPage = this.appStateStore.productsItemsOnPage;
-  possibleItemsOnPage = [10, 20, 50, 100];
+  possibleItemsOnPage = [12, 24, 48, 96];
 
   constructor() {
     effect(
       () => {
         if (this.products().length) {
           const productTotalPages = Math.ceil(
-            this.products().length / this.itemsPerPage() || 10
+            this.products().length / this.itemsPerPage() || 12
           );
           this.appStateStore.updateProductPageState(
             undefined,
             productTotalPages,
-            this.itemsPerPage() || 10
+            this.itemsPerPage() || 12
           );
         }
       },

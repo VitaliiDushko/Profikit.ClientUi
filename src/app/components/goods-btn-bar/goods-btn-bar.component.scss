@@ -4,7 +4,7 @@
   padding-bottom: 7px;
   width: calc(100% - 310px);
   background: white;
-  z-index: 101;
+  z-index: 200;
   transition: width 0.5s ease-in-out;
 }
 
@@ -37,6 +37,7 @@
   justify-content: start;
   min-width: 387px;
   margin-left: 20px;
+
 }
 
 .buttons-and-search.row-view {
@@ -53,10 +54,24 @@
   border-radius: 10px;
   background: #ffe7dc;
   transition: filter 0.2s ease;
+
+  .funnel-dot {
+    filter: brightness(0) saturate(100%) invert(48%) sepia(88%) saturate(5234%) hue-rotate(3deg) brightness(98%) contrast(98%);
+  }
+}
+
+
+
+.view-switcher .square-pnl-btn img {
+  height: 25px;
 }
 
 .square-pnl-btn.blue {
   background: #d8dbff;
+
+  img {
+    filter: brightness(0) saturate(100%) invert(16%) sepia(31%) saturate(0%) hue-rotate(149deg) brightness(101%) contrast(90%);
+  }
 }
 
 .square-pnl-btn:hover {
@@ -148,6 +163,10 @@ input.search-box:focus {
   margin-left: 15px;
   cursor: pointer;
   transition: filter 0.2s ease;
+
+  img {
+    height: 25px;
+  }
 }
 
 .view-switcher-list div {
@@ -164,6 +183,10 @@ input.search-box:focus {
   align-items: center;
   cursor: pointer;
   transition: filter 0.2s ease;
+
+  img {
+    height: 25px;
+  }
 }
 
 .view-switcher-cards div {
@@ -203,12 +226,7 @@ input.search-box:focus {
   font-style: normal;
   font-weight: 600;
   line-height: normal;
-  margin-left: 24px;
-  margin-right: 9px;
-}
-
-.add-product-button-icon {
-  display: flex;
+  margin: auto;
 }
 
 .left-select-btns {
@@ -237,10 +255,14 @@ input.search-box:focus {
   align-items: center;
   justify-content: start;
   gap: 20px;
-  -webkit-user-select: none; /* Safari */
-  -moz-user-select: none; /* Firefox */
-  -ms-user-select: none; /* Internet Explorer/Edge */
-  user-select: none; /* Standard syntax */
+  -webkit-user-select: none;
+  /* Safari */
+  -moz-user-select: none;
+  /* Firefox */
+  -ms-user-select: none;
+  /* Internet Explorer/Edge */
+  user-select: none;
+  /* Standard syntax */
 }
 
 @media (max-width: 1550px) {

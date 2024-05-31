@@ -6,8 +6,8 @@ export interface Good {
   clientPrice: number;
   category: string;
   brand: string;
-  lastCheck: Date;
-  lastPriceChanged: Date; //
+  lastCheck: Date | null;
+  lastPriceChanged: Date | null; //
   name: string;
   numberOfGoods: number;
   ranking: number; // by price (1st is cheapest)

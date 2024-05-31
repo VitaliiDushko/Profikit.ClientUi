@@ -1,5 +1,6 @@
 import {
   AfterViewInit,
+  ChangeDetectorRef,
   Component,
   OnInit,
   ViewChild,
@@ -44,6 +45,7 @@ export class HomeComponent implements OnInit, AfterViewInit {
   title = this.store.title;
   subtitle = this.store.subtitle;
   isMenuCollapsed = this.store.isMenuCollapsed;
+  copyInProgress = false;
   nextCheck = new Date();
   public isLoggedIn = false;
   public userProfile: KeycloakProfile | null = null;
@@ -51,8 +53,9 @@ export class HomeComponent implements OnInit, AfterViewInit {
   constructor(
     private readonly authService: AuthService,
     private readonly modalService: ModalService,
-    private readonly pageInfoService: PageInfoService
-  ) {}
+    private readonly pageInfoService: PageInfoService,
+    private cdr: ChangeDetectorRef
+  ) { }
 
   public async ngOnInit() {
     this.isLoggedIn = await this.authService.isLoggedIn();
@@ -75,5 +78,19 @@ export class HomeComponent implements OnInit, AfterViewInit {
 
   public logout() {
     this.authService.logout();
+  }
+
+  async copyToClipboard(): Promise<void> {
+    try {
+      await navigator.clipboard.writeText(this.subtitle());
+      this.copyInProgress = true;
+      this.cdr.detectChanges();
+      setTimeout(() => {
+        this.copyInProgress = false;
+        this.cdr.detectChanges()
+      }, 2000);
+    } catch (err) {
+      console.error('Failed to copy text: ', err);
+    }
   }
 }

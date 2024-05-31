@@ -1,64 +1,64 @@
 <goods-btn-bar [class.menu-collapsed]="isMenuCollapsed()"></goods-btn-bar>
 <div class="goods-grid-layout">
-    <div [@fadeInOut]
-         class="goods-container"
-         *ngIf="!isProductList()">
-        <div class="goods-item"
-             *ngFor="let good of filteredGoods()"
-             (click)="onCardClick(good)">
-            <div class="selected-icon"
-                 *ngIf="isSelectMode()">
-                <div *ngIf="!!selectedGoods()[good.id]">
-                    <img src="assets/icons/selected-mark.svg"
-                         alt="icon">
-                </div>
-                <div *ngIf="!selectedGoods()[good.id]">
-                    <img src="assets/icons/select-mode-mark.svg"
-                         alt="icon">
-                </div>
-            </div>
-            <good-card [good]="good"
-                       [selected]="!!selectedGoods()[good.id]"></good-card>
+  <div [@fadeInOut]
+       class="goods-container"
+       *ngIf="!isProductList()">
+    <div class="goods-item"
+         *ngFor="let good of filteredGoods()"
+         (click)="onCardClick(good)">
+      <div class="selected-icon"
+           *ngIf="isSelectMode()">
+        <div *ngIf="!!selectedGoods()[good.id]">
+          <img src="assets/icons/selected-mark.svg"
+               alt="icon">
         </div>
+        <div *ngIf="!selectedGoods()[good.id]">
+          <img src="assets/icons/select-mode-mark.svg"
+               alt="icon">
+        </div>
+      </div>
+      <good-card [good]="good"
+                 [selected]="!!selectedGoods()[good.id]"></good-card>
     </div>
-    <div [@fadeInOut]
-         *ngIf="isProductList()"
-         class="goods-list-container">
-        <div class="row-captions-container">
-            <div class="row-captions row-captions-empty"></div>
-            <div class="row-captions row-captions-name">Name</div>
-            <div class="row-captions row-captions-category-brand">
-                <div>Category</div>
-            </div>
-            <div class="row-captions row-captions-category-brand">
-                <div>Brand</div>
-            </div>
-            <div class="row-captions row-captions-position">Position</div>
-            <div class="row-captions row-captions-min-max">Min / Max</div>
-            <div class="row-captions row-captions-your-price">Your Price</div>
-            <div class="row-captions row-captions-last-price-changes">Last price changes</div>
-            <div class="row-captions row-captions-last-check">Last check</div>
-            <div class="row-captions row-captions-actions">Actions</div>
-        </div>
-        <div *ngFor="let good of filteredGoods()"
-             (click)="onCardClick(good)">
-            <div class="selected-icon"
-                 *ngIf="isSelectMode()">
-                <div *ngIf="!selectedGoods()[good.id]"
-                     class="selected-icon-list-view">
-                    <img src="assets/icons/select-mode-mark-lv.svg"
-                         alt="icon">
-                </div>
-                <div *ngIf="!!selectedGoods()[good.id]"
-                     class="selected-icon-list-view">
-                    <img src="assets/icons/selected-mark-lv.svg"
-                         alt="icon">
-                </div>
-            </div>
-            <good-row [good]="good"
-                      [selected]="!!selectedGoods()[good.id]"></good-row>
-        </div>
+  </div>
+  <div [@fadeInOut]
+       *ngIf="isProductList()"
+       class="goods-list-container">
+    <div class="row-captions-container">
+      <div class="row-captions row-captions-empty"></div>
+      <div class="row-captions row-captions-name">Name</div>
+      <div class="row-captions row-captions-category-brand">
+        <div>Category</div>
+      </div>
+      <div class="row-captions row-captions-category-brand">
+        <div>Brand</div>
+      </div>
+      <div class="row-captions row-captions-position">Position</div>
+      <div class="row-captions row-captions-min-max">Min / Max</div>
+      <div class="row-captions row-captions-your-price">Your Price</div>
+      <div class="row-captions row-captions-last-check">Last check</div>
+      <div class="row-captions row-captions-last-price-changes">Last price changes</div>
+      <div class="row-captions row-captions-actions">Actions</div>
     </div>
-    <spinner [StylesForOverlay]="'position: absolute; height: calc(100vh - 150px); margin-top: 119px;'"
-             *ngIf="isLoading()"></spinner>
+    <div *ngFor="let good of filteredGoods()"
+         (click)="onCardClick(good)">
+      <div class="selected-icon-lv"
+           *ngIf="isSelectMode()">
+        <div *ngIf="!selectedGoods()[good.id]"
+             class="selected-icon-list-view">
+          <img src="assets/icons/select-mode-mark-lv.svg"
+               alt="icon">
+        </div>
+        <div *ngIf="!!selectedGoods()[good.id]"
+             class="selected-icon-list-view">
+          <img src="assets/icons/selected-mark-lv.svg"
+               alt="icon">
+        </div>
+      </div>
+      <good-row [good]="good"
+                [selected]="!!selectedGoods()[good.id]"></good-row>
+    </div>
+  </div>
+  <spinner [StylesForOverlay]="'position: absolute; height: calc(100vh - 150px); margin-top: 119px;'"
+           *ngIf="isLoading()"></spinner>
 </div>

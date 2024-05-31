@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, computed, inject, signal} from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Good } from '../../models/good.model';
 import { DateCustomFormatPipe } from '../../directives/date-custom-format.pipe';
@@ -17,7 +17,7 @@ import { GoodCardTall } from './good-card-tall.model';
       state('void', style({
         opacity: 0
       })),
-      transition('void <=> *', animate(300)), // Adjust time as needed
+      transition('void <=> *', animate(0)), // Adjust time as needed
     ])
   ],
   changeDetection: ChangeDetectionStrategy.OnPush
@@ -29,7 +29,7 @@ export class GoodCardTallComponent {
   good = computed(() => {
     const foundGood = this.goods().find(g => g.id === this.goodId);
     if (foundGood) {
-      return { 
+      return {
         ...foundGood,
         minPriceDev: Number(((foundGood.clientPrice - foundGood.minPrice) / foundGood.minPrice * 100).toFixed(1)),
         maxPriceDev: Number(((foundGood.clientPrice - foundGood.maxPrice) / foundGood.maxPrice * 100).toFixed(1)),

@@ -10,3 +10,33 @@
   font-family: "Baloo2-Medium";
   font-size: 13px;
 }
+
+::-webkit-scrollbar {
+  width: 0.8vw;
+  height: 7px;
+}
+
+::-webkit-scrollbar-button {
+  height: 0px;
+  background-color: #ffffff;
+}
+
+::-webkit-scrollbar-track {
+  background-color: #ffffff;
+}
+
+::-webkit-scrollbar-track-piece {
+  background-color: #e7e7e7;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #a7a7a7;
+}
+
+::-webkit-scrollbar-corner {
+  background-color: #ffffff;
+}
+
+::-webkit-resizer {
+  background-color: #a7a7a7;
+}

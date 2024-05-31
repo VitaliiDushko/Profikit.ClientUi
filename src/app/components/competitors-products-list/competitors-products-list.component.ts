@@ -1,5 +1,6 @@
 import {
   ChangeDetectionStrategy,
+  ChangeDetectorRef,
   Component,
   effect,
   inject,
@@ -17,6 +18,7 @@ import { ModalService } from '../modal/modal.service';
 import { ModalAddCompLinksComponent } from '../modal-add-comp-links/modal-add-comp-links.component';
 import { ModalAddCompLinksModel } from '../modal-add-comp-links/modal-add-comp-links.model';
 import { AppStateStore } from '../../store/app-state.store';
+import { animate, state, style, transition, trigger } from '@angular/animations';
 
 @Component({
   selector: 'app-competitors-products-list',
@@ -30,6 +32,14 @@ import { AppStateStore } from '../../store/app-state.store';
   ],
   templateUrl: './competitors-products-list.component.html',
   styleUrl: './competitors-products-list.component.scss',
+  animations: [
+    trigger('fadeInOut', [
+      state('void', style({
+        opacity: 0
+      })),
+      transition('void <=> *', animate(0)), // Adjust time as needed
+    ])
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CompetitorsProductsListComponent {
@@ -41,12 +51,13 @@ export class CompetitorsProductsListComponent {
   private readonly router = inject(Router);
 
   isMenuCollapsed = this.appStateStore.isMenuCollapsed;
+  copyInProgress = false;
 
   id: string | null = null;
   showHideLabel: string = 'show card';
   products = this.store.entities;
 
-  constructor() {
+  constructor(private cdr: ChangeDetectorRef) {
     effect(
       () => {
         if (this.store.entities()?.length > 0) {
@@ -90,8 +101,22 @@ export class CompetitorsProductsListComponent {
         noCloseOnBackgroundClick: true,
       },
       { productId: this.id } as ModalAddCompLinksModel,
-      (data: any) => {}
+      (data: any) => { }
     );
+  }
+
+  async copyToClipboard(): Promise<void> {
+    try {
+      await navigator.clipboard.writeText(this.id!);
+      this.copyInProgress = true;
+      this.cdr.detectChanges();
+      setTimeout(() => {
+        this.copyInProgress = false;
+        this.cdr.detectChanges()
+      }, 2000);
+    } catch (err) {
+      console.error('Failed to copy text: ', err);
+    }
   }
 }
 

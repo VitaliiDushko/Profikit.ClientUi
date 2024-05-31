@@ -3,10 +3,25 @@
      [class.menu-collapsed]="isMenuCollapsed()">
   <div class="status-bar"
        [class.menu-collapsed]="isMenuCollapsed()">
-    <div style="margin-left: 20px;"><span>{{title()}}</span><span class="subtitle-separator"
-            *ngIf="subtitle()">&nbsp;|</span><span class="subtitle"
-            *ngIf="subtitle()">&nbsp;{{subtitle()}}</span></div>
-    <div style="display: flex;">
+    <div class="title">
+      <div>{{title()}}</div>
+      <div class="subtitle-separator"
+           *ngIf="subtitle()">&nbsp;|&nbsp;</div>
+      <div class="subtitle"
+           *ngIf="subtitle()">
+        <p>
+          {{subtitle()}}
+        </p>
+        <img *ngIf="!copyInProgress"
+             src="assets/icons/copy_icon.svg"
+             alt="copy"
+             (click)="copyToClipboard()">
+        <img *ngIf="copyInProgress"
+             src="assets/icons/copy_icon_done.svg"
+             alt="copied">
+      </div>
+    </div>
+    <div class="next-check-bell">
       <div class="next-check-txt">Next check at {{ nextCheck | date: 'dd.MM.yyyy' }} | {{ nextCheck | date: 'HH:mm' }}
       </div>
       <a role="button"
