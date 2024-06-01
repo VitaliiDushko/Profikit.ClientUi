@@ -18,9 +18,24 @@ export class BrandsService {
   getBrands(profileId: string): Observable<Brand[]> {
     return this.http.get(`${this.urls.getBrands}?profileId=${profileId}`).pipe(
       map((res) => {
-        debugger;
         return res as Brand[];
       })
     );
+  }
+
+  addBrand(profileId: string, name: string, color: string) {
+    return this.http
+      .post(`${this.urls.addBrands}`, {
+        brand: {
+          name,
+          color,
+        },
+        profileId,
+      })
+      .pipe(
+        map((res) => {
+          return res as Brand;
+        })
+      );
   }
 }

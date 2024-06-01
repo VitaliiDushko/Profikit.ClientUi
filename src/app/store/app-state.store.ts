@@ -55,7 +55,6 @@ export const AppStateStore = signalStore(
       }));
     },
     updateProductsSelectMode(isSelectable: boolean): void {
-      debugger;
       patchState(store, (state) => ({
         ...state,
         isProductsSelectMode: isSelectable,
@@ -138,7 +137,7 @@ export const AppStateStore = signalStore(
           store.updateMenuState(appState.isMenuCollapsed);
           store.updateProductsView(appState.isProductList);
         }
-      } catch (e) { }
+      } catch (e) {}
     },
   })
 );

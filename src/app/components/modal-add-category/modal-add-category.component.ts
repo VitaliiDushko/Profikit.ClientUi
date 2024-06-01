@@ -5,10 +5,11 @@ import { LinksService } from '../../services/links.service';
 import { ModalService } from '../modal/modal.service';
 import { UserStore } from '../../store/user.store';
 import { IModal } from '../modal/modal-data.interface';
-import { ModalAddCategoryModel } from './modal-add-category.model';
+import { ModalAddCategoryOrBrandModel } from './modal-add-category.model';
 import { RouterLink } from '@angular/router';
 import { ColorPickerComponent } from '../color-picker/color-picker.component';
 import { CategoryStore } from '../../store/categories.store';
+import { BrandsStore } from '../../store/brands.store';
 
 @Component({
   selector: 'modal-add-category',
@@ -18,11 +19,26 @@ import { CategoryStore } from '../../store/categories.store';
   styleUrls: ['./modal-add-category.component.scss'],
 })
 export class ModalAddCategory
-  implements IModal<ModalAddCategoryModel, boolean>
+  implements IModal<ModalAddCategoryOrBrandModel, boolean>
 {
   private categoriesStore = inject(CategoryStore);
+  private brandsStore = inject(BrandsStore);
   private userStore = inject(UserStore);
-  selectedColor = '';
+  selectedColor = '#d9d9d9';
+
+  colorsToSelectFrom = [
+    '#d9d9d9',
+    '#f2b50f',
+    '#e0817e',
+    '#a8c261',
+    '#72cc7c',
+    '#71c4c7',
+    '#978ef5',
+    '#d07ee0',
+    '#e07eb2',
+    '#c7ad71',
+    '#a37c7c',
+  ];
 
   onColorSelected(color: string) {
     this.selectedColor = color;
@@ -30,32 +46,55 @@ export class ModalAddCategory
   }
 
   selectedName = '';
-  title = '';
-  message = '';
+  get title(): string {
+    return this.isForCategory ? 'ADDING CATEGORY' : 'ADDING BRAND';
+  }
+  get frstLabel(): string {
+    return this.isForCategory ? 'Name of category' : 'Name of Brand';
+  }
+  get scnLabel(): string {
+    return this.isForCategory ? 'Color of category' : 'Color of brand';
+  }
+  get frstBtnName(): string {
+    return this.isForCategory ? 'Add category' : 'Add Brand';
+  }
+  get scnBtnName(): string {
+    return this.isForCategory
+      ? 'Add category & assign products'
+      : 'Add brand & assign products';
+  }
+  isForCategory = true;
   confirmed = false;
   constructor(private modalService: ModalService) {}
 
-  setData(data: ModalAddCategoryModel): void {
-    this.title = data.title.toUpperCase();
-    this.message = data.message;
+  setData(data: ModalAddCategoryOrBrandModel): void {
+    this.isForCategory = data.isForCategory;
   }
 
   getData(): boolean {
     return this.confirmed;
   }
 
-  addCategory() {
+  addCategoryOrBrand() {
     const profiles = this.userStore.profiles();
     if (profiles) {
       const profileIds = Object.keys(profiles);
-      this.categoriesStore.addCategory({
-        name: this.selectedName,
-        profileId: profileIds[0],
-        color: this.selectedColor,
-      });
+      if (this.isForCategory) {
+        this.categoriesStore.addCategory({
+          name: this.selectedName,
+          profileId: profileIds[0],
+          color: this.selectedColor,
+        });
+      } else {
+        this.brandsStore.addBrand({
+          name: this.selectedName,
+          profileId: profileIds[0],
+          color: this.selectedColor,
+        });
+      }
     }
     this.modalService.close();
   }
 
-  addCategoryAndAssignProduct() {}
+  addCatOrBrandAndAssignPdts() {}
 }

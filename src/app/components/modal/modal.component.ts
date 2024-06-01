@@ -55,7 +55,7 @@ export class ModalComponent implements OnInit {
     this.insertDialogComponentAndSetup(component, data);
     this.addOptions();
     this.isOpen = true;
-    debugger;
+
     this.renderer.addClass(document.body, 'no-scroll');
   }
 

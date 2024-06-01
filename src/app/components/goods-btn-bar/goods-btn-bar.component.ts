@@ -95,7 +95,6 @@ export class GoodsBtnBarComponent {
   }
 
   selectAllCardsOnPage() {
-    debugger;
     const searchValue = this.goodsFilter()?.toLowerCase() || '';
     const filteredGoods = searchValue
       ? this.products()?.filter((g) =>

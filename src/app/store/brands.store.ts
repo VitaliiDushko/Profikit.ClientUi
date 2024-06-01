@@ -7,6 +7,7 @@ import {
 } from '@ngrx/signals';
 import { tapResponse } from '@ngrx/operators';
 import {
+  addEntity,
   removeAllEntities,
   setAllEntities,
   withEntities,
@@ -19,10 +20,12 @@ import { Brand } from '../models/brand.model';
 
 interface MetaDataCompProductsStore {
   isLoading: boolean;
+  brandsFilter: string;
 }
 
 const initialState: MetaDataCompProductsStore = {
   isLoading: false,
+  brandsFilter: '',
 };
 
 export const BrandsStore = signalStore(
@@ -46,6 +49,39 @@ export const BrandsStore = signalStore(
         })
       )
     ),
+    addBrand: rxMethod<{
+      name: string;
+      profileId: string;
+      color: string;
+    }>(
+      pipe(
+        tap(() => patchState(store, { isLoading: true })),
+        switchMap((param) => {
+          return brandsService
+            .addBrand(param.profileId, param.name, param.color)
+            .pipe(
+              tapResponse({
+                next: (res) => patchState(store, addEntity(res)),
+                error: console.error,
+                finalize: () => {
+                  patchState(store, (state) => {
+                    return {
+                      ...state,
+                      isLoading: false,
+                    };
+                  });
+                },
+              })
+            );
+        })
+      )
+    ),
+    updateBrandsFilter(filter: string): void {
+      patchState(store, (state) => ({
+        ...state,
+        brandsFilter: filter,
+      }));
+    },
     removeAllEntities: () => {
       patchState(store, removeAllEntities());
     },

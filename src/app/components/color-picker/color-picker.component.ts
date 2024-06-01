@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 
 @Component({
   selector: 'color-picker',
@@ -10,18 +10,25 @@ import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 })
 export class ColorPickerComponent implements OnInit {
   @Output() colorSelected = new EventEmitter<string>();
-  colors = [
-    { name: 'Red', hex: '#FF0000' },
-    { name: 'Green', hex: '#00FF00' },
-    { name: 'Blue', hex: '#0000FF' },
-    // Add more colors as needed
+  @Input() colors = [
+    '#f2b50f',
+    '#e0817e',
+    '#a8c261',
+    '#72cc7c',
+    '#71c4c7',
+    '#978ef5',
+    '#d07ee0',
+    '#e07eb2',
+    '#c7ad71',
+    '#a37c7c',
+    '#d9d9d9',
   ];
+  @Input() selectedColor: string = this.colors[0];
 
   ngOnInit() {
-    this.colorSelected.emit(this.selectedColor.hex);
+    this.colorSelected.emit(this.selectedColor);
   }
 
-  selectedColor = this.colors[0];
   isOpen = false;
 
   toggleDropdown() {
@@ -31,6 +38,6 @@ export class ColorPickerComponent implements OnInit {
   selectColor(color: any) {
     this.selectedColor = color;
     this.isOpen = false;
-    this.colorSelected.emit(color.hex);
+    this.colorSelected.emit(color);
   }
 }

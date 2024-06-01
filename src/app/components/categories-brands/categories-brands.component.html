@@ -15,12 +15,7 @@
     </div>
   </div>
 
-  <div class="categories_brands_block"
-       *ngIf="isCategories">
-    <categories-brands-block [cbItems]="categories()"></categories-brands-block>
-  </div>
-  <div class="categories_brands_block"
-       *ngIf="!isCategories">
-    <categories-brands-block [cbItems]="brands()"></categories-brands-block>
+  <div class="categories_brands_block">
+    <categories-brands-block [isForCategory]="isCategories"></categories-brands-block>
   </div>
 </div>

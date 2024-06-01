@@ -1,8 +1,7 @@
-<div class="item">
-  <div class="image"><img [src]="cbItem?.linkToImage"
-         alt="icon"></div>
+<div class="item"
+     [style.background-color]="cbItem?.color">
   <div class="name">
-    <p>{{cbItem?.name}}</p>
+    {{cbItem?.name}}
   </div>
   <div class="dots"><img src="assets/icons/vert-dots.svg"
          alt="icon"></div>

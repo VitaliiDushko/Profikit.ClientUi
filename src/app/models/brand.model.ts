@@ -1,5 +1,5 @@
 export interface Brand {
   id: string;
   name: string;
-  linkToImage: string;
+  color: string;
 }

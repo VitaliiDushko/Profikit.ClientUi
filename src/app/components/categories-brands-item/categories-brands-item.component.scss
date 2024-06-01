@@ -1,36 +1,36 @@
-.item{
+.item {
   display: flex;
-  background-color: #D9D9D9;
+  background-color: #d9d9d9;
   height: 50px;
   border-radius: 5px;
   justify-content: space-between;
 }
 
-.image{
+.image {
   margin-top: 10px;
   margin-left: 10px;
-  img{
+  img {
     border-radius: 5px;
     width: 30px;
   }
 }
 
-.name{
-  text-align: center;
-  p{  
-    color: #343434;
-    font-family: Baloo2;
-    font-size: 15px;
-    font-style: normal;
-    font-weight: 500;
-    line-height: normal;
-  }
+.name {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #343434;
+  font-family: "Baloo2-Bold";
+  font-size: 16px;
+  font-style: normal;
+  line-height: normal;
 }
 
-.dots{
+.dots {
   margin-top: 17px;
   margin-right: 10px;
-  & img:hover{
+  & img:hover {
     cursor: pointer;
   }
 }

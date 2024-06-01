@@ -20,10 +20,12 @@ import { Category } from '../models/category.model';
 
 interface MetaDataCompProductsStore {
   isLoading: boolean;
+  categoryFilter: string;
 }
 
 const initialState: MetaDataCompProductsStore = {
   isLoading: false,
+  categoryFilter: '',
 };
 
 export const CategoryStore = signalStore(
@@ -56,7 +58,7 @@ export const CategoryStore = signalStore(
         tap(() => patchState(store, { isLoading: true })),
         switchMap((param) => {
           return categoriesService
-            .addCategories(param.profileId, param.name, param.color)
+            .addCategory(param.profileId, param.name, param.color)
             .pipe(
               tapResponse({
                 next: (res) => patchState(store, addEntity(res)),
@@ -74,6 +76,12 @@ export const CategoryStore = signalStore(
         })
       )
     ),
+    updateCategoryFilter(filter: string): void {
+      patchState(store, (state) => ({
+        ...state,
+        categoryFilter: filter,
+      }));
+    },
     removeAllEntities: () => {
       patchState(store, removeAllEntities());
     },

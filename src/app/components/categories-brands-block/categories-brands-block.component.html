@@ -6,18 +6,20 @@
            alt="icon">
       <input type="text"
              placeholder="Search"
+             [ngModel]="searchSig()"
+             (ngModelChange)="searchSig.set($event)"
              class="search-box" />
     </div>
     <div class="add_button">
       <a role="button"
-         (click)="openAddCategoryModal()"
+         (click)="openAddCatOrBrandModal()"
          class="add-item-button">
-        <div class="add-item-button-text">Add category</div>
+        <div class="add-item-button-text">{{btnName}}</div>
       </a>
     </div>
   </div>
   <div class="items">
-    <categories-brands-item *ngFor="let item of cbItems"
+    <categories-brands-item *ngFor="let item of cbItemsFiltered()"
                             [cbItem]="item"></categories-brands-item>
   </div>
 </div>

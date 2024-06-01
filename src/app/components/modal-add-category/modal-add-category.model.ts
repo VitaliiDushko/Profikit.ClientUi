@@ -1,4 +1,3 @@
-export interface ModalAddCategoryModel {
-  title: string;
-  message: string;
+export interface ModalAddCategoryOrBrandModel {
+  isForCategory: boolean;
 }
