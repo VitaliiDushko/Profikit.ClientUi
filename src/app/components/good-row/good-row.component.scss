@@ -210,6 +210,13 @@
   max-width: calc(8vw);
   color: $regular-scarlet;
 }
+.good-clientpricevalue.product-unavailable {
+  color: grey;
+}
+
+.good-clientpricevalue img {
+  margin-right: 3px;
+}
 
 .good-lastcheckchangevalue-container {
   display: flex;

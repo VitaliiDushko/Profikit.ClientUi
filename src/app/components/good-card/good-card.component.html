@@ -5,8 +5,7 @@
   <h3 class="good-title">
     {{ good?.name }}
   </h3>
-  <img class="good-image"
-       [src]="good?.linkToImage" />
+  <img class="good-image" [src]="getImageLink()" />
   <div class="good-category">{{ good?.category }}</div>
   <div class="good-brand">{{ good?.brand }}</div>
   <div class="good-minmaxprice">Min / max</div>
@@ -20,7 +19,12 @@
     <span>{{good?.maxPrice}}</span>
   </div>
   <div class="good-clientprice">Your price</div>
-  <div class="good-clientpricevalue">{{good?.clientPrice}}</div>
+  <div class="good-clientpricevalue" [ngClass]="{'product-unavailable': good?.ownProductIsAvailable === false}">
+    <ng-container *ngIf="good?.ownProductIsAvailable === false">
+      <img src="assets/icons/unavailable-product.svg" alt="N/A" title="Your product is unavailable">
+    </ng-container>
+    {{good?.clientPrice}}
+  </div>
   <div class="good-lastcheck">Last check</div>
   <div class="good-lastcheckvalue"
        [innerHTML]="good?.lastCheck | dateCustomFormat"></div>
