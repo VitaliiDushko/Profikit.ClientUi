@@ -1,0 +1,11 @@
+<ng-template #contextMenuTemplate>
+    <div class="context-menu">
+        <div *ngFor="let item of menuItems"
+             class="context-menu-item"
+             (click)="executeAction(item.action)">
+            <img class="icon"
+                 [src]="item.icon"
+                 alt="icon">{{ item.label }}
+        </div>
+    </div>
+</ng-template>

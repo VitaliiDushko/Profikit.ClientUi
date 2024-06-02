@@ -3,6 +3,8 @@ import {
   Input,
   OnInit,
   Signal,
+  TemplateRef,
+  ViewChild,
   WritableSignal,
   computed,
   effect,
@@ -22,16 +24,25 @@ import { FormsModule } from '@angular/forms';
 import { UserStore } from '../../store/user.store';
 import { BrandsStore } from '../../store/brands.store';
 import { CategoryStore } from '../../store/categories.store';
+import { ContextMenuComponent } from '../common/context-menu/context-menu.component';
 
 @Component({
   selector: 'categories-brands-block',
   standalone: true,
-  imports: [CategoriesBrandsItemComponent, CommonModule, FormsModule],
+  imports: [
+    CategoriesBrandsItemComponent,
+    CommonModule,
+    ContextMenuComponent,
+    FormsModule,
+  ],
   templateUrl: './categories-brands-block.component.html',
   styleUrls: ['./categories-brands-block.component.scss'],
 })
 export class CategoriesBrandsBlockComponent implements OnInit {
+  @ViewChild('contextMenu', { static: true })
+  contextMenu!: ContextMenuComponent;
   isForCategory = input.required<boolean>();
+  menuOpenedForThisId = '';
   private readonly modalService = inject(ModalService);
   private userStore = inject(UserStore);
   private brandStore = inject(BrandsStore);
@@ -60,8 +71,17 @@ export class CategoriesBrandsBlockComponent implements OnInit {
     );
   }
 
+  openContextMenu($event: { event: any; id: string | undefined }) {
+    this.menuOpenedForThisId = $event.id || '';
+    this.contextMenu.open($event.event);
+  }
+
+  onCloseContextMenu() {
+    console.log('onCloseContextMentu');
+    this.menuOpenedForThisId = '';
+  }
+
   cbItemsFiltered = computed(() => {
-    debugger;
     const f = this.searchSigToObserve()?.toLowerCase();
     const cbItems = this.isForCategory() ? this.categories() : this.brands();
     if (f) {
@@ -87,5 +107,28 @@ export class CategoriesBrandsBlockComponent implements OnInit {
 
   ngOnDestroy() {
     this.subscriptions.forEach((s) => s.unsubscribe());
+  }
+
+  menuItems = [
+    {
+      label: 'Manage',
+      icon: 'assets/icons/cogwheel_icon.svg',
+      action: () => this.manage(),
+    },
+    {
+      label: 'Delete',
+      icon: 'assets/icons/red_trash_can_icon.svg',
+      action: () => this.delete(),
+    },
+  ];
+
+  manage() {
+    console.log('Manage clicked for ' + this.menuOpenedForThisId);
+    // Add your manage logic here
+  }
+
+  delete() {
+    console.log('Delete clicked' + this.menuOpenedForThisId);
+    // Add your delete logic here
   }
 }

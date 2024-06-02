@@ -19,7 +19,11 @@
     </div>
   </div>
   <div class="items">
-    <categories-brands-item *ngFor="let item of cbItemsFiltered()"
+    <categories-brands-item (openMenuForId)="openContextMenu($event)"
+                            *ngFor="let item of cbItemsFiltered()"
                             [cbItem]="item"></categories-brands-item>
   </div>
 </div>
+<context-menu #contextMenu
+              [menuItems]="menuItems"
+              (onClose)="onCloseContextMenu()"></context-menu>

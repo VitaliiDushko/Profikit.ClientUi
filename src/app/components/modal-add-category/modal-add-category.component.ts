@@ -7,7 +7,7 @@ import { UserStore } from '../../store/user.store';
 import { IModal } from '../modal/modal-data.interface';
 import { ModalAddCategoryOrBrandModel } from './modal-add-category.model';
 import { RouterLink } from '@angular/router';
-import { ColorPickerComponent } from '../color-picker/color-picker.component';
+import { ColorPickerComponent } from '../common/color-picker/color-picker.component';
 import { CategoryStore } from '../../store/categories.store';
 import { BrandsStore } from '../../store/brands.store';
 
