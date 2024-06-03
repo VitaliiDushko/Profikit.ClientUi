@@ -9,6 +9,7 @@ import { tapResponse } from '@ngrx/operators';
 import {
   addEntity,
   removeAllEntities,
+  removeEntity,
   setAllEntities,
   withEntities,
 } from '@ngrx/signals/entities';
@@ -73,6 +74,27 @@ export const BrandsStore = signalStore(
                 },
               })
             );
+        })
+      )
+    ),
+    removeBrand: rxMethod<string>(
+      pipe(
+        tap(() => patchState(store, { isLoading: true })),
+        switchMap((id) => {
+          return brandsService.removeBrand(id).pipe(
+            tapResponse({
+              next: (res) => patchState(store, removeEntity(id)),
+              error: console.error,
+              finalize: () => {
+                patchState(store, (state) => {
+                  return {
+                    ...state,
+                    isLoading: false,
+                  };
+                });
+              },
+            })
+          );
         })
       )
     ),

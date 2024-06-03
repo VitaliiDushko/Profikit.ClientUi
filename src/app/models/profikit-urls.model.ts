@@ -8,6 +8,8 @@ export interface ProfikitUrls {
   getCategories: string;
   getBrands: string;
   addCategory: string;
+  deleteCategory: string;
   addBrands: string;
+  deleteBrand: string;
   removeProducts: string;
 }

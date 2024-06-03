@@ -26,7 +26,9 @@ export const environment: EnvironmentConfig = {
     getUserProfiles: '/api/v1/user/profiles',
     getCategories: '/api/v1/categories',
     addCategory: '/api/v1/categories',
+    deleteCategory: '/api/v1/categories',
     addBrands: '/api/v1/brands',
     getBrands: '/api/v1/brands',
+    deleteBrand: '/api/v1/categories',
   } as ProfikitUrls,
 };
