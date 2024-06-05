@@ -44,7 +44,6 @@ export class CategoriesService {
   removeCategory(id: string): Observable<boolean> {
     return this.http.delete(`${this.urls.deleteCategory}?id=${id}`).pipe(
       map((res) => {
-        debugger;
         return true;
       })
     );

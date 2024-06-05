@@ -17,12 +17,14 @@ import { KeycloakProfile } from 'keycloak-js';
 
 export type ProfikitUser = {
   profiles: { [id: string]: string } | undefined;
+  selectedProfileId: string | undefined;
   keycloakProfile: KeycloakProfile | undefined;
   isLoading: boolean;
 };
 
 const initialState: ProfikitUser = {
   profiles: undefined,
+  selectedProfileId: undefined,
   keycloakProfile: undefined,
   isLoading: false,
 };
@@ -39,14 +41,17 @@ export const UserStore = signalStore(
         switchMap(() => {
           return userService.getProfiles().pipe(
             tapResponse({
-              next: (profiles) =>
+              next: (profiles) => {
+                const profilesObj = profiles.reduce((acc, current) => {
+                  acc[current.id] = current.name;
+                  return acc;
+                }, {});
                 patchState(store, {
-                  profiles: profiles.reduce((acc, current) => {
-                    acc[current.id] = current.name;
-                    return acc;
-                  }, {}),
+                  profiles: profilesObj,
+                  selectedProfileId: Object.keys(profilesObj)[0],
                   isLoading: true,
-                }),
+                });
+              },
               error: console.error,
               finalize: () => patchState(store, { isLoading: false }),
             })
@@ -54,6 +59,12 @@ export const UserStore = signalStore(
         })
       )
     ),
+    selectProfie(profileId: string): void {
+      patchState(store, (state) => ({
+        ...state,
+        selectedProfileId: profileId,
+      }));
+    },
     updateKeycloakProfile(keycloakProfile: KeycloakProfile): void {
       patchState(store, (state) => ({
         ...state,

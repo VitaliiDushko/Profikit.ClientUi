@@ -128,7 +128,6 @@ export class CategoriesBrandsBlockComponent implements OnInit {
   }
 
   delete() {
-    debugger;
     if (this.isForCategory()) {
       this.categoriesStore.removeCategory(this.menuOpenedForThisId);
     } else {

@@ -42,7 +42,6 @@ export class BrandsService {
   removeBrand(id: string): Observable<boolean> {
     return this.http.delete(`${this.urls.deleteBrand}?id=${id}`).pipe(
       map((res) => {
-        debugger;
         return true;
       })
     );

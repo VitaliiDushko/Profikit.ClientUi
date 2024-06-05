@@ -43,9 +43,14 @@ export const GoodsStore = signalStore(
         switchMap(() => {
           return productService.getProducts().pipe(
             tapResponse({
-              next: (goods) => patchState(store, setAllEntities(goods)),
-              error: console.error,
-              finalize: () => patchState(store, { isLoading: false }),
+              next: (goods) => {
+                patchState(store, setAllEntities(goods));
+                patchState(store, { isLoading: false });
+              },
+              error: function (error: unknown): void {
+                console.error(error);
+                patchState(store, { isLoading: false });
+              },
             })
           );
         })
@@ -58,9 +63,19 @@ export const GoodsStore = signalStore(
           const idsToRemove = Object.keys(store.selectedGoods());
           return productService.removeProducts(idsToRemove).pipe(
             tapResponse({
-              next: (res) => patchState(store, removeEntities(idsToRemove)),
-              error: console.error,
-              finalize: () => {
+              next: (res) => {
+                patchState(store, removeEntities(idsToRemove));
+                patchState(store, (state) => {
+                  return {
+                    ...state,
+                    selectedGoods: {},
+                    selectedCounter: 0,
+                    isLoading: false,
+                  };
+                });
+              },
+              error: function (error: unknown): void {
+                console.error(error);
                 patchState(store, (state) => {
                   return {
                     ...state,

@@ -3,14 +3,12 @@ import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { filter, map, mergeMap, switchMap, tap } from 'rxjs/operators';
 import { combineLatest } from 'rxjs';
 import { AppStateStore } from '../store/app-state.store';
-import { GoodsStore } from '../store/goods.store';
 
 @Injectable({
   providedIn: 'root',
 })
 export class PageInfoService {
   private readonly store = inject(AppStateStore);
-  private readonly goodsStore = inject(GoodsStore);
 
   constructor(private router: Router, private activatedRoute: ActivatedRoute) {
     this.router.events

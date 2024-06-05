@@ -81,7 +81,6 @@ export const CategoryStore = signalStore(
       pipe(
         tap(() => patchState(store, { isLoading: true })),
         switchMap((id) => {
-          debugger;
           return categoriesService.removeCategory(id).pipe(
             tapResponse({
               next: (res) => patchState(store, removeEntity(id)),
