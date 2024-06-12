@@ -34,13 +34,13 @@ export const CategoryStore = signalStore(
   withState(initialState),
   withEntities<Category>(),
   withMethods((store, categoriesService = inject(CategoriesService)) => ({
-    load: rxMethod<string>(
+    load: rxMethod<void>(
       pipe(
         debounceTime(300),
         distinctUntilChanged(),
         tap(() => patchState(store, { isLoading: true })),
-        switchMap((profileId) => {
-          return categoriesService.getCategories(profileId).pipe(
+        switchMap(() => {
+          return categoriesService.getCategories().pipe(
             tapResponse({
               next: (items) => patchState(store, setAllEntities(items)),
               error: console.error,
@@ -52,28 +52,25 @@ export const CategoryStore = signalStore(
     ),
     addCategory: rxMethod<{
       name: string;
-      profileId: string;
       color: string;
     }>(
       pipe(
         tap(() => patchState(store, { isLoading: true })),
         switchMap((param) => {
-          return categoriesService
-            .addCategory(param.profileId, param.name, param.color)
-            .pipe(
-              tapResponse({
-                next: (res) => patchState(store, addEntity(res)),
-                error: console.error,
-                finalize: () => {
-                  patchState(store, (state) => {
-                    return {
-                      ...state,
-                      isLoading: false,
-                    };
-                  });
-                },
-              })
-            );
+          return categoriesService.addCategory(param.name, param.color).pipe(
+            tapResponse({
+              next: (res) => patchState(store, addEntity(res)),
+              error: console.error,
+              finalize: () => {
+                patchState(store, (state) => {
+                  return {
+                    ...state,
+                    isLoading: false,
+                  };
+                });
+              },
+            })
+          );
         })
       )
     ),

@@ -82,13 +82,11 @@ export class ModalAddCategory
       if (this.isForCategory) {
         this.categoriesStore.addCategory({
           name: this.selectedName,
-          profileId: profileIds[0],
           color: this.selectedColor,
         });
       } else {
         this.brandsStore.addBrand({
           name: this.selectedName,
-          profileId: profileIds[0],
           color: this.selectedColor,
         });
       }

@@ -96,8 +96,8 @@ export class CategoriesBrandsBlockComponent implements OnInit {
       if (profiles) {
         const profileIds = Object.keys(profiles);
         if (profileIds.length > 0) {
-          this.brandStore.load(profileIds[0]);
-          this.categoriesStore.load(profileIds[0]);
+          this.brandStore.load();
+          this.categoriesStore.load();
         }
       }
     });

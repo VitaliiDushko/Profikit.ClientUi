@@ -34,13 +34,13 @@ export const BrandsStore = signalStore(
   withState(initialState),
   withEntities<Brand>(),
   withMethods((store, brandsService = inject(BrandsService)) => ({
-    load: rxMethod<string>(
+    load: rxMethod<void>(
       pipe(
         debounceTime(300),
         distinctUntilChanged(),
         tap(() => patchState(store, { isLoading: true })),
-        switchMap((profileId) => {
-          return brandsService.getBrands(profileId).pipe(
+        switchMap(() => {
+          return brandsService.getBrands().pipe(
             tapResponse({
               next: (items) => patchState(store, setAllEntities(items)),
               error: console.error,
@@ -52,28 +52,25 @@ export const BrandsStore = signalStore(
     ),
     addBrand: rxMethod<{
       name: string;
-      profileId: string;
       color: string;
     }>(
       pipe(
         tap(() => patchState(store, { isLoading: true })),
         switchMap((param) => {
-          return brandsService
-            .addBrand(param.profileId, param.name, param.color)
-            .pipe(
-              tapResponse({
-                next: (res) => patchState(store, addEntity(res)),
-                error: console.error,
-                finalize: () => {
-                  patchState(store, (state) => {
-                    return {
-                      ...state,
-                      isLoading: false,
-                    };
-                  });
-                },
-              })
-            );
+          return brandsService.addBrand(param.name, param.color).pipe(
+            tapResponse({
+              next: (res) => patchState(store, addEntity(res)),
+              error: console.error,
+              finalize: () => {
+                patchState(store, (state) => {
+                  return {
+                    ...state,
+                    isLoading: false,
+                  };
+                });
+              },
+            })
+          );
         })
       )
     ),

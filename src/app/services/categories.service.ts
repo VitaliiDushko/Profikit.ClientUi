@@ -15,24 +15,19 @@ export class CategoriesService {
     this.urls = configService.getUrls();
   }
 
-  getCategories(profileId: string): Observable<Category[]> {
-    return this.http
-      .get(`${this.urls.getCategories}?profileId=${profileId}`)
-      .pipe(
-        map((res) => {
-          return res as Category[];
-        })
-      );
+  getCategories(): Observable<Category[]> {
+    return this.http.get(`${this.urls.getCategories}`).pipe(
+      map((res) => {
+        return res as Category[];
+      })
+    );
   }
 
-  addCategory(profileId: string, name: string, color: string) {
+  addCategory(name: string, color: string) {
     return this.http
       .post(`${this.urls.addCategory}`, {
-        category: {
-          name,
-          color,
-        },
-        profileId,
+        name,
+        color,
       })
       .pipe(
         map((res) => {

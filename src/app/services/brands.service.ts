@@ -15,22 +15,19 @@ export class BrandsService {
     this.urls = configService.getUrls();
   }
 
-  getBrands(profileId: string): Observable<Brand[]> {
-    return this.http.get(`${this.urls.getBrands}?profileId=${profileId}`).pipe(
+  getBrands(): Observable<Brand[]> {
+    return this.http.get(`${this.urls.getBrands}`).pipe(
       map((res) => {
         return res as Brand[];
       })
     );
   }
 
-  addBrand(profileId: string, name: string, color: string) {
+  addBrand(name: string, color: string) {
     return this.http
       .post(`${this.urls.addBrands}`, {
-        brand: {
-          name,
-          color,
-        },
-        profileId,
+        name,
+        color,
       })
       .pipe(
         map((res) => {
