@@ -29,6 +29,7 @@ export const appConfig: ApplicationConfig = {
 
 export interface EnvironmentConfig {
   production: boolean;
+  version: string;
   auth: KeycloakOptions;
   urls: ProfikitUrls;
 }

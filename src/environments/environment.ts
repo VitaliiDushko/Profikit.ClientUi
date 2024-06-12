@@ -4,6 +4,7 @@ import { ProfikitUrls } from '../app/models/profikit-urls.model';
 
 export const environment: EnvironmentConfig = {
   production: true,
+  version: '1.0.35',
   auth: {
     config: {
       realm: 'main-realm',
