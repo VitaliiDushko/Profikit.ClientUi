@@ -105,6 +105,23 @@
   width: calc(100% - 45px);
 }
 
+.good-clientpricevalue {
+  color: $regular-scarlet;
+}
+
+.good-clientpricevalue.product-unavailable {
+  color: grey;
+}
+.good-clientpricevalue{
+  display: flex;
+  justify-content: center;
+}
+
+.good-clientpricevalue img {
+  margin-right: 3px;
+  margin-bottom: 1px;
+}
+
 .min-max-average-price :nth-child(3) {
   //for aligning 3rd child to the right
   margin-left: auto;
