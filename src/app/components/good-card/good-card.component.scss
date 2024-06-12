@@ -76,11 +76,20 @@
 .good-image {
   grid-area: image;
   width: 65px;
+  height: 65px;
   right: 0;
   position: absolute;
   border-radius: 10px;
   border: 1px #dddddd solid;
   mix-blend-mode: multiply;
+}
+
+.good-clientpricevalue.product-unavailable {
+  color: grey;
+}
+
+.good-clientpricevalue img {
+  margin-right: 3px;
 }
 
 .good-title {

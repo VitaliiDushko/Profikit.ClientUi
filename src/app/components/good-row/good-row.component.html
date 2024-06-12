@@ -21,7 +21,12 @@
   <div class="good-minmaxpricevalue"><span>{{good?.minPrice}}</span> <span>&nbsp;/&nbsp;</span>
     <span>{{good?.maxPrice}}</span>
   </div>
-  <div class="good-clientpricevalue">{{good?.clientPrice}}</div>
+  <div class="good-clientpricevalue" [ngClass]="{'product-unavailable': good?.ownProductIsAvailable === false}">
+    <ng-container *ngIf="good?.ownProductIsAvailable === false">
+      <img src="assets/icons/unavailable-product.svg" alt="N/A" title="Your product is unavailable">
+    </ng-container>
+    {{good?.clientPrice}}
+  </div>
   <div class="good-lastcheckchangevalue-container">
     <img src="assets/icons/last-check.svg"
          alt="image">

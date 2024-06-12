@@ -12,4 +12,5 @@ export interface Good {
   numberOfGoods: number;
   ranking: number; // by price (1st is cheapest)
   linkToImage: string;
+  ownProductIsAvailable: boolean;
 }

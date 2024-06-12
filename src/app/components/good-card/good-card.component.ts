@@ -16,4 +16,9 @@ export class GoodCardComponent {
   @Input() good: Good | undefined = undefined;
   private readonly appStateStore = inject(AppStateStore);
   isMenuCollapsed = this.appStateStore.isMenuCollapsed;
+
+  getImageLink(): string {
+    return this.good?.linkToImage ?? 'assets/icons/no-image.svg';
+  }
+  
 }
