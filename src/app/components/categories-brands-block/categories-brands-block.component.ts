@@ -65,6 +65,7 @@ export class CategoriesBrandsBlockComponent implements OnInit {
       ModalAddCategory,
       {
         noCloseOnBackgroundClick: false,
+        shortMode: true,
       },
       { isForCategory: this.isForCategory() } as ModalAddCategoryOrBrandModel,
       (data: any) => {}

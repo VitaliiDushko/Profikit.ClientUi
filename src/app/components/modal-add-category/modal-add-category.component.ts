@@ -10,6 +10,8 @@ import { RouterLink } from '@angular/router';
 import { ColorPickerComponent } from '../common/color-picker/color-picker.component';
 import { CategoryStore } from '../../store/categories.store';
 import { BrandsStore } from '../../store/brands.store';
+import { ModalAssignProductsToCatBrandComponent } from '../modal-assigning-products-to-cat-brand/modal-assigning-products-to-cat-brand.component';
+import { ModalAssignProductsToCatBrandModel } from '../modal-assigning-products-to-cat-brand/modal-assigning-products-to-cat-brand.model';
 
 @Component({
   selector: 'modal-add-category',
@@ -75,7 +77,7 @@ export class ModalAddCategory
     return this.confirmed;
   }
 
-  addCategoryOrBrand() {
+  addCategoryOrBrand(closeModal = true) {
     const profiles = this.userStore.profiles();
     if (profiles) {
       const profileIds = Object.keys(profiles);
@@ -91,8 +93,27 @@ export class ModalAddCategory
         });
       }
     }
-    this.modalService.close();
+    if (closeModal) {
+      this.modalService.close();
+    }
   }
 
-  addCatOrBrandAndAssignPdts() {}
+  addCatOrBrandAndAssignPdts() {
+    // this.addCategoryOrBrand(false);
+    setTimeout(() =>
+      this.modalService.open(
+        ModalAssignProductsToCatBrandComponent,
+        {
+          noCloseOnBackgroundClick: false,
+        },
+        {
+          isForCategory: this.isForCategory,
+          name: this.selectedName,
+        } as ModalAssignProductsToCatBrandModel,
+        (data: any) => {}
+      )
+    );
+    this.modalService.close();
+    console.log('Add category or brand and assign products');
+  }
 }

@@ -16,6 +16,11 @@
   padding: 25px 30px 30px 30px;
 }
 
+.modal-content.short-mode {
+  aspect-ratio: 90 / 25;
+  min-width: 55vw;
+}
+
 @media (min-width: 1901px) {
   .modal-content {
     min-width: 60vw;
@@ -23,6 +28,10 @@
 
   .modal-content.small-mode {
     min-width: 35vw;
+  }
+
+  .modal-content.short-mode {
+    min-width: 50vw;
   }
 }
 
@@ -34,6 +43,10 @@
   .modal-content.small-mode {
     min-width: 35vw;
   }
+
+  .modal-content.short-mode {
+    min-width: 60vw;
+  }
 }
 
 @media (max-width: 1600px) {
@@ -43,6 +56,10 @@
 
   .modal-content.small-mode {
     min-width: 35vw;
+  }
+
+  .modal-content.short-mode {
+    min-width: 65vw;
   }
 }
 
@@ -54,6 +71,10 @@
   .modal-content.small-mode {
     min-width: 35vw;
   }
+
+  .modal-content.short-mode {
+    min-width: 70vw;
+  }
 }
 
 @media (max-width: 1390px) {
@@ -64,9 +85,14 @@
   .modal-content.small-mode {
     min-width: 35vw;
   }
+
+  .modal-content.short-mode {
+    min-width: 75vw;
+  }
 }
 
-.modal-dialog-wrapper {}
+.modal-dialog-wrapper {
+}
 
 body.modal-open {
   overflow: hidden;
