@@ -5,7 +5,22 @@
   <div class="content">
     <div class="list-wrapper">
       <div class="added-products-list"></div>
-      <div class="search-products-list"></div>
+      <div class="search-products-list">
+        <div class="search">
+          <img class="search-box-icon"
+               src="assets/icons/lens.svg"
+               alt="icon">
+          <input type="text"
+                 placeholder="Search"
+                 [ngModel]="searchSig()"
+                 (ngModelChange)="searchSig.set($event)"
+                 class="search-box" />
+        </div>
+        <div *ngFor="let item of items"
+             style="width: calc(100% - 50px); height: 40px; background: white; border-radius: 10px; flex-shrink: 0">
+          fuck it
+        </div>
+      </div>
     </div>
     <div style="display: flex; justify-content: center; align-items: center; width: 100%;">
       <a role="button"

@@ -58,9 +58,10 @@ input.category-name:focus {
 .list-wrapper {
   display: flex;
   justify-content: space-between;
-  height: 100%;
+  height: calc(100% - 100px);
   gap: 25px;
   align-items: center;
+  margin-top: 10px;
 }
 
 .added-products-list {
@@ -75,6 +76,12 @@ input.category-name:focus {
   height: 100%;
   background-color: #f5f5f5;
   border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  align-items: center;
+  gap: 10px;
+  overflow-y: auto;
 }
 
 .btn {
@@ -93,4 +100,54 @@ input.category-name:focus {
 
 .btn:hover {
   filter: brightness(94%);
+}
+
+.search {
+  width: calc(100% - 50px);
+  margin-top: 25px;
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.search-box-icon {
+  position: relative;
+  z-index: 101;
+  left: 10px;
+}
+
+.search-box {
+  width: calc(100% - 50px);
+  height: 40px;
+  border-radius: 10px;
+  margin-left: -20px;
+  border: none;
+  background: white;
+  padding-left: 40px;
+  padding-right: 10px;
+  color: black;
+  font-family: Baloo2;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  transition: filter 0.2s ease;
+}
+
+input.search-box:hover {
+  filter: brightness(99%);
+}
+
+input.search-box:focus {
+  outline-color: #a7a7a7;
+}
+
+.search-box::placeholder {
+  color: #7f736e;
+  font-family: Baloo2;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
 }
