@@ -7,6 +7,7 @@ import { ProfikitUrls } from '../models/profikit-urls.model';
 import { mapCompetitorsProducts, mapGoods } from './mapper.functions';
 import { CompetitorsProduct } from '../models/competitors-product.model';
 import { RemoveProductsModel } from '../models/remove-products.model';
+import { ReducedProduct } from '../models/reduced-product.model';
 
 @Injectable({
   providedIn: 'root',
@@ -16,6 +17,32 @@ export class ProductsService {
 
   constructor(private http: HttpClient, private configService: ConfigService) {
     this.urls = configService.getUrls();
+  }
+
+  getReducedProducts(
+    filter: string | undefined = undefined,
+    take: number | undefined,
+    skip: number | undefined,
+    onlyWithoutCategory: boolean = false,
+    onlyWithoutBrand: boolean = false
+  ): Observable<ReducedProduct[]> {
+    debugger;
+    let params = `?onlyWithoutCategory=${onlyWithoutCategory}&onlyWithoutBrand=${onlyWithoutBrand}`;
+    if (filter) {
+      params += `&filter=${filter}`;
+    }
+    if (take !== undefined) {
+      params += `&take=${take}`;
+    }
+    if (skip !== undefined) {
+      params += `&skip=${skip}`;
+    }
+    return this.http.get(`${this.urls.getReducedProducts}${params}`).pipe(
+      map((res) => {
+        debugger;
+        return res as ReducedProduct[];
+      })
+    );
   }
 
   getProducts(): Observable<Good[]> {

@@ -4,7 +4,22 @@
   </div>
   <div class="content">
     <div class="list-wrapper">
-      <div class="added-products-list"></div>
+      <div class="added-products-list">
+        <div *ngFor="let product of selectedProducts; let i = index;"
+             [ngStyle]="{'margin-top': i === 0 ? '15px' : '0'}"
+             style="width: calc(100% - 50px); height: 40px; flex-shrink: 0; display: flex; justify-content: start;">
+          <div class="selected-product-container">
+            <img class="product-img"
+                 [src]="this.product.image ?? 'assets/icons/no-image.svg'"
+                 alt="icon">
+            {{product.name}}
+          </div>
+          <img class="minus-icon"
+               (click)="removeProductFromCategory(product)"
+               src="assets/icons/red_minus_icon.svg"
+               alt="icon">
+        </div>
+      </div>
       <div class="search-products-list">
         <div class="search">
           <img class="search-box-icon"
@@ -16,9 +31,18 @@
                  (ngModelChange)="searchSig.set($event)"
                  class="search-box" />
         </div>
-        <div *ngFor="let item of items"
-             style="width: calc(100% - 50px); height: 40px; background: white; border-radius: 10px; flex-shrink: 0">
-          fuck it
+        <div *ngFor="let product of fetchedProducts()"
+             style="width: calc(100% - 50px); height: 40px; flex-shrink: 0; display: flex; justify-content: start;">
+          <img class="plus-icon"
+               (click)="addProductToCategory(product)"
+               src="assets/icons/green_plus_icon.svg"
+               alt="icon">
+          <div class="product-container">
+            <img class="product-img"
+                 [src]="this.product.image ?? 'assets/icons/no-image.svg'"
+                 alt="icon">
+            {{product.name}}
+          </div>
         </div>
       </div>
     </div>

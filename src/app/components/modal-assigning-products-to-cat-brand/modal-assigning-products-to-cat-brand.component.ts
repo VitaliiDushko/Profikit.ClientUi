@@ -17,7 +17,9 @@ import { ColorPickerComponent } from '../common/color-picker/color-picker.compon
 import { CategoryStore } from '../../store/categories.store';
 import { BrandsStore } from '../../store/brands.store';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
-import { debounceTime, distinctUntilChanged } from 'rxjs';
+import { debounceTime, distinctUntilChanged, map, switchMap } from 'rxjs';
+import { ProductsService } from '../../services/products.service';
+import { ReducedProduct } from '../../models/reduced-product.model';
 
 @Component({
   selector: 'modal-assign-products-to-cat-brand',
@@ -29,6 +31,8 @@ import { debounceTime, distinctUntilChanged } from 'rxjs';
 export class ModalAssignProductsToCatBrandComponent
   implements IModal<ModalAssignProductsToCatBrandModel, boolean>
 {
+  private readonly productsService = inject(ProductsService);
+  private readonly maxItemsToFetch = 100;
   name = '';
   get title(): string {
     return this.isForCategory
@@ -38,9 +42,24 @@ export class ModalAssignProductsToCatBrandComponent
   isForCategory = true;
   confirmed = false;
   searchSig = signal<string>('');
-  searchSigToObserve = toSignal(
-    toObservable(this.searchSig).pipe(debounceTime(300), distinctUntilChanged())
+  fetchedProducts = toSignal(
+    toObservable(this.searchSig).pipe(
+      debounceTime(300),
+      distinctUntilChanged(),
+      switchMap((search) =>
+        this.productsService
+          .getReducedProducts(
+            search,
+            this.maxItemsToFetch,
+            0,
+            this.isForCategory,
+            !this.isForCategory
+          )
+          .pipe(map((products) => products.filter((p) => !p.selected)))
+      )
+    )
   );
+  selectedProducts: ReducedProduct[] = [];
 
   constructor(private modalService: ModalService) {}
 
@@ -51,6 +70,18 @@ export class ModalAssignProductsToCatBrandComponent
 
   getData(): boolean {
     return this.confirmed;
+  }
+
+  addProductToCategory(product: ReducedProduct): void {
+    product.selected = true;
+    this.selectedProducts.push(product);
+  }
+
+  removeProductFromCategory(product: ReducedProduct): void {
+    product.selected = false;
+    this.selectedProducts = this.selectedProducts.filter(
+      (p) => p.id !== product.id
+    );
   }
 
   // items = [1, 2];
