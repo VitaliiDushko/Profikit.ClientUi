@@ -43,4 +43,20 @@ export class BrandsService {
       })
     );
   }
+
+  assignProductsToBrand(
+    brandId: string,
+    productIds: string[]
+  ): Observable<boolean> {
+    return this.http
+      .post(`${this.urls.assignProductsToCategory}`, {
+        categoryOrBrandId: brandId,
+        productIds,
+      })
+      .pipe(
+        map((res) => {
+          return true;
+        })
+      );
+  }
 }

@@ -20,6 +20,8 @@ import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { debounceTime, distinctUntilChanged, map, switchMap } from 'rxjs';
 import { ProductsService } from '../../services/products.service';
 import { ReducedProduct } from '../../models/reduced-product.model';
+import { BrandsService } from '../../services/brands.service';
+import { CategoriesService } from '../../services/categories.service';
 
 @Component({
   selector: 'modal-assign-products-to-cat-brand',
@@ -34,6 +36,8 @@ export class ModalAssignProductsToCatBrandComponent
   private readonly productsService = inject(ProductsService);
   private readonly maxItemsToFetch = 100;
   name = '';
+  categoryIdOrBrandId = '';
+  isLoading = false;
   get title(): string {
     return this.isForCategory
       ? `ASSIGNING PRODUCTS TO CATEGORY`
@@ -61,10 +65,15 @@ export class ModalAssignProductsToCatBrandComponent
   );
   selectedProducts: ReducedProduct[] = [];
 
-  constructor(private modalService: ModalService) {}
+  constructor(
+    private modalService: ModalService,
+    private categoriesService: CategoriesService,
+    private brandsService: BrandsService
+  ) {}
 
   setData(data: ModalAssignProductsToCatBrandModel): void {
     this.isForCategory = data.isForCategory;
+    this.categoryIdOrBrandId = data.categoryIdOrBrandId;
     this.name = data.name;
   }
 
@@ -84,9 +93,31 @@ export class ModalAssignProductsToCatBrandComponent
     );
   }
 
-  // items = [1, 2];
-  items = [
-    1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21,
-    22, 23, 24, 25, 26, 27, 28, 29, 30,
-  ];
+  saveChanges(): void {
+    if (this.selectedProducts.length > 0) {
+      this.isLoading = true;
+      if (this.isForCategory) {
+        this.categoriesService
+          .assignProductsToCategory(
+            this.categoryIdOrBrandId,
+            this.selectedProducts.map((p) => p.id)
+          )
+          .subscribe((res) => {
+            this.isLoading = res;
+            this.modalService.close();
+          });
+      } else {
+        this.brandsService
+          .assignProductsToBrand(
+            this.categoryIdOrBrandId,
+            this.selectedProducts.map((p) => p.id)
+          )
+          .subscribe((res) => {
+            this.isLoading = res;
+            this.modalService.close();
+          });
+      }
+    }
+    this.modalService.close();
+  }
 }

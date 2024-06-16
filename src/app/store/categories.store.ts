@@ -21,12 +21,14 @@ import { Category } from '../models/category.model';
 
 interface MetaDataCompProductsStore {
   isLoading: boolean;
+  lastAddedId: string;
   categoryFilter: string;
 }
 
 const initialState: MetaDataCompProductsStore = {
   isLoading: false,
   categoryFilter: '',
+  lastAddedId: '',
 };
 
 export const CategoryStore = signalStore(
@@ -59,7 +61,10 @@ export const CategoryStore = signalStore(
         switchMap((param) => {
           return categoriesService.addCategory(param.name, param.color).pipe(
             tapResponse({
-              next: (res) => patchState(store, addEntity(res)),
+              next: (res) => {
+                patchState(store, addEntity(res));
+                patchState(store, { lastAddedId: res.id });
+              },
               error: console.error,
               finalize: () => {
                 patchState(store, (state) => {

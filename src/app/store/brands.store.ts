@@ -22,11 +22,13 @@ import { Brand } from '../models/brand.model';
 interface MetaDataCompProductsStore {
   isLoading: boolean;
   brandsFilter: string;
+  lastAddedId: string;
 }
 
 const initialState: MetaDataCompProductsStore = {
   isLoading: false,
   brandsFilter: '',
+  lastAddedId: '',
 };
 
 export const BrandsStore = signalStore(
@@ -59,7 +61,10 @@ export const BrandsStore = signalStore(
         switchMap((param) => {
           return brandsService.addBrand(param.name, param.color).pipe(
             tapResponse({
-              next: (res) => patchState(store, addEntity(res)),
+              next: (res) => {
+                patchState(store, addEntity(res));
+                patchState(store, { lastAddedId: res.id });
+              },
               error: console.error,
               finalize: () => {
                 patchState(store, (state) => {

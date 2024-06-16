@@ -1,4 +1,10 @@
-import { Component, ElementRef, ViewChild, inject } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  ViewChild,
+  effect,
+  inject,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { LinksService } from '../../services/links.service';
@@ -26,6 +32,11 @@ export class ModalAddCategory
   private categoriesStore = inject(CategoryStore);
   private brandsStore = inject(BrandsStore);
   private userStore = inject(UserStore);
+  private openAssigningModalRequested = false;
+  private isBrandsLoading = this.brandsStore.isLoading;
+  private isCategoriesLoading = this.categoriesStore.isLoading;
+  private lastAddedBrandId = this.brandsStore.lastAddedId;
+  private lastAddedCategoryId = this.categoriesStore.lastAddedId;
   selectedColor = '#d9d9d9';
 
   colorsToSelectFrom = [
@@ -67,7 +78,52 @@ export class ModalAddCategory
   }
   isForCategory = true;
   confirmed = false;
-  constructor(private modalService: ModalService) {}
+  constructor(private modalService: ModalService) {
+    effect(() => {
+      debugger;
+      const lastAddedId = this.lastAddedCategoryId();
+      const isLoading = this.isCategoriesLoading();
+      if (this.openAssigningModalRequested && !isLoading && lastAddedId) {
+        setTimeout(() => {
+          this.modalService.open(
+            ModalAssignProductsToCatBrandComponent,
+            {
+              noCloseOnBackgroundClick: false,
+            },
+            {
+              isForCategory: this.isForCategory,
+              name: this.selectedName,
+              categoryIdOrBrandId: lastAddedId,
+            } as ModalAssignProductsToCatBrandModel,
+            (data: any) => {}
+          );
+        });
+        this.modalService.close();
+      }
+    });
+    effect(() => {
+      debugger;
+      const lastAddedId = this.lastAddedBrandId();
+      const isLoading = this.isBrandsLoading();
+      if (this.openAssigningModalRequested && !isLoading && lastAddedId) {
+        setTimeout(() => {
+          this.modalService.open(
+            ModalAssignProductsToCatBrandComponent,
+            {
+              noCloseOnBackgroundClick: false,
+            },
+            {
+              isForCategory: this.isForCategory,
+              name: this.selectedName,
+              categoryIdOrBrandId: lastAddedId,
+            } as ModalAssignProductsToCatBrandModel,
+            (data: any) => {}
+          );
+        });
+        this.modalService.close();
+      }
+    });
+  }
 
   setData(data: ModalAddCategoryOrBrandModel): void {
     this.isForCategory = data.isForCategory;
@@ -99,21 +155,7 @@ export class ModalAddCategory
   }
 
   addCatOrBrandAndAssignPdts() {
-    // this.addCategoryOrBrand(false);
-    setTimeout(() =>
-      this.modalService.open(
-        ModalAssignProductsToCatBrandComponent,
-        {
-          noCloseOnBackgroundClick: false,
-        },
-        {
-          isForCategory: this.isForCategory,
-          name: this.selectedName,
-        } as ModalAssignProductsToCatBrandModel,
-        (data: any) => {}
-      )
-    );
-    this.modalService.close();
-    console.log('Add category or brand and assign products');
+    this.addCategoryOrBrand(false);
+    this.openAssigningModalRequested = true;
   }
 }
