@@ -26,7 +26,6 @@ export class ProductsService {
     onlyWithoutCategory: boolean = false,
     onlyWithoutBrand: boolean = false
   ): Observable<ReducedProduct[]> {
-    debugger;
     let params = `?onlyWithoutCategory=${onlyWithoutCategory}&onlyWithoutBrand=${onlyWithoutBrand}`;
     if (filter) {
       params += `&filter=${filter}`;
@@ -39,7 +38,6 @@ export class ProductsService {
     }
     return this.http.get(`${this.urls.getReducedProducts}${params}`).pipe(
       map((res) => {
-        debugger;
         return res as ReducedProduct[];
       })
     );

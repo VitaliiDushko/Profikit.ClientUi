@@ -49,7 +49,7 @@ export class BrandsService {
     productIds: string[]
   ): Observable<boolean> {
     return this.http
-      .post(`${this.urls.assignProductsToCategory}`, {
+      .post(`${this.urls.assignProductsToBrand}`, {
         categoryOrBrandId: brandId,
         productIds,
       })

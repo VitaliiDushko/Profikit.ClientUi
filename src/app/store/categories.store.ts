@@ -63,16 +63,22 @@ export const CategoryStore = signalStore(
             tapResponse({
               next: (res) => {
                 patchState(store, addEntity(res));
-                patchState(store, { lastAddedId: res.id });
+                patchState(store, (state) => {
+                  return {
+                    ...state,
+                    lastAddedId: res.id,
+                    isLoading: false,
+                  };
+                });
               },
-              error: console.error,
-              finalize: () => {
+              error: (err) => {
                 patchState(store, (state) => {
                   return {
                     ...state,
                     isLoading: false,
                   };
                 });
+                console.error(err);
               },
             })
           );

@@ -17,7 +17,14 @@ import { ColorPickerComponent } from '../common/color-picker/color-picker.compon
 import { CategoryStore } from '../../store/categories.store';
 import { BrandsStore } from '../../store/brands.store';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
-import { debounceTime, distinctUntilChanged, map, switchMap } from 'rxjs';
+import {
+  BehaviorSubject,
+  combineLatest,
+  debounceTime,
+  distinctUntilChanged,
+  map,
+  switchMap,
+} from 'rxjs';
 import { ProductsService } from '../../services/products.service';
 import { ReducedProduct } from '../../models/reduced-product.model';
 import { BrandsService } from '../../services/brands.service';
@@ -46,20 +53,28 @@ export class ModalAssignProductsToCatBrandComponent
   isForCategory = true;
   confirmed = false;
   searchSig = signal<string>('');
+  selectedProductsChanged = new BehaviorSubject<boolean>(false);
   fetchedProducts = toSignal(
-    toObservable(this.searchSig).pipe(
-      debounceTime(300),
-      distinctUntilChanged(),
-      switchMap((search) =>
-        this.productsService
-          .getReducedProducts(
+    combineLatest([
+      toObservable(this.searchSig).pipe(
+        debounceTime(300),
+        distinctUntilChanged(),
+        switchMap((search) =>
+          this.productsService.getReducedProducts(
             search,
             this.maxItemsToFetch,
             0,
             this.isForCategory,
             !this.isForCategory
           )
-          .pipe(map((products) => products.filter((p) => !p.selected)))
+        )
+      ),
+      this.selectedProductsChanged,
+    ]).pipe(
+      map(([products, productSelected]) =>
+        products.filter(
+          (p) => this.selectedProducts.findIndex((sp) => sp.id === p.id) === -1
+        )
       )
     )
   );
@@ -83,7 +98,8 @@ export class ModalAssignProductsToCatBrandComponent
 
   addProductToCategory(product: ReducedProduct): void {
     product.selected = true;
-    this.selectedProducts.push(product);
+    this.selectedProducts.unshift(product);
+    this.selectedProductsChanged.next(true);
   }
 
   removeProductFromCategory(product: ReducedProduct): void {
@@ -91,11 +107,13 @@ export class ModalAssignProductsToCatBrandComponent
     this.selectedProducts = this.selectedProducts.filter(
       (p) => p.id !== product.id
     );
+    this.selectedProductsChanged.next(true);
   }
 
   saveChanges(): void {
     if (this.selectedProducts.length > 0) {
       this.isLoading = true;
+      debugger;
       if (this.isForCategory) {
         this.categoriesService
           .assignProductsToCategory(
@@ -103,7 +121,7 @@ export class ModalAssignProductsToCatBrandComponent
             this.selectedProducts.map((p) => p.id)
           )
           .subscribe((res) => {
-            this.isLoading = res;
+            this.isLoading = !res;
             this.modalService.close();
           });
       } else {
@@ -113,11 +131,10 @@ export class ModalAssignProductsToCatBrandComponent
             this.selectedProducts.map((p) => p.id)
           )
           .subscribe((res) => {
-            this.isLoading = res;
+            this.isLoading = !res;
             this.modalService.close();
           });
       }
     }
-    this.modalService.close();
   }
 }

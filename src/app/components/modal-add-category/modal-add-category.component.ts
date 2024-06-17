@@ -80,7 +80,6 @@ export class ModalAddCategory
   confirmed = false;
   constructor(private modalService: ModalService) {
     effect(() => {
-      debugger;
       const lastAddedId = this.lastAddedCategoryId();
       const isLoading = this.isCategoriesLoading();
       if (this.openAssigningModalRequested && !isLoading && lastAddedId) {
@@ -102,7 +101,6 @@ export class ModalAddCategory
       }
     });
     effect(() => {
-      debugger;
       const lastAddedId = this.lastAddedBrandId();
       const isLoading = this.isBrandsLoading();
       if (this.openAssigningModalRequested && !isLoading && lastAddedId) {
