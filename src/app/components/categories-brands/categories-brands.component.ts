@@ -5,11 +5,12 @@ import { BrandsStore } from '../../store/brands.store';
 import { CategoryStore } from '../../store/categories.store';
 import { CategoriesBrandsItem } from '../categories-brands-item/categories-brands-Item.model';
 import { CommonModule } from '@angular/common';
+import { SpinnerComponent } from '../spinner/spinner.component';
 
 @Component({
   selector: 'categories-brands',
   standalone: true,
-  imports: [CommonModule, CategoriesBrandsBlockComponent],
+  imports: [CommonModule, CategoriesBrandsBlockComponent, SpinnerComponent],
   templateUrl: './categories-brands.component.html',
   styleUrl: './categories-brands.component.scss',
 })
@@ -18,4 +19,13 @@ export class CategoriesBrandsComponent {
   switchTab() {
     this.isCategories = !this.isCategories;
   }
+  private brandStore = inject(BrandsStore);
+  private categoriesStore = inject(CategoryStore);
+  get isLoading(): Signal<boolean> {
+    return this.isCategories
+      ? this.categoriesStore.isLoading
+      : this.brandStore.isLoading;
+  }
+
+  ngOnInit() {}
 }

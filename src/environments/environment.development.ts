@@ -3,7 +3,7 @@ import { EnvironmentConfig } from '../app/app.config';
 import { ProfikitUrls } from '../app/models/profikit-urls.model';
 
 export const environment: EnvironmentConfig = {
-  version: '1.0.36',
+  version: '1.0.37',
   production: false,
   auth: {
     config: {

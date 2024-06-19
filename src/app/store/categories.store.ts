@@ -12,6 +12,7 @@ import {
   removeAllEntities,
   setAllEntities,
   withEntities,
+  updateEntity,
 } from '@ngrx/signals/entities';
 import { inject } from '@angular/core';
 import { CategoriesService } from '../services/categories.service';
@@ -44,9 +45,14 @@ export const CategoryStore = signalStore(
         switchMap(() => {
           return categoriesService.getCategories().pipe(
             tapResponse({
-              next: (items) => patchState(store, setAllEntities(items)),
-              error: console.error,
-              finalize: () => patchState(store, { isLoading: false }),
+              next: (items) => {
+                patchState(store, setAllEntities(items));
+                patchState(store, { isLoading: false });
+              },
+              error: (err) => {
+                console.error(err);
+                patchState(store, { isLoading: false });
+              },
             })
           );
         })
@@ -85,21 +91,60 @@ export const CategoryStore = signalStore(
         })
       )
     ),
+    updateCategory: rxMethod<{
+      id: string;
+      name: string;
+      color: string;
+    }>(
+      pipe(
+        tap(() => patchState(store, { isLoading: true })),
+        switchMap((param) => {
+          return categoriesService
+            .updateCategory(param.id, param.name, param.color)
+            .pipe(
+              tapResponse({
+                next: (res) => {
+                  patchState(
+                    store,
+                    updateEntity({
+                      id: param.id,
+                      changes: { name: param.name, color: param.color },
+                    })
+                  );
+                  patchState(store, (state) => {
+                    return {
+                      ...state,
+                      isLoading: false,
+                    };
+                  });
+                },
+                error: (err) => {
+                  patchState(store, (state) => {
+                    return {
+                      ...state,
+                      isLoading: false,
+                    };
+                  });
+                  console.error(err);
+                },
+              })
+            );
+        })
+      )
+    ),
     removeCategory: rxMethod<string>(
       pipe(
         tap(() => patchState(store, { isLoading: true })),
         switchMap((id) => {
           return categoriesService.removeCategory(id).pipe(
             tapResponse({
-              next: (res) => patchState(store, removeEntity(id)),
-              error: console.error,
-              finalize: () => {
-                patchState(store, (state) => {
-                  return {
-                    ...state,
-                    isLoading: false,
-                  };
-                });
+              next: (res) => {
+                patchState(store, removeEntity(id));
+                patchState(store, { isLoading: false });
+              },
+              error: (err) => {
+                console.error(err);
+                patchState(store, { isLoading: false });
               },
             })
           );

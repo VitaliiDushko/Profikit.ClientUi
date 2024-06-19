@@ -26,6 +26,9 @@ export class ColorPickerComponent implements OnInit {
   @Input() selectedColor: string = this.colors[0];
 
   ngOnInit() {
+    if (!this.colors.includes(this.selectedColor)) {
+      this.colors.push(this.selectedColor);
+    }
     this.colorSelected.emit(this.selectedColor);
   }
 

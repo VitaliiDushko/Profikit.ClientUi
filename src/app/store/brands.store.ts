@@ -11,6 +11,7 @@ import {
   removeAllEntities,
   removeEntity,
   setAllEntities,
+  updateEntity,
   withEntities,
 } from '@ngrx/signals/entities';
 import { inject } from '@angular/core';
@@ -44,9 +45,14 @@ export const BrandsStore = signalStore(
         switchMap(() => {
           return brandsService.getBrands().pipe(
             tapResponse({
-              next: (items) => patchState(store, setAllEntities(items)),
-              error: console.error,
-              finalize: () => patchState(store, { isLoading: false }),
+              next: (items) => {
+                patchState(store, setAllEntities(items));
+                patchState(store, { isLoading: false });
+              },
+              error: (err) => {
+                console.error(err);
+                patchState(store, { isLoading: false });
+              },
             })
           );
         })
@@ -84,21 +90,60 @@ export const BrandsStore = signalStore(
         })
       )
     ),
+    updateBrand: rxMethod<{
+      id: string;
+      name: string;
+      color: string;
+    }>(
+      pipe(
+        tap(() => patchState(store, { isLoading: true })),
+        switchMap((param) => {
+          return brandsService
+            .updateBrand(param.id, param.name, param.color)
+            .pipe(
+              tapResponse({
+                next: (res) => {
+                  patchState(
+                    store,
+                    updateEntity({
+                      id: param.id,
+                      changes: { name: param.name, color: param.color },
+                    })
+                  );
+                  patchState(store, (state) => {
+                    return {
+                      ...state,
+                      isLoading: false,
+                    };
+                  });
+                },
+                error: (err) => {
+                  patchState(store, (state) => {
+                    return {
+                      ...state,
+                      isLoading: false,
+                    };
+                  });
+                  console.error(err);
+                },
+              })
+            );
+        })
+      )
+    ),
     removeBrand: rxMethod<string>(
       pipe(
         tap(() => patchState(store, { isLoading: true })),
         switchMap((id) => {
           return brandsService.removeBrand(id).pipe(
             tapResponse({
-              next: (res) => patchState(store, removeEntity(id)),
-              error: console.error,
-              finalize: () => {
-                patchState(store, (state) => {
-                  return {
-                    ...state,
-                    isLoading: false,
-                  };
-                });
+              next: (res) => {
+                patchState(store, removeEntity(id));
+                patchState(store, { isLoading: false });
+              },
+              error: (err) => {
+                console.error(err);
+                patchState(store, { isLoading: false });
               },
             })
           );

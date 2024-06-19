@@ -36,6 +36,20 @@ export class BrandsService {
       );
   }
 
+  updateBrand(id: string, name: string, color: string) {
+    return this.http
+      .put(`${this.urls.addBrands}`, {
+        id,
+        name,
+        color,
+      })
+      .pipe(
+        map((res) => {
+          return true;
+        })
+      );
+  }
+
   removeBrand(id: string): Observable<boolean> {
     return this.http.delete(`${this.urls.deleteBrand}?id=${id}`).pipe(
       map((res) => {

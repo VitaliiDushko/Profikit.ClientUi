@@ -18,4 +18,6 @@
   <div class="categories_brands_block">
     <categories-brands-block [isForCategory]="isCategories"></categories-brands-block>
   </div>
+  <spinner [StylesForOverlay]="'position: absolute; height: calc(100vh - 150px); margin-top: 119px;'"
+           *ngIf="isLoading()"></spinner>
 </div>

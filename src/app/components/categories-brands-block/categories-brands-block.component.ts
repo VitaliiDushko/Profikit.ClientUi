@@ -16,8 +16,8 @@ import { CategoriesBrandsItemComponent } from '../categories-brands-item/categor
 import { CategoriesBrandsItem } from '../categories-brands-item/categories-brands-Item.model';
 import { CommonModule } from '@angular/common';
 import { ModalService } from '../modal/modal.service';
-import { ModalAddCategoryOrBrandModel } from '../modal-add-category/modal-add-category.model';
-import { ModalAddCategory } from '../modal-add-category/modal-add-category.component';
+import { ModalAddCategoryOrBrandModel } from '../modal-add-edit-category/modal-add-edit-category.model';
+import { ModalAddCategory } from '../modal-add-edit-category/modal-add-edit-category.component';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { Subscription, debounceTime, distinctUntilChanged } from 'rxjs';
 import { FormsModule } from '@angular/forms';
@@ -60,14 +60,17 @@ export class CategoriesBrandsBlockComponent implements OnInit {
     toObservable(this.searchSig).pipe(debounceTime(300), distinctUntilChanged())
   );
 
-  openAddCatOrBrandModal() {
+  openAddCatOrBrandModal(id: string | undefined = undefined) {
     this.modalService.open(
       ModalAddCategory,
       {
         noCloseOnBackgroundClick: false,
         shortMode: true,
       },
-      { isForCategory: this.isForCategory() } as ModalAddCategoryOrBrandModel,
+      {
+        isForCategory: this.isForCategory(),
+        existingId: id,
+      } as ModalAddCategoryOrBrandModel,
       (data: any) => {}
     );
   }
@@ -125,7 +128,7 @@ export class CategoriesBrandsBlockComponent implements OnInit {
 
   manage() {
     console.log('Manage clicked for ' + this.menuOpenedForThisId);
-    // Add your manage logic here
+    this.openAddCatOrBrandModal(this.menuOpenedForThisId);
   }
 
   delete() {

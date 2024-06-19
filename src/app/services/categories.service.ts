@@ -36,6 +36,20 @@ export class CategoriesService {
       );
   }
 
+  updateCategory(id: string, name: string, color: string) {
+    return this.http
+      .put(`${this.urls.addCategory}`, {
+        id,
+        name,
+        color,
+      })
+      .pipe(
+        map((res) => {
+          return true;
+        })
+      );
+  }
+
   removeCategory(id: string): Observable<boolean> {
     return this.http.delete(`${this.urls.deleteCategory}?id=${id}`).pipe(
       map((res) => {

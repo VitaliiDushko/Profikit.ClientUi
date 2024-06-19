@@ -11,7 +11,7 @@ import { LinksService } from '../../services/links.service';
 import { ModalService } from '../modal/modal.service';
 import { UserStore } from '../../store/user.store';
 import { IModal } from '../modal/modal-data.interface';
-import { ModalAddCategoryOrBrandModel } from './modal-add-category.model';
+import { ModalAddCategoryOrBrandModel } from './modal-add-edit-category.model';
 import { RouterLink } from '@angular/router';
 import { ColorPickerComponent } from '../common/color-picker/color-picker.component';
 import { CategoryStore } from '../../store/categories.store';
@@ -23,8 +23,8 @@ import { ModalAssignProductsToCatBrandModel } from '../modal-assigning-products-
   selector: 'modal-add-category',
   standalone: true,
   imports: [CommonModule, ColorPickerComponent, FormsModule, RouterLink],
-  templateUrl: './modal-add-category.component.html',
-  styleUrls: ['./modal-add-category.component.scss'],
+  templateUrl: './modal-add-edit-category.component.html',
+  styleUrls: ['./modal-add-edit-category.component.scss'],
 })
 export class ModalAddCategory
   implements IModal<ModalAddCategoryOrBrandModel, boolean>
@@ -32,6 +32,7 @@ export class ModalAddCategory
   private categoriesStore = inject(CategoryStore);
   private brandsStore = inject(BrandsStore);
   private userStore = inject(UserStore);
+  private existingId: string | undefined;
   private openAssigningModalRequested = false;
   private isBrandsLoading = this.brandsStore.isLoading;
   private isCategoriesLoading = this.categoriesStore.isLoading;
@@ -59,22 +60,27 @@ export class ModalAddCategory
   }
 
   selectedName = '';
+
   get title(): string {
-    return this.isForCategory ? 'ADDING CATEGORY' : 'ADDING BRAND';
+    return `${!this.existingId ? 'ADDING' : 'EDITING'} ${
+      this.isForCategory ? 'CATEGORY' : 'BRAND'
+    }`;
   }
   get frstLabel(): string {
-    return this.isForCategory ? 'Name of category' : 'Name of Brand';
+    return `Name of ${this.isForCategory ? 'Category' : 'Brand'}`;
   }
   get scnLabel(): string {
-    return this.isForCategory ? 'Color of category' : 'Color of brand';
+    return `Color of ${this.isForCategory ? 'Category' : 'Brand'}`;
   }
   get frstBtnName(): string {
-    return this.isForCategory ? 'Add category' : 'Add Brand';
+    return `${!this.existingId ? 'Add' : 'Update'} ${
+      this.isForCategory ? 'category' : 'brand'
+    }`;
   }
   get scnBtnName(): string {
-    return this.isForCategory
-      ? 'Add category & assign products'
-      : 'Add brand & assign products';
+    return `${!this.existingId ? 'Add' : 'Update'} ${
+      this.isForCategory ? 'category' : 'brand'
+    } & assign products`;
   }
   isForCategory = true;
   confirmed = false;
@@ -125,6 +131,16 @@ export class ModalAddCategory
 
   setData(data: ModalAddCategoryOrBrandModel): void {
     this.isForCategory = data.isForCategory;
+    this.existingId = data.existingId;
+    if (this.existingId) {
+      const cb = this.isForCategory
+        ? this.categoriesStore.entities().find((c) => c.id === this.existingId)
+        : this.brandsStore.entities().find((c) => c.id === this.existingId);
+      if (cb) {
+        this.selectedName = cb.name;
+        this.selectedColor = cb.color;
+      }
+    }
   }
 
   getData(): boolean {
@@ -132,9 +148,21 @@ export class ModalAddCategory
   }
 
   addCategoryOrBrand(closeModal = true) {
-    const profiles = this.userStore.profiles();
-    if (profiles) {
-      const profileIds = Object.keys(profiles);
+    if (this.existingId) {
+      if (this.isForCategory) {
+        this.categoriesStore.updateCategory({
+          id: this.existingId,
+          name: this.selectedName,
+          color: this.selectedColor,
+        });
+      } else {
+        this.brandsStore.updateBrand({
+          id: this.existingId,
+          name: this.selectedName,
+          color: this.selectedColor,
+        });
+      }
+    } else {
       if (this.isForCategory) {
         this.categoriesStore.addCategory({
           name: this.selectedName,
