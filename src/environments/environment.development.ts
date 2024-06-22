@@ -28,6 +28,7 @@ export const environment: EnvironmentConfig = {
     addCompetitorLinks: '/api/v1/links/competitor-links',
     scrapeAndParseLink: '/api/v1/links/scrape-and-parse',
     getUserProfiles: '/api/v1/user/profiles',
+    createUserProfile: '/api/v1/user/profiles',
     getCategories: '/api/v1/categories',
     addCategory: '/api/v1/categories',
     deleteCategory: '/api/v1/categories',

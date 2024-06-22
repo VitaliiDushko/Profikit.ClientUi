@@ -1,0 +1,22 @@
+<div class="dropdown-container">
+     <ng-content class="icon"></ng-content>
+     <div class="selected-option"
+          (click)="toggleDropdown()">
+          {{selectedItem.value}}
+          <div class="arrow">
+               <img [class.mirror-vertical]="isOpen"
+                    src="assets/icons/arrow_down_icon.svg"
+                    alt="icon">
+          </div>
+     </div>
+     <div class="options-container"
+          [style.height]="heightForOptions"
+          *ngIf="isOpen">
+          <div class="option"
+               *ngFor="let item of items"
+               (click)="selectItem(item)">
+               {{item.value}}
+          </div>
+          <ng-content select=".last-item"></ng-content>
+     </div>
+</div>

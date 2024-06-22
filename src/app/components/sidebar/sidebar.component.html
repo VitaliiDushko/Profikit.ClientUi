@@ -25,10 +25,25 @@
         <a class="menu-anchor"
            [routerLink]="['/main-profile']">
           <div class="menu-block">
-            <img src="assets/icons/main_profile_menuicon.svg"
-                 alt="icon">
             <div class="menu-name"
-                 [class.hidden]="isMenuCollapsed()">Main&nbsp;Profile</div>
+                 style="z-index: 1001;"
+                 [class.hidden]="isMenuCollapsed()">
+              <dropdown [items]="profilesToSelect()"
+                        [selectedItem]="selectedProfile()"
+                        (itemSelected)="onProfileSelected($event)">
+                <img style="margin-left: -10px;"
+                     src="assets/icons/main_profile_menuicon.svg"
+                     alt="icon">
+                <div class="last-item">
+                  <button class="create-profile-button"
+                          (click)="createProfile()">
+                    <span>Create Profile</span>
+                    <img src="assets/icons/plus.svg"
+                         alt="icon">
+                  </button>
+                </div>
+              </dropdown>
+            </div>
           </div>
         </a>
       </li>

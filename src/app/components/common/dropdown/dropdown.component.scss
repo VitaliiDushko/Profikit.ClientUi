@@ -1,0 +1,70 @@
+/* custom-dropdown.component.css */
+.dropdown-container {
+  position: relative;
+  width: 265px;
+  font-family: "Baloo2-SemiBold";
+  display: flex;
+  width: 240px;
+  font-size: 16px;
+  color: #343434;
+  z-index: 1001;
+}
+
+.selected-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  padding-left: 10px;
+  border-radius: 10px;
+  height: 42px;
+  width: 100%;
+}
+
+.color-box {
+  width: 20px;
+  height: 20px;
+  margin-right: 10px;
+  margin-left: 7px;
+}
+
+.arrow {
+  margin-left: auto;
+  margin-right: 8px;
+  font-size: 20px;
+  font-family: "";
+}
+
+.options-container {
+  position: absolute;
+  top: 100%;
+  left: -20px;
+  width: 261px;
+  height: 130px;
+  background-color: #f1f1f1;
+  overflow-y: auto;
+  border-radius: 10px;
+  z-index: 1001;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  padding: 5px;
+  padding-top: 10px;
+  padding-left: 10px;
+  cursor: pointer;
+  background: transparent;
+}
+
+.option:hover {
+  background-color: #e5e5e5;
+}
+
+.mirror-vertical {
+  transform: scaleY(-1);
+}
+
+.icon {
+  margin-right: 10px;
+}

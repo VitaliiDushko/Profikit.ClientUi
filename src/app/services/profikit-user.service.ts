@@ -6,6 +6,7 @@ import { ConfigService } from './config.service';
 import { ProfikitUrls } from '../models/profikit-urls.model';
 import { mapCompetitorsProducts, mapGoods } from './mapper.functions';
 import { CompetitorsProduct } from '../models/competitors-product.model';
+import { ProfikitProfile } from '../models/profile.model';
 
 @Injectable({
   providedIn: 'root',
@@ -17,11 +18,27 @@ export class ProfikitUserService {
     this.urls = configService.getUrls();
   }
 
-  getProfiles(): Observable<any[]> {
-    return this.http.get<any[]>(this.urls.getUserProfiles).pipe(
+  getProfiles(): Observable<ProfikitProfile[]> {
+    return this.http.get<ProfikitProfile[]>(this.urls.getUserProfiles).pipe(
       map((res) => {
         return res;
       })
     );
+  }
+
+  createProfile(
+    name: string,
+    scanFrequencyHours: number[]
+  ): Observable<ProfikitProfile> {
+    return this.http
+      .post<ProfikitProfile>(this.urls.createUserProfile, {
+        name,
+        scanFrequencyHours,
+      })
+      .pipe(
+        map((res) => {
+          return res;
+        })
+      );
   }
 }

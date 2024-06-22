@@ -200,13 +200,14 @@
 }
 
 .menu-block img {
-  filter: brightness(0) saturate(100%) invert(16%) sepia(31%) saturate(0%) hue-rotate(149deg) brightness(101%) contrast(90%);
+  filter: brightness(0) saturate(100%) invert(16%) sepia(31%) saturate(0%)
+    hue-rotate(149deg) brightness(101%) contrast(90%);
 }
 
 .nav-menu li a.menu-anchor:hover {
-  background-color: #F1F1F1;
+  background-color: #f1f1f1;
   cursor: pointer;
-  color: #343434
+  color: #343434;
 }
 
 .nav-menu li.separator-parent:hover {
@@ -218,11 +219,44 @@
   .nav-menu li a.menu-anchor {
     height: 50px;
   }
-    .nav-menu li{
-    margin-top:5px;
+  .nav-menu li {
+    margin-top: 5px;
   }
-  .separator{
-      margin-top:10px !important;
-      margin-bottom: 10px !important;
+  .separator {
+    margin-top: 10px !important;
+    margin-bottom: 10px !important;
   }
+}
+
+.create-profile-button {
+  border: none;
+  font-family: "Baloo2-SemiBold";
+  display: flex;
+  font-size: 16px;
+  color: #f04e04;
+  background: #f1f1f1;
+  margin-top: 5px;
+  margin-left: 4px;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+}
+
+.create-profile-button img {
+  filter: invert(26%) sepia(96%) saturate(4254%) hue-rotate(0deg)
+    brightness(102%) contrast(106%);
+}
+
+.create-profile-button:hover {
+  background: #e5e5e5;
+}
+
+.last-item {
+  padding: 5px;
+  padding-top: 10px;
+  padding-left: 10px;
+}
+
+.last-item:hover {
+  background-color: #e5e5e5;
 }

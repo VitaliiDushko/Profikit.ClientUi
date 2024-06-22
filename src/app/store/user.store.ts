@@ -45,7 +45,7 @@ export const UserStore = signalStore(
                 const profilesObj = profiles.reduce((acc, current) => {
                   acc[current.id] = current.name;
                   return acc;
-                }, {});
+                }, {} as { [id: string]: string });
                 patchState(store, {
                   profiles: profilesObj,
                   selectedProfileId: Object.keys(profilesObj)[0],
@@ -56,6 +56,43 @@ export const UserStore = signalStore(
               finalize: () => patchState(store, { isLoading: false }),
             })
           );
+        })
+      )
+    ),
+    createProfile: rxMethod<{
+      name: string;
+      scanFrequencyHours: number[];
+    }>(
+      pipe(
+        tap(() => patchState(store, { isLoading: true })),
+        switchMap((param) => {
+          return userService
+            .createProfile(param.name, param.scanFrequencyHours)
+            .pipe(
+              tapResponse({
+                next: (res) => {
+                  patchState(store, (state) => {
+                    const profiles = structuredClone(state.profiles) || {};
+                    profiles[res.id] = res.name;
+                    return {
+                      ...state,
+                      isLoading: false,
+                      profiles,
+                      selectedProfileId: res.id,
+                    };
+                  });
+                },
+                error: (err) => {
+                  patchState(store, (state) => {
+                    return {
+                      ...state,
+                      isLoading: false,
+                    };
+                  });
+                  console.error(err);
+                },
+              })
+            );
         })
       )
     ),
