@@ -60,5 +60,8 @@ export class ModalAddProfile
       name: this.selectedName,
       scanFrequencyHours: [1, 2, 3],
     });
+    setTimeout(() => {
+      this.modalService.close();
+    });
   }
 }
