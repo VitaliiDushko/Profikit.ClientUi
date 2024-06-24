@@ -11,6 +11,7 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 export class DropdownComponent implements OnInit {
   @Output() itemSelected = new EventEmitter<{ id: string; value: string }>();
   @Input() items: Array<{ id: string; value: string }> = [];
+  @Input() isOpen = false;
   @Input() selectedItem: { id: string; value: string } =
     this.items.length > 0 ? this.items[0] : { id: '', value: '' };
   get heightForOptions() {
@@ -21,8 +22,6 @@ export class DropdownComponent implements OnInit {
   ngOnInit() {
     this.itemSelected.emit(this.selectedItem);
   }
-
-  isOpen = false;
 
   toggleDropdown() {
     this.isOpen = !this.isOpen;

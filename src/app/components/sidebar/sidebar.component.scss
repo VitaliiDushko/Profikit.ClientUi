@@ -240,6 +240,7 @@
   justify-content: center;
   align-items: center;
   gap: 6px;
+  cursor: pointer;
 }
 
 .create-profile-button img {
@@ -252,11 +253,14 @@
 }
 
 .last-item {
-  padding: 5px;
-  padding-top: 10px;
-  padding-left: 10px;
+  padding-bottom: 10px;
+  cursor: pointer;
 }
 
 .last-item:hover {
+  background-color: #e5e5e5;
+}
+
+.last-item:hover button {
   background-color: #e5e5e5;
 }

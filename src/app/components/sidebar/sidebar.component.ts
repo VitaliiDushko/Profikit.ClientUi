@@ -6,6 +6,9 @@ import { AppStateStore } from '../../store/app-state.store';
 import { RouterLink } from '@angular/router';
 import { DropdownComponent } from '../common/dropdown/dropdown.component';
 import { UserStore } from '../../store/user.store';
+import { ModalService } from '../modal/modal.service';
+import { ModalAddProfile } from '../modal-add-edit-profile/modal-add-edit-profile.component';
+import { ModalAddEditProfileModel } from '../modal-add-edit-profile/modal-add-edit-profile.model';
 
 @Component({
   selector: 'sidebar',
@@ -23,6 +26,7 @@ export class SidebarComponent implements OnInit {
   }
   private readonly store = inject(AppStateStore);
   private readonly userStore = inject(UserStore);
+  private readonly modalService = inject(ModalService);
   private selectedProfileId = this.userStore.selectedProfileId;
   private profikitProfiles = this.userStore.profiles;
   profilesToSelect = computed(() => {
@@ -47,7 +51,7 @@ export class SidebarComponent implements OnInit {
 
   email: string = '';
   isMenuCollapsed = this.store.isMenuCollapsed;
-
+  isProfileDropdownOpen = false;
   firstPartOfEmail: string = '';
   secondPartOfEmail: string = '';
   constructor(private readonly authService: AuthService) {}
@@ -63,10 +67,18 @@ export class SidebarComponent implements OnInit {
   }
 
   createProfile() {
-    this.userStore.createProfile({
-      name: 'New Profile',
-      scanFrequencyHours: [1, 2, 3],
-    });
+    this.isProfileDropdownOpen = false;
+    this.modalService.open(
+      ModalAddProfile,
+      {
+        noCloseOnBackgroundClick: false,
+        shortMode: true,
+      },
+      {
+        existingId: undefined,
+      } as ModalAddEditProfileModel,
+      (data: any) => {}
+    );
   }
 
   toogleSidebar() {

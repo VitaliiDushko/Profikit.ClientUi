@@ -29,14 +29,15 @@
                  style="z-index: 1001;"
                  [class.hidden]="isMenuCollapsed()">
               <dropdown [items]="profilesToSelect()"
+                        [isOpen]="isProfileDropdownOpen"
                         [selectedItem]="selectedProfile()"
                         (itemSelected)="onProfileSelected($event)">
                 <img style="margin-left: -10px;"
                      src="assets/icons/main_profile_menuicon.svg"
                      alt="icon">
-                <div class="last-item">
-                  <button class="create-profile-button"
-                          (click)="createProfile()">
+                <div class="last-item"
+                     (click)="createProfile()">
+                  <button class="create-profile-button">
                     <span>Create Profile</span>
                     <img src="assets/icons/plus.svg"
                          alt="icon">

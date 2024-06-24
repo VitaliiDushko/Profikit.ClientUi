@@ -1,0 +1,28 @@
+<div class="modal-container">
+  <div class="title">
+    <h2>{{title}}</h2>
+  </div>
+  <div class="content">
+    <div class="name-wrapper">
+      <div class="label">Name of Profile:&nbsp;</div>
+      <input class="category-name"
+             [(ngModel)]="selectedName" />
+    </div>
+  </div>
+  <div class="btns-wrapper">
+    <a role="button"
+       class="btn"
+       (click)="close()">
+      <div>
+        Cancel
+      </div>
+    </a>
+    <a role="button"
+       class="btn assign-products"
+       (click)="addOrEditProfile()">
+      <div>
+        {{btnText}}
+      </div>
+    </a>
+  </div>
+</div>
