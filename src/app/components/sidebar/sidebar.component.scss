@@ -236,6 +236,7 @@
   color: #f04e04;
   background: #f1f1f1;
   margin-top: 5px;
+  padding-top: 6px;
   margin-left: 4px;
   justify-content: center;
   align-items: center;
@@ -263,4 +264,9 @@
 
 .last-item:hover button {
   background-color: #e5e5e5;
+}
+
+.pencil-icon {
+  width: 15px;
+  margin-left: 10px;
 }

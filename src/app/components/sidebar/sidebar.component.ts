@@ -9,6 +9,8 @@ import { UserStore } from '../../store/user.store';
 import { ModalService } from '../modal/modal.service';
 import { ModalAddProfile } from '../modal-add-edit-profile/modal-add-edit-profile.component';
 import { ModalAddEditProfileModel } from '../modal-add-edit-profile/modal-add-edit-profile.model';
+import { ModalManageProfilesComponent } from '../modal-manage-profiles/modal-manage-profiles.component';
+import { ModalManageProfilesModel } from '../modal-manage-profiles/modal-manage-profiles.model';
 
 @Component({
   selector: 'sidebar',
@@ -51,7 +53,6 @@ export class SidebarComponent implements OnInit {
 
   email: string = '';
   isMenuCollapsed = this.store.isMenuCollapsed;
-  isProfileDropdownOpen = false;
   firstPartOfEmail: string = '';
   secondPartOfEmail: string = '';
   constructor(private readonly authService: AuthService) {}
@@ -67,18 +68,26 @@ export class SidebarComponent implements OnInit {
   }
 
   createProfile() {
-    this.isProfileDropdownOpen = false;
     this.modalService.open(
-      ModalAddProfile,
+      ModalManageProfilesComponent,
       {
         noCloseOnBackgroundClick: false,
-        shortMode: true,
+        middleMode: true,
       },
-      {
-        existingId: undefined,
-      } as ModalAddEditProfileModel,
+      {} as ModalManageProfilesModel,
       (data: any) => {}
     );
+    // this.modalService.open(
+    //   ModalAddProfile,
+    //   {
+    //     noCloseOnBackgroundClick: false,
+    //     shortMode: true,
+    //   },
+    //   {
+    //     existingId: undefined,
+    //   } as ModalAddEditProfileModel,
+    //   (data: any) => {}
+    // );
   }
 
   toogleSidebar() {

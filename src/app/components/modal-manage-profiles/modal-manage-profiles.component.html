@@ -1,0 +1,43 @@
+<div class="modal-container">
+  <div class="title">
+    <h2>MANAGE PROFILES</h2>
+  </div>
+  <div class="content">
+    <div class="list-wrapper">
+      <div class="added-products-list">
+        <div *ngFor="let pr of profileObjects(); let i = index;"
+             [ngStyle]="{'margin-top': i === 0 ? '15px' : '0'}"
+             style="width: calc(100% - 30px); height: 40px; flex-shrink: 0; display: flex; justify-content: start;">
+          <div class="selected-product-container">
+            {{pr.value}}
+          </div>
+          <img class="minus-icon"
+               [class.disabled]="isLoading"
+               (click)="isLoading ? null : editProfile(pr.id)"
+               src="assets/icons/pencil_icon.svg"
+               alt="icon">
+        </div>
+      </div>
+      <a role="button"
+         style="align-self: flex-start;"
+         [class.disabled]="isLoading"
+         class="btn btn-add-profile">
+        <div>
+          Create new profile
+        </div>
+      </a>
+    </div>
+    <div style="display: flex; justify-content: center; align-items: center; width: 100%;">
+      <a role="button"
+         [class.disabled]="isLoading"
+         (click)="close()"
+         class="btn">
+        <div>
+          Ok
+        </div>
+      </a>
+      <div class="spinner"
+           *ngIf="isLoading"></div>
+    </div>
+  </div>
+</div>
