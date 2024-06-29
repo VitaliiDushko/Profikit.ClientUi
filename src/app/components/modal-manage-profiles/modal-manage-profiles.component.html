@@ -12,15 +12,14 @@
             {{pr.value}}
           </div>
           <img class="minus-icon"
-               [class.disabled]="isLoading"
-               (click)="isLoading ? null : editProfile(pr.id)"
+               (click)="editProfile(pr)"
                src="assets/icons/pencil_icon.svg"
                alt="icon">
         </div>
       </div>
       <a role="button"
          style="align-self: flex-start;"
-         [class.disabled]="isLoading"
+         (click)="createProfile()"
          class="btn btn-add-profile">
         <div>
           Create new profile
@@ -29,15 +28,12 @@
     </div>
     <div style="display: flex; justify-content: center; align-items: center; width: 100%;">
       <a role="button"
-         [class.disabled]="isLoading"
          (click)="close()"
          class="btn">
         <div>
           Ok
         </div>
       </a>
-      <div class="spinner"
-           *ngIf="isLoading"></div>
     </div>
   </div>
 </div>

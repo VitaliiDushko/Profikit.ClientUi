@@ -17,6 +17,7 @@
                (click)="selectItem(item)">
                {{item.value}}
           </div>
-          <ng-content select=".last-item"></ng-content>
+          <ng-content (click)="closeDropdown()"
+                      select=".last-item"></ng-content>
      </div>
 </div>

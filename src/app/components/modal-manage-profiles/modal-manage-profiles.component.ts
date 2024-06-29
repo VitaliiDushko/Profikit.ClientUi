@@ -7,6 +7,8 @@ import { ModalManageProfilesModel } from './modal-manage-profiles.model';
 import { RouterLink } from '@angular/router';
 import { ReducedProduct } from '../../models/reduced-product.model';
 import { UserStore } from '../../store/user.store';
+import { ModalAddEditProfileModel } from '../modal-add-edit-profile/modal-add-edit-profile.model';
+import { ModalAddEditProfile } from '../modal-add-edit-profile/modal-add-edit-profile.component';
 
 @Component({
   selector: 'modal-manage-profiles',
@@ -28,7 +30,6 @@ export class ModalManageProfilesComponent
     }
     return Object.entries(profiles).map(([id, value]) => ({ id, value }));
   });
-  isLoading = false;
   get title(): string {
     return 'MANAGE PROFILES';
   }
@@ -41,8 +42,39 @@ export class ModalManageProfilesComponent
     return true;
   }
 
-  editProfile(id: string) {
-    console.log('removeProfile', id);
+  editProfile({ id, value }: { id: string; value: string }) {
+    setTimeout(() => {
+      this.modalService.open(
+        ModalAddEditProfile,
+        {
+          noCloseOnBackgroundClick: false,
+          shortMode: true,
+        },
+        {
+          existingId: id,
+          existingName: value,
+        } as ModalAddEditProfileModel,
+        (data: any) => {}
+      );
+    });
+    this.modalService.close();
+  }
+
+  createProfile() {
+    setTimeout(() => {
+      this.modalService.open(
+        ModalAddEditProfile,
+        {
+          noCloseOnBackgroundClick: false,
+          shortMode: true,
+        },
+        {
+          existingId: undefined,
+        } as ModalAddEditProfileModel,
+        (data: any) => {}
+      );
+    });
+    this.modalService.close();
   }
 
   close() {

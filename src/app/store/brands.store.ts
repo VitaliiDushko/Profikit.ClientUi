@@ -40,7 +40,6 @@ export const BrandsStore = signalStore(
     load: rxMethod<void>(
       pipe(
         debounceTime(300),
-        distinctUntilChanged(),
         tap(() => patchState(store, { isLoading: true })),
         switchMap(() => {
           return brandsService.getBrands().pipe(
@@ -58,6 +57,16 @@ export const BrandsStore = signalStore(
         })
       )
     ),
+    emptyStore(): void {
+      patchState(store, removeAllEntities());
+      patchState(store, (state) => {
+        return {
+          isLoading: false,
+          brandsFilter: '',
+          lastAddedId: '',
+        };
+      });
+    },
     addBrand: rxMethod<{
       name: string;
       color: string;

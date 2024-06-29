@@ -113,7 +113,6 @@ export class ModalAssignProductsToCatBrandComponent
   saveChanges(): void {
     if (this.selectedProducts.length > 0) {
       this.isLoading = true;
-      debugger;
       if (this.isForCategory) {
         this.categoriesService
           .assignProductsToCategory(

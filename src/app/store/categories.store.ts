@@ -40,7 +40,6 @@ export const CategoryStore = signalStore(
     load: rxMethod<void>(
       pipe(
         debounceTime(300),
-        distinctUntilChanged(),
         tap(() => patchState(store, { isLoading: true })),
         switchMap(() => {
           return categoriesService.getCategories().pipe(
@@ -58,6 +57,16 @@ export const CategoryStore = signalStore(
         })
       )
     ),
+    emptyStore(): void {
+      patchState(store, removeAllEntities());
+      patchState(store, (state) => {
+        return {
+          isLoading: false,
+          categoryFilter: '',
+          lastAddedId: '',
+        };
+      });
+    },
     addCategory: rxMethod<{
       name: string;
       color: string;

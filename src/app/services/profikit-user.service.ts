@@ -41,4 +41,17 @@ export class ProfikitUserService {
         })
       );
   }
+
+  updateProfile(id: string, name: string): Observable<ProfikitProfile> {
+    return this.http
+      .put<ProfikitProfile>(this.urls.createUserProfile, {
+        id,
+        name,
+      })
+      .pipe(
+        map((res) => {
+          return res;
+        })
+      );
+  }
 }

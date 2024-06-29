@@ -2,8 +2,10 @@ import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
+  WritableSignal,
   effect,
   inject,
+  signal,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -18,7 +20,14 @@ import { ModalService } from '../modal/modal.service';
 import { ModalAddCompLinksComponent } from '../modal-add-comp-links/modal-add-comp-links.component';
 import { ModalAddCompLinksModel } from '../modal-add-comp-links/modal-add-comp-links.model';
 import { AppStateStore } from '../../store/app-state.store';
-import { animate, state, style, transition, trigger } from '@angular/animations';
+import {
+  animate,
+  state,
+  style,
+  transition,
+  trigger,
+} from '@angular/animations';
+import { UserStore } from '../../store/user.store';
 
 @Component({
   selector: 'app-competitors-products-list',
@@ -34,11 +43,14 @@ import { animate, state, style, transition, trigger } from '@angular/animations'
   styleUrl: './competitors-products-list.component.scss',
   animations: [
     trigger('fadeInOut', [
-      state('void', style({
-        opacity: 0
-      })),
+      state(
+        'void',
+        style({
+          opacity: 0,
+        })
+      ),
       transition('void <=> *', animate(0)), // Adjust time as needed
-    ])
+    ]),
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -47,17 +59,25 @@ export class CompetitorsProductsListComponent {
   private readonly appStateStore = inject(AppStateStore);
   private store = inject(CompetitorsProductsStore);
   private pageService = inject(PageInfoService);
+  private readonly userStore = inject(UserStore);
   private readonly modalService = inject(ModalService);
   private readonly router = inject(Router);
 
   isMenuCollapsed = this.appStateStore.isMenuCollapsed;
   copyInProgress = false;
 
-  id: string | null = null;
+  id: WritableSignal<string | null> = signal(null);
   showHideLabel: string = 'show card';
   products = this.store.entities;
 
   constructor(private cdr: ChangeDetectorRef) {
+    effect(() => {
+      debugger;
+      const productId = this.id();
+      if (productId && this.userStore.selectedProfileId()) {
+        this.store.load(productId);
+      }
+    });
     effect(
       () => {
         if (this.store.entities()?.length > 0) {
@@ -70,10 +90,7 @@ export class CompetitorsProductsListComponent {
 
   ngOnInit() {
     this.route.paramMap.subscribe((params) => {
-      this.id = params.get('id');
-      if (this.id) {
-        this.store.load(this.id);
-      }
+      this.id.set(params.get('id'));
     });
   }
 
@@ -100,19 +117,19 @@ export class CompetitorsProductsListComponent {
       {
         noCloseOnBackgroundClick: true,
       },
-      { productId: this.id } as ModalAddCompLinksModel,
-      (data: any) => { }
+      { productId: this.id() } as ModalAddCompLinksModel,
+      (data: any) => {}
     );
   }
 
   async copyToClipboard(): Promise<void> {
     try {
-      await navigator.clipboard.writeText(this.id!);
+      await navigator.clipboard.writeText(this.id()!);
       this.copyInProgress = true;
       this.cdr.detectChanges();
       setTimeout(() => {
         this.copyInProgress = false;
-        this.cdr.detectChanges()
+        this.cdr.detectChanges();
       }, 2000);
     } catch (err) {
       console.error('Failed to copy text: ', err);

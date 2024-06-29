@@ -1,5 +1,13 @@
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  EventEmitter,
+  HostListener,
+  Input,
+  OnInit,
+  Output,
+} from '@angular/core';
 
 @Component({
   selector: 'dropdown',
@@ -19,6 +27,15 @@ export class DropdownComponent implements OnInit {
   }
   isOpen = false;
 
+  constructor(private eRef: ElementRef) {}
+
+  @HostListener('document:click', ['$event'])
+  clickout(event: any) {
+    if (!this.eRef.nativeElement.contains(event.target)) {
+      this.closeDropdown();
+    }
+  }
+
   ngOnInit() {
     this.itemSelected.emit(this.selectedItem);
   }
@@ -31,5 +48,10 @@ export class DropdownComponent implements OnInit {
     this.selectedItem = item;
     this.isOpen = false;
     this.itemSelected.emit(this.selectedItem);
+  }
+
+  closeDropdown() {
+    debugger;
+    this.isOpen = false;
   }
 }

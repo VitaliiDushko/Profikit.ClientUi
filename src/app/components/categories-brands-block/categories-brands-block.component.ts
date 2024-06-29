@@ -95,14 +95,12 @@ export class CategoriesBrandsBlockComponent implements OnInit {
   });
 
   constructor() {
+    this.brandStore.emptyStore();
+    this.categoriesStore.emptyStore();
     effect(() => {
-      const profiles = this.userStore.profiles();
-      if (profiles) {
-        const profileIds = Object.keys(profiles);
-        if (profileIds.length > 0) {
-          this.brandStore.load();
-          this.categoriesStore.load();
-        }
+      if (this.userStore.selectedProfileId()) {
+        this.brandStore.load();
+        this.categoriesStore.load();
       }
     });
   }

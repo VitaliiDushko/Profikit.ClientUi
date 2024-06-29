@@ -34,7 +34,6 @@ export const CompetitorsProductsStore = signalStore(
     load: rxMethod<string>(
       pipe(
         debounceTime(300),
-        distinctUntilChanged(),
         tap(() => patchState(store, { isLoading: true })),
         switchMap((id) => {
           return productService.getCompetitorsProductsList(id).pipe(

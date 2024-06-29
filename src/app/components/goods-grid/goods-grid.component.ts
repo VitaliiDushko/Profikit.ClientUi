@@ -4,6 +4,7 @@ import {
   HostListener,
   OnInit,
   computed,
+  effect,
   inject,
   signal,
 } from '@angular/core';
@@ -32,6 +33,7 @@ import { ModalConfirm } from '../modal-confirm/modal-confirm.component';
 import { ModalConfirmModel } from '../modal-confirm/modal-confirm.model';
 import { GoodsBtnBarComponent } from '../goods-btn-bar/goods-btn-bar.component';
 import { SpinnerComponent } from '../spinner/spinner.component';
+import { UserStore } from '../../store/user.store';
 
 @Component({
   selector: 'goods-grid',
@@ -61,6 +63,7 @@ import { SpinnerComponent } from '../spinner/spinner.component';
 })
 export class GoodsGridComponent implements OnInit {
   private readonly appStateStore = inject(AppStateStore);
+  private readonly userStore = inject(UserStore);
   private readonly store = inject(GoodsStore);
   private readonly router = inject(Router);
   private readonly modalService = inject(ModalService);
@@ -77,7 +80,15 @@ export class GoodsGridComponent implements OnInit {
   productsTotalPages = this.appStateStore.productsTotalPages;
   productsItemsOnPage = this.appStateStore.productsItemsOnPage;
 
-  constructor() { }
+  constructor() {
+    this.store.emptyStore();
+    effect(() => {
+      if (this.userStore.selectedProfileId()) {
+        console.log('LOADING GOODS...');
+        this.store.load();
+      }
+    });
+  }
 
   filteredGoods = computed(() => {
     const searchValue = this.goodsFilter()?.toLowerCase() || '';
@@ -94,14 +105,15 @@ export class GoodsGridComponent implements OnInit {
         this.productsItemsOnPage() + itemsToSkip
       );
       console.log(
-        `ITEMS TO SKIP = ${itemsToSkip}, products on page ${this.productsItemsOnPage()} filtered product length = ${filteredGoods.length
+        `ITEMS TO SKIP = ${itemsToSkip}, products on page ${this.productsItemsOnPage()} filtered product length = ${
+          filteredGoods.length
         } ON PAGE = ${result.length}`
       );
       return result;
     }
   });
 
-  ngOnInit(): void { }
+  ngOnInit(): void {}
 
   onCardClick(good: Good) {
     if (this.isSelectMode()) {

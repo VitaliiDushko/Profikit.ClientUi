@@ -1,4 +1,4 @@
-import { Component, OnInit, computed, inject } from '@angular/core';
+import { Component, OnInit, ViewChild, computed, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { AuthService } from '../../auth/auth.service';
 import { KeycloakProfile } from 'keycloak-js';
@@ -7,7 +7,7 @@ import { RouterLink } from '@angular/router';
 import { DropdownComponent } from '../common/dropdown/dropdown.component';
 import { UserStore } from '../../store/user.store';
 import { ModalService } from '../modal/modal.service';
-import { ModalAddProfile } from '../modal-add-edit-profile/modal-add-edit-profile.component';
+import { ModalAddEditProfile } from '../modal-add-edit-profile/modal-add-edit-profile.component';
 import { ModalAddEditProfileModel } from '../modal-add-edit-profile/modal-add-edit-profile.model';
 import { ModalManageProfilesComponent } from '../modal-manage-profiles/modal-manage-profiles.component';
 import { ModalManageProfilesModel } from '../modal-manage-profiles/modal-manage-profiles.model';
@@ -31,6 +31,7 @@ export class SidebarComponent implements OnInit {
   private readonly modalService = inject(ModalService);
   private selectedProfileId = this.userStore.selectedProfileId;
   private profikitProfiles = this.userStore.profiles;
+  @ViewChild(DropdownComponent) dropdownComponent!: DropdownComponent;
   profilesToSelect = computed(() => {
     const profiles = this.profikitProfiles();
     if (profiles === undefined) {
@@ -67,7 +68,8 @@ export class SidebarComponent implements OnInit {
     }
   }
 
-  createProfile() {
+  manageProfiles() {
+    this.dropdownComponent.closeDropdown();
     this.modalService.open(
       ModalManageProfilesComponent,
       {
@@ -77,17 +79,6 @@ export class SidebarComponent implements OnInit {
       {} as ModalManageProfilesModel,
       (data: any) => {}
     );
-    // this.modalService.open(
-    //   ModalAddProfile,
-    //   {
-    //     noCloseOnBackgroundClick: false,
-    //     shortMode: true,
-    //   },
-    //   {
-    //     existingId: undefined,
-    //   } as ModalAddEditProfileModel,
-    //   (data: any) => {}
-    // );
   }
 
   toogleSidebar() {

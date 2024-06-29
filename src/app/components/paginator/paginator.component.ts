@@ -23,16 +23,17 @@ export class PaginatorComponent {
   constructor() {
     effect(
       () => {
-        if (this.products().length) {
-          const productTotalPages = Math.ceil(
-            this.products().length / this.itemsPerPage() || 12
-          );
-          this.appStateStore.updateProductPageState(
-            undefined,
-            productTotalPages,
-            this.itemsPerPage() || 12
-          );
-        }
+        const prods = this.products();
+        const numberOfProducts = prods?.length || 0;
+        const productTotalPages =
+          numberOfProducts > 0
+            ? Math.ceil(numberOfProducts / this.itemsPerPage() || 12)
+            : 1;
+        this.appStateStore.updateProductPageState(
+          numberOfProducts > 0 ? undefined : 1,
+          productTotalPages,
+          this.itemsPerPage() || 12
+        );
       },
       { allowSignalWrites: true }
     );

@@ -96,6 +96,40 @@ export const UserStore = signalStore(
         })
       )
     ),
+    updateProfile: rxMethod<{
+      id: string;
+      name: string;
+    }>(
+      pipe(
+        tap(() => patchState(store, { isLoading: true })),
+        switchMap((param) => {
+          return userService.updateProfile(param.id, param.name).pipe(
+            tapResponse({
+              next: (res) => {
+                patchState(store, (state) => {
+                  const profiles = structuredClone(state.profiles) || {};
+                  profiles[res.id] = res.name;
+                  return {
+                    ...state,
+                    isLoading: false,
+                    profiles,
+                  };
+                });
+              },
+              error: (err) => {
+                patchState(store, (state) => {
+                  return {
+                    ...state,
+                    isLoading: false,
+                  };
+                });
+                console.error(err);
+              },
+            })
+          );
+        })
+      )
+    ),
     selectProfie(profileId: string): void {
       patchState(store, (state) => ({
         ...state,

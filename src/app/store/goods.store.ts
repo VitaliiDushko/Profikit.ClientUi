@@ -7,6 +7,7 @@ import {
 } from '@ngrx/signals';
 import { tapResponse } from '@ngrx/operators';
 import {
+  removeAllEntities,
   removeEntities,
   setAllEntities,
   updateEntity,
@@ -38,8 +39,16 @@ export const GoodsStore = signalStore(
     load: rxMethod<void>(
       pipe(
         debounceTime(300),
-        distinctUntilChanged(),
-        tap(() => patchState(store, { isLoading: true })),
+        tap(() => {
+          patchState(store, removeAllEntities());
+          patchState(store, (state) => {
+            return {
+              isLoading: true,
+              selectedGoods: {},
+              selectedCounter: 0,
+            };
+          });
+        }),
         switchMap(() => {
           return productService.getProducts().pipe(
             tapResponse({
@@ -56,6 +65,16 @@ export const GoodsStore = signalStore(
         })
       )
     ),
+    emptyStore(): void {
+      patchState(store, removeAllEntities());
+      patchState(store, (state) => {
+        return {
+          isLoading: false,
+          selectedGoods: {},
+          selectedCounter: 0,
+        };
+      });
+    },
     removeSelectedProducts: rxMethod<void>(
       pipe(
         tap(() => patchState(store, { isLoading: true })),
@@ -163,6 +182,5 @@ export const GoodsStore = signalStore(
         };
       });
     },
-  })),
-  withHooks({ onInit: (store) => store.load() })
+  }))
 );

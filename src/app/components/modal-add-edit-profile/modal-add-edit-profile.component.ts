@@ -26,7 +26,7 @@ import { ModalAssignProductsToCatBrandModel } from '../modal-assigning-products-
   templateUrl: './modal-add-edit-profile.component.html',
   styleUrls: ['./modal-add-edit-profile.component.scss'],
 })
-export class ModalAddProfile
+export class ModalAddEditProfile
   implements IModal<ModalAddEditProfileModel, boolean>
 {
   private readonly userStore = inject(UserStore);
@@ -44,6 +44,7 @@ export class ModalAddProfile
 
   setData(data: ModalAddEditProfileModel): void {
     this.existingId = data.existingId;
+    this.selectedName = data.existingName || '';
   }
 
   getData(): boolean {
@@ -56,10 +57,17 @@ export class ModalAddProfile
 
   addOrEditProfile() {
     console.log('Add or Edit Profile');
-    this.userStore.createProfile({
-      name: this.selectedName,
-      scanFrequencyHours: [1, 2, 3],
-    });
+    if (this.existingId) {
+      this.userStore.updateProfile({
+        id: this.existingId,
+        name: this.selectedName,
+      });
+    } else {
+      this.userStore.createProfile({
+        name: this.selectedName,
+        scanFrequencyHours: [1, 2, 3],
+      });
+    }
     setTimeout(() => {
       this.modalService.close();
     });
