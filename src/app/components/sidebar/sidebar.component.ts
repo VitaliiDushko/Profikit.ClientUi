@@ -37,7 +37,10 @@ export class SidebarComponent implements OnInit {
     if (profiles === undefined) {
       return [];
     }
-    return Object.entries(profiles).map(([id, value]) => ({ id, value }));
+    return Object.entries(profiles).map(([id, value]) => ({
+      id,
+      value: value.name,
+    }));
   });
   selectedProfile = computed(() => {
     const profiles = this.profikitProfiles();
@@ -47,7 +50,7 @@ export class SidebarComponent implements OnInit {
     }
     return {
       id: selectedProfileId as string,
-      value: profiles[selectedProfileId as string],
+      value: profiles[selectedProfileId as string].name,
     };
   });
   private userProfile: KeycloakProfile | null = null;

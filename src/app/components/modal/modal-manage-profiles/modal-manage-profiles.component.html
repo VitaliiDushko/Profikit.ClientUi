@@ -9,7 +9,7 @@
              [ngStyle]="{'margin-top': i === 0 ? '15px' : '0'}"
              style="width: calc(100% - 30px); height: 40px; flex-shrink: 0; display: flex; justify-content: start;">
           <div class="selected-product-container">
-            {{pr.value}}
+            {{pr.name}}
           </div>
           <img class="minus-icon"
                (click)="editProfile(pr)"

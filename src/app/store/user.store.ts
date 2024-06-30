@@ -16,8 +16,12 @@ import { ProfikitUserService } from '../services/profikit-user.service';
 import { KeycloakProfile } from 'keycloak-js';
 import { ProfikitTariff } from '../models/tariff.model';
 
+export interface UserStoreProfiles {
+  [id: string]: { name: string; scanFrequencyHours: Array<number> };
+}
+
 export type ProfikitUser = {
-  profiles: { [id: string]: string } | undefined;
+  profiles: UserStoreProfiles | undefined;
   tariff: ProfikitTariff | undefined;
   selectedProfileId: string | undefined;
   keycloakProfile: KeycloakProfile | undefined;
@@ -45,9 +49,12 @@ export const UserStore = signalStore(
             tapResponse({
               next: (profiles) => {
                 const profilesObj = profiles.reduce((acc, current) => {
-                  acc[current.id] = current.name;
+                  acc[current.id] = {
+                    name: current.name,
+                    scanFrequencyHours: current.scanFrequencyHours,
+                  };
                   return acc;
-                }, {} as { [id: string]: string });
+                }, {} as UserStoreProfiles);
                 patchState(store, {
                   profiles: profilesObj,
                   selectedProfileId: Object.keys(profilesObj)[0],
@@ -95,7 +102,10 @@ export const UserStore = signalStore(
                 next: (res) => {
                   patchState(store, (state) => {
                     const profiles = structuredClone(state.profiles) || {};
-                    profiles[res.id] = res.name;
+                    profiles[res.id] = {
+                      name: res.name,
+                      scanFrequencyHours: res.scanFrequencyHours,
+                    };
                     return {
                       ...state,
                       isLoading: false,
@@ -121,34 +131,40 @@ export const UserStore = signalStore(
     updateProfile: rxMethod<{
       id: string;
       name: string;
+      scanFrequencyHours?: number[];
     }>(
       pipe(
         tap(() => patchState(store, { isLoading: true })),
         switchMap((param) => {
-          return userService.updateProfile(param.id, param.name).pipe(
-            tapResponse({
-              next: (res) => {
-                patchState(store, (state) => {
-                  const profiles = structuredClone(state.profiles) || {};
-                  profiles[res.id] = res.name;
-                  return {
-                    ...state,
-                    isLoading: false,
-                    profiles,
-                  };
-                });
-              },
-              error: (err) => {
-                patchState(store, (state) => {
-                  return {
-                    ...state,
-                    isLoading: false,
-                  };
-                });
-                console.error(err);
-              },
-            })
-          );
+          return userService
+            .updateProfile(param.id, param.name, param.scanFrequencyHours)
+            .pipe(
+              tapResponse({
+                next: (res) => {
+                  patchState(store, (state) => {
+                    const profiles = structuredClone(state.profiles) || {};
+                    profiles[res.id] = {
+                      name: res.name,
+                      scanFrequencyHours: res.scanFrequencyHours,
+                    };
+                    return {
+                      ...state,
+                      isLoading: false,
+                      profiles,
+                    };
+                  });
+                },
+                error: (err) => {
+                  patchState(store, (state) => {
+                    return {
+                      ...state,
+                      isLoading: false,
+                    };
+                  });
+                  console.error(err);
+                },
+              })
+            );
         })
       )
     ),

@@ -51,11 +51,16 @@ export class ProfikitUserService {
       );
   }
 
-  updateProfile(id: string, name: string): Observable<ProfikitProfile> {
+  updateProfile(
+    id: string,
+    name: string,
+    scanFrequencyHours?: number[]
+  ): Observable<ProfikitProfile> {
     return this.http
       .put<ProfikitProfile>(this.urls.createUserProfile, {
         id,
         name,
+        scanFrequencyHours,
       })
       .pipe(
         map((res) => {

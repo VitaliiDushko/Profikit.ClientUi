@@ -29,7 +29,11 @@ export class ModalManageProfilesComponent
     if (profiles === undefined) {
       return [];
     }
-    return Object.entries(profiles).map(([id, value]) => ({ id, value }));
+    return Object.entries(profiles).map(([id, value]) => ({
+      id,
+      name: value.name,
+      scanFrequencyHours: value.scanFrequencyHours,
+    }));
   });
   get title(): string {
     return 'MANAGE PROFILES';
@@ -43,7 +47,11 @@ export class ModalManageProfilesComponent
     return true;
   }
 
-  editProfile({ id, value }: { id: string; value: string }) {
+  editProfile(profile: {
+    id: string;
+    name: string;
+    scanFrequencyHours: number[];
+  }) {
     setTimeout(() => {
       this.modalService.open(
         ModalAddEditProfile,
@@ -52,8 +60,9 @@ export class ModalManageProfilesComponent
           middleMode: true,
         },
         {
-          existingId: id,
-          existingName: value,
+          existingId: profile.id,
+          existingName: profile.name,
+          scanFrequencyHours: profile.scanFrequencyHours,
         } as ModalAddEditProfileModel,
         (data: any) => {}
       );

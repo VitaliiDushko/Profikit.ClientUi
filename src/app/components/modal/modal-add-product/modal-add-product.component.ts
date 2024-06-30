@@ -61,12 +61,11 @@ export class ModalAddProductComponent
 
   parseLinks() {
     this.links = this.rawLinks.split('\n');
-    var ddd = this.userStore.profiles();
     this.linksService
       .addLinks({
         manualLinks: this.links,
         file: this.selectedFile,
-        profileId: Object.keys(this.userStore.profiles()!)[0],
+        profileId: this.userStore.selectedProfileId()!,
       })
       .subscribe({
         next: (res) => {
@@ -91,7 +90,7 @@ export class ModalAddProductComponent
   scrapeAndParseLink() {
     this.linksService
       .scrapeAndParseLink({
-        ProfileId: Object.keys(this.userStore.profiles()!)[0],
+        ProfileId: this.userStore.selectedProfileId()!,
         Url: this.urlToScrape,
       })
       .subscribe({

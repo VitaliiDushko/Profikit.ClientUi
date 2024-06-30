@@ -43,7 +43,7 @@ export class ModalAddCompLinksComponent
     this.linksService
       .addCompetitorLinks({
         links: this.links,
-        profileId: Object.keys(this.userStore.profiles()!)[0],
+        profileId: this.userStore.selectedProfileId()!,
         productId: this.productId,
       })
       .subscribe({

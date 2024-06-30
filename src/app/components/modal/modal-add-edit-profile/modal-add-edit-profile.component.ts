@@ -69,7 +69,7 @@ export class ModalAddEditProfile
         if (this.dataIsSet && !this.existingId) {
           const scanFrequencyRate = this.tariff()?.scanFrequencyRate;
           if (scanFrequencyRate !== undefined) {
-            this.selectHours(scanFrequencyRate);
+            this.selectHoursEvenly(scanFrequencyRate);
           }
         }
       },
@@ -81,6 +81,9 @@ export class ModalAddEditProfile
     this.existingId = data.existingId;
     this.selectedName = data.existingName || '';
     this.dataIsSet = true;
+    if (data.existingId && data.scanFrequencyHours?.length) {
+      this.selectConcreteHours(data.scanFrequencyHours);
+    }
   }
 
   getData(): boolean {
@@ -97,6 +100,9 @@ export class ModalAddEditProfile
       this.userStore.updateProfile({
         id: this.existingId,
         name: this.selectedName,
+        scanFrequencyHours: this.hours
+          .filter((h) => h.selected)
+          .map((h) => h.value),
       });
     } else {
       this.userStore.createProfile({
@@ -144,7 +150,17 @@ export class ModalAddEditProfile
     });
   }
 
-  private selectHours(totalSelections: number) {
+  private selectConcreteHours(scanFrequencyHours: number[]) {
+    scanFrequencyHours.forEach((hour) => {
+      this.hours[hour].selected = true;
+    });
+    this.scanNumbers.set(this.hours.filter((h) => h.selected).length);
+    if (this.scanNumbers() === this.tariff()?.scanFrequencyRate) {
+      this.disableHours();
+    }
+  }
+
+  private selectHoursEvenly(totalSelections: number) {
     debugger;
     if (totalSelections >= 24) {
       this.hours.forEach((h) => {
