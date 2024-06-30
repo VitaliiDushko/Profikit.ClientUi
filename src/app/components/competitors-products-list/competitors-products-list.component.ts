@@ -17,8 +17,8 @@ import { dumbParent } from '../../shared/animation.function';
 import { CompetitorsProductsStore } from '../../store/competitors-products.store';
 import { PageInfoService } from '../../services/page-info.service';
 import { ModalService } from '../modal/modal.service';
-import { ModalAddCompLinksComponent } from '../modal-add-comp-links/modal-add-comp-links.component';
-import { ModalAddCompLinksModel } from '../modal-add-comp-links/modal-add-comp-links.model';
+import { ModalAddCompLinksComponent } from '../modal/modal-add-comp-links/modal-add-comp-links.component';
+import { ModalAddCompLinksModel } from '../modal/modal-add-comp-links/modal-add-comp-links.model';
 import { AppStateStore } from '../../store/app-state.store';
 import {
   animate,
@@ -72,7 +72,6 @@ export class CompetitorsProductsListComponent {
 
   constructor(private cdr: ChangeDetectorRef) {
     effect(() => {
-      debugger;
       const productId = this.id();
       if (productId && this.userStore.selectedProfileId()) {
         this.store.load(productId);

@@ -7,6 +7,7 @@ import { ProfikitUrls } from '../models/profikit-urls.model';
 import { mapCompetitorsProducts, mapGoods } from './mapper.functions';
 import { CompetitorsProduct } from '../models/competitors-product.model';
 import { ProfikitProfile } from '../models/profile.model';
+import { ProfikitTariff } from '../models/tariff.model';
 
 @Injectable({
   providedIn: 'root',
@@ -20,6 +21,14 @@ export class ProfikitUserService {
 
   getProfiles(): Observable<ProfikitProfile[]> {
     return this.http.get<ProfikitProfile[]>(this.urls.getUserProfiles).pipe(
+      map((res) => {
+        return res;
+      })
+    );
+  }
+
+  getTariff(): Observable<ProfikitTariff> {
+    return this.http.get<ProfikitTariff>(this.urls.getUserTariff).pipe(
       map((res) => {
         return res;
       })

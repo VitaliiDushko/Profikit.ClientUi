@@ -7,15 +7,14 @@ import {
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { LinksService } from '../../services/links.service';
-import { ModalService } from '../modal/modal.service';
-import { UserStore } from '../../store/user.store';
-import { IModal } from '../modal/modal-data.interface';
+import { ModalService } from '../modal.service';
+import { UserStore } from '../../../store/user.store';
+import { IModal } from '../modal-data.interface';
 import { ModalAddCategoryOrBrandModel } from './modal-add-edit-category.model';
 import { RouterLink } from '@angular/router';
-import { ColorPickerComponent } from '../common/color-picker/color-picker.component';
-import { CategoryStore } from '../../store/categories.store';
-import { BrandsStore } from '../../store/brands.store';
+import { ColorPickerComponent } from '../../common/color-picker/color-picker.component';
+import { CategoryStore } from '../../../store/categories.store';
+import { BrandsStore } from '../../../store/brands.store';
 import { ModalAssignProductsToCatBrandComponent } from '../modal-assigning-products-to-cat-brand/modal-assigning-products-to-cat-brand.component';
 import { ModalAssignProductsToCatBrandModel } from '../modal-assigning-products-to-cat-brand/modal-assigning-products-to-cat-brand.model';
 

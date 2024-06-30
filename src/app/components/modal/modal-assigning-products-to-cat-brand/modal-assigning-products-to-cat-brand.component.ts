@@ -7,15 +7,10 @@ import {
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { LinksService } from '../../services/links.service';
-import { ModalService } from '../modal/modal.service';
-import { UserStore } from '../../store/user.store';
-import { IModal } from '../modal/modal-data.interface';
+import { ModalService } from '../modal.service';
+import { IModal } from '../modal-data.interface';
 import { ModalAssignProductsToCatBrandModel } from './modal-assigning-products-to-cat-brand.model';
 import { RouterLink } from '@angular/router';
-import { ColorPickerComponent } from '../common/color-picker/color-picker.component';
-import { CategoryStore } from '../../store/categories.store';
-import { BrandsStore } from '../../store/brands.store';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import {
   BehaviorSubject,
@@ -25,10 +20,10 @@ import {
   map,
   switchMap,
 } from 'rxjs';
-import { ProductsService } from '../../services/products.service';
-import { ReducedProduct } from '../../models/reduced-product.model';
-import { BrandsService } from '../../services/brands.service';
-import { CategoriesService } from '../../services/categories.service';
+import { ProductsService } from '../../../services/products.service';
+import { ReducedProduct } from '../../../models/reduced-product.model';
+import { BrandsService } from '../../../services/brands.service';
+import { CategoriesService } from '../../../services/categories.service';
 
 @Component({
   selector: 'modal-assign-products-to-cat-brand',

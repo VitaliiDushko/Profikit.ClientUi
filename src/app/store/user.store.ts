@@ -14,9 +14,11 @@ import { rxMethod } from '@ngrx/signals/rxjs-interop';
 import { debounceTime, distinctUntilChanged, pipe, switchMap, tap } from 'rxjs';
 import { ProfikitUserService } from '../services/profikit-user.service';
 import { KeycloakProfile } from 'keycloak-js';
+import { ProfikitTariff } from '../models/tariff.model';
 
 export type ProfikitUser = {
   profiles: { [id: string]: string } | undefined;
+  tariff: ProfikitTariff | undefined;
   selectedProfileId: string | undefined;
   keycloakProfile: KeycloakProfile | undefined;
   isLoading: boolean;
@@ -24,6 +26,7 @@ export type ProfikitUser = {
 
 const initialState: ProfikitUser = {
   profiles: undefined,
+  tariff: undefined,
   selectedProfileId: undefined,
   keycloakProfile: undefined,
   isLoading: false,
@@ -36,7 +39,6 @@ export const UserStore = signalStore(
     loadProfiles: rxMethod<void>(
       pipe(
         debounceTime(300),
-        distinctUntilChanged(),
         tap(() => patchState(store, { isLoading: true })),
         switchMap(() => {
           return userService.getProfiles().pipe(
@@ -49,7 +51,27 @@ export const UserStore = signalStore(
                 patchState(store, {
                   profiles: profilesObj,
                   selectedProfileId: Object.keys(profilesObj)[0],
-                  isLoading: true,
+                  isLoading: false,
+                });
+              },
+              error: console.error,
+              finalize: () => patchState(store, { isLoading: false }),
+            })
+          );
+        })
+      )
+    ),
+    loadTariff: rxMethod<void>(
+      pipe(
+        debounceTime(300),
+        tap(() => patchState(store, { isLoading: true })),
+        switchMap(() => {
+          return userService.getTariff().pipe(
+            tapResponse({
+              next: (tariff) => {
+                patchState(store, {
+                  tariff,
+                  isLoading: false,
                 });
               },
               error: console.error,
@@ -143,5 +165,10 @@ export const UserStore = signalStore(
       }));
     },
   })),
-  withHooks({ onInit: (store) => store.loadProfiles() })
+  withHooks({
+    onInit: (store) => {
+      store.loadProfiles();
+      store.loadTariff();
+    },
+  })
 );

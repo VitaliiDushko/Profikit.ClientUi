@@ -1,0 +1,46 @@
+<div class="modal-container">
+  <div class="title">
+    <h2>{{title}}</h2>
+  </div>
+  <div class="content">
+    <div class="name-wrapper">
+      <div class="label">Name of Profile:&nbsp;</div>
+      <input class="profile-name"
+             [(ngModel)]="selectedName" />
+    </div>
+    <div>
+      <div style="margin-top: 20px; margin-bottom: 10px;">
+        <div>Select hours when scan will start every day:</div>
+        <div style="font-size: 16px; color: gray;">Selected scans per day is <span
+                style="font-size: 18px; color: #343434;">{{scanNumbers()}}</span>. Maximum is
+          <span style="font-size: 18px; color: #343434;">{{tariff()?.scanFrequencyRate}}</span>. You can
+          <a style="color: gold; cursor: pointer;">upgrade</a> your
+          tariff.
+        </div>
+      </div>
+      <div class="hours-container">
+        <div class="hour-item"
+             (click)="selectUnselectHour(hour)"
+             [class.selected]="hour.selected"
+             [class.disabled]="hour.disabled"
+             *ngFor="let hour of hours; let i = index">{{hour.displayValue}}</div>
+      </div>
+    </div>
+  </div>
+  <div class="btns-wrapper">
+    <a role="button"
+       class="btn"
+       (click)="close()">
+      <div>
+        Cancel
+      </div>
+    </a>
+    <a role="button"
+       class="btn assign-products"
+       (click)="addOrEditProfile()">
+      <div>
+        {{btnText}}
+      </div>
+    </a>
+  </div>
+</div>

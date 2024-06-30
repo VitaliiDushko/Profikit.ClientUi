@@ -7,10 +7,10 @@ import { RouterLink } from '@angular/router';
 import { DropdownComponent } from '../common/dropdown/dropdown.component';
 import { UserStore } from '../../store/user.store';
 import { ModalService } from '../modal/modal.service';
-import { ModalAddEditProfile } from '../modal-add-edit-profile/modal-add-edit-profile.component';
-import { ModalAddEditProfileModel } from '../modal-add-edit-profile/modal-add-edit-profile.model';
-import { ModalManageProfilesComponent } from '../modal-manage-profiles/modal-manage-profiles.component';
-import { ModalManageProfilesModel } from '../modal-manage-profiles/modal-manage-profiles.model';
+import { ModalAddEditProfile } from '../modal/modal-add-edit-profile/modal-add-edit-profile.component';
+import { ModalAddEditProfileModel } from '../modal/modal-add-edit-profile/modal-add-edit-profile.model';
+import { ModalManageProfilesComponent } from '../modal/modal-manage-profiles/modal-manage-profiles.component';
+import { ModalManageProfilesModel } from '../modal/modal-manage-profiles/modal-manage-profiles.model';
 
 @Component({
   selector: 'sidebar',

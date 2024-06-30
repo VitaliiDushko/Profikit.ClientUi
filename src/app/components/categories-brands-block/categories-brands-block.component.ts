@@ -16,8 +16,8 @@ import { CategoriesBrandsItemComponent } from '../categories-brands-item/categor
 import { CategoriesBrandsItem } from '../categories-brands-item/categories-brands-Item.model';
 import { CommonModule } from '@angular/common';
 import { ModalService } from '../modal/modal.service';
-import { ModalAddCategoryOrBrandModel } from '../modal-add-edit-category/modal-add-edit-category.model';
-import { ModalAddCategory } from '../modal-add-edit-category/modal-add-edit-category.component';
+import { ModalAddCategoryOrBrandModel } from '../modal/modal-add-edit-category/modal-add-edit-category.model';
+import { ModalAddCategory } from '../modal/modal-add-edit-category/modal-add-edit-category.component';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { Subscription, debounceTime, distinctUntilChanged } from 'rxjs';
 import { FormsModule } from '@angular/forms';

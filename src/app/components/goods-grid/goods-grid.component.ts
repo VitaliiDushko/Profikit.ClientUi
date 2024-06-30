@@ -9,10 +9,8 @@ import {
   signal,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { GoodCardComponent } from '../good-card/good-card.component';
 import { Good } from '../../models/good.model';
-import { ProductsService } from '../../services/products.service';
 import { Router } from '@angular/router';
 import { GoodsStore } from '../../store/goods.store';
 import { GoodRowComponent } from '../good-row/good-row.component';
@@ -24,13 +22,8 @@ import {
   trigger,
 } from '@angular/animations';
 import { FormsModule } from '@angular/forms';
-import { debounceTime, distinctUntilChanged, map, tap } from 'rxjs';
 import { ModalService } from '../modal/modal.service';
-import { ModalAddProductComponent } from '../modal-add-product/modal-add-product.component';
 import { AppStateStore } from '../../store/app-state.store';
-import { ModalAddProductModel } from '../modal-add-product/modal-add-product.model';
-import { ModalConfirm } from '../modal-confirm/modal-confirm.component';
-import { ModalConfirmModel } from '../modal-confirm/modal-confirm.model';
 import { GoodsBtnBarComponent } from '../goods-btn-bar/goods-btn-bar.component';
 import { SpinnerComponent } from '../spinner/spinner.component';
 import { UserStore } from '../../store/user.store';

@@ -1,10 +1,10 @@
 import { Component, ElementRef, ViewChild, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { LinksService } from '../../services/links.service';
-import { ModalService } from '../modal/modal.service';
-import { UserStore } from '../../store/user.store';
-import { IModal } from '../modal/modal-data.interface';
+import { LinksService } from '../../../services/links.service';
+import { ModalService } from '../modal.service';
+import { UserStore } from '../../../store/user.store';
+import { IModal } from '../modal-data.interface';
 import { ModalAddProductModel } from './modal-add-product.model';
 import { RouterLink } from '@angular/router';
 

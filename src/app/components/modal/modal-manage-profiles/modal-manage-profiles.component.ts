@@ -1,12 +1,12 @@
 import { Component, computed, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { ModalService } from '../modal/modal.service';
-import { IModal } from '../modal/modal-data.interface';
+import { ModalService } from '../modal.service';
+import { IModal } from '../modal-data.interface';
 import { ModalManageProfilesModel } from './modal-manage-profiles.model';
 import { RouterLink } from '@angular/router';
-import { ReducedProduct } from '../../models/reduced-product.model';
-import { UserStore } from '../../store/user.store';
+import { ReducedProduct } from '../../../models/reduced-product.model';
+import { UserStore } from '../../../store/user.store';
 import { ModalAddEditProfileModel } from '../modal-add-edit-profile/modal-add-edit-profile.model';
 import { ModalAddEditProfile } from '../modal-add-edit-profile/modal-add-edit-profile.component';
 
@@ -23,6 +23,7 @@ export class ModalManageProfilesComponent
   private readonly userStore = inject(UserStore);
   private readonly modalService = inject(ModalService);
   private profiles = this.userStore.profiles;
+
   profileObjects = computed(() => {
     const profiles = this.profiles();
     if (profiles === undefined) {
@@ -48,7 +49,7 @@ export class ModalManageProfilesComponent
         ModalAddEditProfile,
         {
           noCloseOnBackgroundClick: false,
-          shortMode: true,
+          middleMode: true,
         },
         {
           existingId: id,
@@ -66,7 +67,7 @@ export class ModalManageProfilesComponent
         ModalAddEditProfile,
         {
           noCloseOnBackgroundClick: false,
-          shortMode: true,
+          middleMode: true,
         },
         {
           existingId: undefined,

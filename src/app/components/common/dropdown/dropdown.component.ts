@@ -51,7 +51,6 @@ export class DropdownComponent implements OnInit {
   }
 
   closeDropdown() {
-    debugger;
     this.isOpen = false;
   }
 }

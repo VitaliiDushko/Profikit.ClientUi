@@ -25,6 +25,7 @@ export class AuthInterceptorService implements HttpInterceptor {
   private profileId = this.userStore.selectedProfileId;
   private readonly urlsThatDontNeedProfileId = [
     environment.urls.getUserProfiles,
+    environment.urls.getUserTariff,
   ];
   constructor() {}
 
