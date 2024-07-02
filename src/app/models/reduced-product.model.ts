@@ -3,4 +3,5 @@ export interface ReducedProduct {
   name: string;
   image?: string;
   selected?: boolean;
+  assigned?: boolean;
 }

@@ -1,6 +1,7 @@
 import {
   Component,
   ElementRef,
+  OnInit,
   ViewChild,
   inject,
   signal,
@@ -17,6 +18,7 @@ import {
   combineLatest,
   debounceTime,
   distinctUntilChanged,
+  forkJoin,
   map,
   switchMap,
 } from 'rxjs';
@@ -46,6 +48,7 @@ export class ModalAssignProductsToCatBrandComponent
       : `ASSIGNING PRODUCTS TO BRAND`;
   }
   isForCategory = true;
+  isForNewBrandOrCategory = false;
   confirmed = false;
   searchSig = signal<string>('');
   selectedProductsChanged = new BehaviorSubject<boolean>(false);
@@ -59,6 +62,8 @@ export class ModalAssignProductsToCatBrandComponent
             search,
             this.maxItemsToFetch,
             0,
+            undefined,
+            undefined,
             this.isForCategory,
             !this.isForCategory
           )
@@ -74,6 +79,7 @@ export class ModalAssignProductsToCatBrandComponent
     )
   );
   selectedProducts: ReducedProduct[] = [];
+  productsToUnassign: ReducedProduct[] = [];
 
   constructor(
     private modalService: ModalService,
@@ -85,6 +91,33 @@ export class ModalAssignProductsToCatBrandComponent
     this.isForCategory = data.isForCategory;
     this.categoryIdOrBrandId = data.categoryIdOrBrandId;
     this.name = data.name;
+    this.isForNewBrandOrCategory = data.isForNewBrandOrCategory;
+    if (!this.isForNewBrandOrCategory) {
+      this.getAssignedProducts();
+    }
+  }
+
+  getAssignedProducts(): void {
+    this.isLoading = true;
+    this.productsService
+      .getReducedProducts(
+        undefined,
+        undefined,
+        0,
+        this.isForCategory ? this.categoryIdOrBrandId : undefined,
+        this.isForCategory ? undefined : this.categoryIdOrBrandId
+      )
+      .subscribe({
+        next: (products) => {
+          products.forEach((p) => (p.assigned = true));
+          this.selectedProducts = products;
+          this.isLoading = false;
+        },
+        error: (err) => {
+          console.error(err);
+          this.isLoading = false;
+        },
+      });
   }
 
   getData(): boolean {
@@ -99,6 +132,9 @@ export class ModalAssignProductsToCatBrandComponent
 
   removeProductFromCategory(product: ReducedProduct): void {
     product.selected = false;
+    if (product.assigned) {
+      this.productsToUnassign.push(product);
+    }
     this.selectedProducts = this.selectedProducts.filter(
       (p) => p.id !== product.id
     );
@@ -106,29 +142,53 @@ export class ModalAssignProductsToCatBrandComponent
   }
 
   saveChanges(): void {
-    if (this.selectedProducts.length > 0) {
-      this.isLoading = true;
-      if (this.isForCategory) {
-        this.categoriesService
-          .assignProductsToCategory(
-            this.categoryIdOrBrandId,
-            this.selectedProducts.map((p) => p.id)
-          )
-          .subscribe((res) => {
-            this.isLoading = !res;
-            this.modalService.close();
-          });
-      } else {
-        this.brandsService
-          .assignProductsToBrand(
-            this.categoryIdOrBrandId,
-            this.selectedProducts.map((p) => p.id)
-          )
-          .subscribe((res) => {
-            this.isLoading = !res;
-            this.modalService.close();
-          });
-      }
+    this.isLoading = true;
+    const unassignedProductIds = this.selectedProducts
+      .filter((p) => !p.assigned)
+      .map((p) => p.id);
+    const requests = [];
+    if (unassignedProductIds.length > 0 && this.isForCategory) {
+      requests.push(
+        this.categoriesService.assignProductsToCategory(
+          this.categoryIdOrBrandId,
+          unassignedProductIds
+        )
+      );
+    } else if (unassignedProductIds.length > 0 && !this.isForCategory) {
+      requests.push(
+        this.brandsService.assignProductsToBrand(
+          this.categoryIdOrBrandId,
+          unassignedProductIds
+        )
+      );
+    }
+    if (this.productsToUnassign.length > 0 && this.isForCategory) {
+      requests.push(
+        this.categoriesService.assignProductsToCategory(
+          null,
+          this.productsToUnassign.map((p) => p.id)
+        )
+      );
+    } else if (this.productsToUnassign.length > 0 && !this.isForCategory) {
+      requests.push(
+        this.brandsService.assignProductsToBrand(
+          null,
+          this.productsToUnassign.map((p) => p.id)
+        )
+      );
+    }
+    if (requests.length > 0) {
+      forkJoin(requests).subscribe({
+        next: () => {
+          this.modalService.close();
+        },
+        error: (err) => {
+          console.error(err);
+          this.modalService.close();
+        },
+      });
+    } else {
+      this.modalService.close();
     }
   }
 }

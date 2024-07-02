@@ -59,7 +59,7 @@ export class BrandsService {
   }
 
   assignProductsToBrand(
-    brandId: string,
+    brandId: string | null,
     productIds: string[]
   ): Observable<boolean> {
     return this.http

@@ -87,7 +87,11 @@ export class ModalAddCategory
     effect(() => {
       const lastAddedId = this.lastAddedCategoryId();
       const isLoading = this.isCategoriesLoading();
-      if (this.openAssigningModalRequested && !isLoading && lastAddedId) {
+      if (
+        this.openAssigningModalRequested &&
+        !isLoading &&
+        (this.existingId || lastAddedId)
+      ) {
         setTimeout(() => {
           this.modalService.open(
             ModalAssignProductsToCatBrandComponent,
@@ -97,7 +101,8 @@ export class ModalAddCategory
             {
               isForCategory: this.isForCategory,
               name: this.selectedName,
-              categoryIdOrBrandId: lastAddedId,
+              isForNewBrandOrCategory: !this.existingId,
+              categoryIdOrBrandId: this.existingId || lastAddedId,
             } as ModalAssignProductsToCatBrandModel,
             (data: any) => {}
           );
@@ -108,7 +113,11 @@ export class ModalAddCategory
     effect(() => {
       const lastAddedId = this.lastAddedBrandId();
       const isLoading = this.isBrandsLoading();
-      if (this.openAssigningModalRequested && !isLoading && lastAddedId) {
+      if (
+        this.openAssigningModalRequested &&
+        !isLoading &&
+        (this.existingId || lastAddedId)
+      ) {
         setTimeout(() => {
           this.modalService.open(
             ModalAssignProductsToCatBrandComponent,
@@ -118,7 +127,8 @@ export class ModalAddCategory
             {
               isForCategory: this.isForCategory,
               name: this.selectedName,
-              categoryIdOrBrandId: lastAddedId,
+              isForNewBrandOrCategory: !this.existingId,
+              categoryIdOrBrandId: this.existingId || lastAddedId,
             } as ModalAssignProductsToCatBrandModel,
             (data: any) => {}
           );

@@ -21,8 +21,10 @@ export class ProductsService {
 
   getReducedProducts(
     filter: string | undefined = undefined,
-    take: number | undefined,
-    skip: number | undefined,
+    take: number | undefined = undefined,
+    skip: number | undefined = undefined,
+    categoryId: string | undefined = undefined,
+    brandId: string | undefined = undefined,
     onlyWithoutCategory: boolean = false,
     onlyWithoutBrand: boolean = false
   ): Observable<ReducedProduct[]> {
@@ -35,6 +37,12 @@ export class ProductsService {
     }
     if (skip !== undefined) {
       params += `&skip=${skip}`;
+    }
+    if (categoryId) {
+      params += `&categoryId=${categoryId}`;
+    }
+    if (brandId) {
+      params += `&brandId=${brandId}`;
     }
     return this.http.get(`${this.urls.getReducedProducts}${params}`).pipe(
       map((res) => {

@@ -59,7 +59,7 @@ export class CategoriesService {
   }
 
   assignProductsToCategory(
-    categoryId: string,
+    categoryId: string | null,
     productIds: string[]
   ): Observable<boolean> {
     return this.http
