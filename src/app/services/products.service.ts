@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { Observable, map } from 'rxjs';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { Observable, catchError, map, throwError } from 'rxjs';
 import { Good } from '../models/good.model';
 import { ConfigService } from './config.service';
 import { ProfikitUrls } from '../models/profikit-urls.model';
@@ -79,6 +79,17 @@ export class ProductsService {
     return this.http
       .get(`${this.urls.getCompetitorsProductsList}/${productId}`)
       .pipe(
+        catchError((error: HttpErrorResponse) => {
+          if (error.status === 404) {
+            console.error('404 Not Found', error.message);
+            return throwError(() => new Error('404 Not Found'));
+          } else if (error.status === 500) {
+            console.error('500 Internal Server Error', error.message);
+            return throwError(() => new Error('500 Internal Server Error'));
+          } else {
+            return throwError(() => new Error('Something went wrong'));
+          }
+        }),
         map((res) => {
           return mapCompetitorsProducts(res);
         })

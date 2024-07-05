@@ -24,7 +24,7 @@ export class SidebarComponent implements OnInit {
    *
    */
   onProfileSelected(profileSelected: { id: string; value: string }) {
-    this.userStore.selectProfie(profileSelected.id);
+    this.userStore.selectProfile(profileSelected.id);
   }
   private readonly store = inject(AppStateStore);
   private readonly userStore = inject(UserStore);

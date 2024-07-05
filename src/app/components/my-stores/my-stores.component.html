@@ -1,3 +1,51 @@
-<p>
-  my-stores works!
-</p>
+<div class="block">
+  <div class="panel">
+    <div class="search">
+      <img class="search-box-icon"
+           src="assets/icons/lens.svg"
+           alt="icon">
+      <input type="text"
+             placeholder="Search"
+             [ngModel]="searchSig()"
+             (ngModelChange)="searchSig.set($event)"
+             class="search-box" />
+    </div>
+    <div class="manage-button-wrapper">
+      <a role="button"
+         (click)="openManageStoresModal()"
+         class="manage-button">
+        <div class="manage-button-text">Manage stores</div>
+      </a>
+    </div>
+  </div>
+  <div class="table-container">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Competitor</th>
+          <th>Higher price</th>
+          <th>Lower price</th>
+          <th>Last check</th>
+          <th>Alerts</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of competitors">
+          <td><a [href]="item.link"
+               target="_blank">{{ item.name }}</a></td>
+          <td>{{ item.higherPrice }} <span
+                  [class]="item.higherPrice > previousHigherPrice ? 'arrow-up' : 'arrow-down'"></span></td>
+          <td>{{ item.lowerPrice }} <span
+                  [class]="item.lowerPrice < previousLowerPrice ? 'arrow-down' : 'arrow-up'"></span></td>
+          <td>{{ item.lastCheck | date:'dd.MM.yy | HH:mm' }}</td>
+          <td><i [class]="item.alerts ? 'alert-icon' : ''"></i></td>
+          <td><i class="actions-icon"></i></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<context-menu #contextMenu
+              [menuItems]="menuItems"
+              (onClose)="onCloseContextMenu()"></context-menu>

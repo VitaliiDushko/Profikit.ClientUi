@@ -36,6 +36,8 @@ const initialState: ProfikitUser = {
   isLoading: false,
 };
 
+export const ProfikitSelectedProfile = 'ProfikitSelectedProfile';
+
 export const UserStore = signalStore(
   { providedIn: 'root' },
   withState(initialState),
@@ -55,9 +57,15 @@ export const UserStore = signalStore(
                   };
                   return acc;
                 }, {} as UserStoreProfiles);
+                const selectedProfileId = localStorage.getItem(
+                  ProfikitSelectedProfile
+                );
                 patchState(store, {
                   profiles: profilesObj,
-                  selectedProfileId: Object.keys(profilesObj)[0],
+                  selectedProfileId:
+                    selectedProfileId && profilesObj[selectedProfileId]
+                      ? selectedProfileId
+                      : Object.keys(profilesObj)[0],
                   isLoading: false,
                 });
               },
@@ -168,11 +176,12 @@ export const UserStore = signalStore(
         })
       )
     ),
-    selectProfie(profileId: string): void {
+    selectProfile(profileId: string): void {
       patchState(store, (state) => ({
         ...state,
         selectedProfileId: profileId,
       }));
+      localStorage.setItem(ProfikitSelectedProfile, profileId);
     },
     updateKeycloakProfile(keycloakProfile: KeycloakProfile): void {
       patchState(store, (state) => ({

@@ -36,9 +36,7 @@ export class DropdownComponent implements OnInit {
     }
   }
 
-  ngOnInit() {
-    this.itemSelected.emit(this.selectedItem);
-  }
+  ngOnInit() {}
 
   toggleDropdown() {
     this.isOpen = !this.isOpen;

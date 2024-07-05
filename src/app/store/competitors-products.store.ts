@@ -20,10 +20,12 @@ import { CompetitorsProduct } from '../models/competitors-product.model';
 
 interface MetaDataCompProductsStore {
   isLoading: boolean;
+  errorIsHappened: boolean;
 }
 
 const initialState: MetaDataCompProductsStore = {
   isLoading: false,
+  errorIsHappened: false,
 };
 
 export const CompetitorsProductsStore = signalStore(
@@ -34,13 +36,19 @@ export const CompetitorsProductsStore = signalStore(
     load: rxMethod<string>(
       pipe(
         debounceTime(300),
-        tap(() => patchState(store, { isLoading: true })),
+        tap(() =>
+          patchState(store, { isLoading: true, errorIsHappened: false })
+        ),
         switchMap((id) => {
           return productService.getCompetitorsProductsList(id).pipe(
             tapResponse({
-              next: (products) => patchState(store, setAllEntities(products)),
-              error: console.error,
-              finalize: () => patchState(store, { isLoading: false }),
+              next: (products) => {
+                patchState(store, setAllEntities(products));
+                patchState(store, { isLoading: false });
+              },
+              error: (err) => {
+                patchState(store, { errorIsHappened: true, isLoading: false });
+              },
             })
           );
         })

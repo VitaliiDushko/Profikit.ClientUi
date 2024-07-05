@@ -161,7 +161,6 @@ export class ModalAddEditProfile
   }
 
   private selectHoursEvenly(totalSelections: number) {
-    debugger;
     if (totalSelections >= 24) {
       this.hours.forEach((h) => {
         h.selected = true;

@@ -1,0 +1,145 @@
+.block {
+  padding: 55px 0 20px 20px;
+}
+.panel {
+  display: flex;
+  justify-content: space-between;
+}
+
+.search {
+  width: 232px;
+}
+
+.search-box-icon {
+  position: relative;
+  z-index: 101;
+  left: 10px;
+  top: 35px;
+}
+
+.search-box {
+  width: 100%;
+  height: 40px;
+  border-radius: 10px;
+  border: none;
+  background: #f5f5f5;
+  padding-left: 40px;
+  padding-right: 10px;
+  color: black;
+  font-family: Baloo2;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  transition: filter 0.2s ease;
+}
+
+input.search-box:hover {
+  filter: brightness(94%);
+}
+
+input.search-box:focus {
+  outline-color: #a7a7a7;
+}
+
+.search-box::placeholder {
+  color: #7f736e;
+  font-family: Baloo2;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+}
+
+.manage-button-wrapper {
+  margin-top: 25px;
+}
+.manage-button {
+  width: 161px;
+  height: 40px;
+  border-radius: 10px;
+  background: #fff1dc;
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  cursor: pointer;
+  transition: filter 0.2s ease;
+}
+
+.manage-button:hover {
+  filter: brightness(94%);
+}
+
+.manage-button-text {
+  color: #f09204;
+  font-family: "Baloo2";
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+  margin: auto;
+}
+
+.table-container {
+  width: 100%;
+  max-height: calc(100vh - 180px);
+  min-height: 300px;
+  overflow-y: auto;
+  overflow-x: auto;
+  background-color: #fff;
+  font-family: "Baloo2";
+  font-size: 13px;
+  margin-top: -10px;
+}
+
+.data-table {
+  width: 98%;
+  padding: 0 0 0 20px;
+  border-collapse: separate;
+  border-spacing: 0 15px;
+}
+
+.data-table thead {
+  position: sticky;
+  top: 0;
+  background-color: #ffffff;
+  z-index: 2;
+}
+
+.data-table th,
+.data-table td {
+  padding: 12px;
+  text-align: center;
+}
+
+.data-table th {
+  background-color: #ffffff;
+  font-weight: 600;
+  color: #7a7a7a;
+}
+
+.data-table tbody tr {
+  background-color: #f5f5f5;
+  border-radius: 10px;
+  height: 50px;
+}
+
+.data-table tbody tr td:first-child {
+  border-top-left-radius: 10px;
+  border-bottom-left-radius: 10px;
+}
+
+.data-table tbody tr td:last-child {
+  border-top-right-radius: 10px;
+  border-bottom-right-radius: 10px;
+}
+
+.data-table tbody tr td {
+  background-color: #f5f5f5;
+}
+
+.data-table td a {
+  color: #2b27fd;
+  text-decoration: none;
+  font-weight: 600;
+}

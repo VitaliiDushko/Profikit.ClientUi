@@ -64,6 +64,7 @@ export class CompetitorsProductsListComponent {
   private readonly router = inject(Router);
 
   isMenuCollapsed = this.appStateStore.isMenuCollapsed;
+  errorIsHappened = this.store.errorIsHappened;
   copyInProgress = false;
 
   id: WritableSignal<string | null> = signal(null);
@@ -85,6 +86,11 @@ export class CompetitorsProductsListComponent {
       },
       { allowSignalWrites: true }
     );
+    effect(() => {
+      if (this.store.errorIsHappened()) {
+        this.router.navigate(['/products/all']);
+      }
+    });
   }
 
   ngOnInit() {
