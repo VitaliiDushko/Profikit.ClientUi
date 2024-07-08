@@ -22,25 +22,53 @@
     <table class="data-table">
       <thead>
         <tr>
-          <th>Competitor</th>
-          <th>Higher price</th>
-          <th>Lower price</th>
-          <th>Last check</th>
-          <th>Alerts</th>
-          <th>Actions</th>
+          <th class="icon-column"></th>
+          <th class="name-column">Store</th>
+          <th class="number-of-products-column">Number of products</th>
+          <th class="issync-column">Synchronization</th>
+          <th class="last-check-column">Last check</th>
+          <!-- <th class="alerts-column">Alerts</th> -->
+          <th class="actions-column">Actions</th>
         </tr>
       </thead>
       <tbody>
-        <tr *ngFor="let item of competitors">
-          <td><a [href]="item.link"
-               target="_blank">{{ item.name }}</a></td>
-          <td>{{ item.higherPrice }} <span
-                  [class]="item.higherPrice > previousHigherPrice ? 'arrow-up' : 'arrow-down'"></span></td>
-          <td>{{ item.lowerPrice }} <span
-                  [class]="item.lowerPrice < previousLowerPrice ? 'arrow-down' : 'arrow-up'"></span></td>
-          <td>{{ item.lastCheck | date:'dd.MM.yy | HH:mm' }}</td>
-          <td><i [class]="item.alerts ? 'alert-icon' : ''"></i></td>
-          <td><i class="actions-icon"></i></td>
+        <tr *ngFor="let store of stores()">
+          <td class="icon-column">
+            <img [src]="store.icon"
+                 class="icon-column-image"
+                 alt="image">
+          <td class="name-column">
+            <a [href]="'https://' + store.domain"
+               target="_blank">{{ store.domain }}</a>
+          </td>
+          <td class="number-of-products-column">{{ store.numberOfProducts }}</td>
+          <td class="issync-column">
+            <img class="sync-icon"
+                 [src]="store.isSync ? 'assets/icons/green_checkbox_icon.svg' : 'assets/icons/red_cross_icon.svg'"
+                 alt="icon" />
+          </td>
+          <td class="last-check-column">
+            <div class="last-check-or-change">
+              <img class="price-last-check-img"
+                   src="assets/icons/sync_icon.svg"
+                   alt="icon" />
+              <div class="price-last-check"
+                   [innerHTML]="store.lastCheck | dateCustomFormat:false"></div>
+            </div>
+            <div class="last-check-or-change">
+              <img class="price-last-changed-img"
+                   src="assets/icons/cloud_sync_icon.svg"
+                   alt="icon" />
+              <div class="price-last-changed"
+                   [innerHTML]="store.lastChanges| dateCustomFormat:false"></div>
+            </div>
+          </td>
+          <!-- <td class="alerts-column"><i [class]="store.alerts ? 'alert-icon' : ''"></i></td> -->
+          <td class="actions-column">
+            <div class="button-actions"
+                 (click)="openContextMenu({event: $event, id: store.id})"><span class="action-dot">.</span><span
+                    class="action-dot">.</span><span class="action-dot">.</span></div>
+          </td>
         </tr>
       </tbody>
     </table>

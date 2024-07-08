@@ -1,49 +1,53 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, signal } from '@angular/core';
+import {
+  Component,
+  effect,
+  inject,
+  OnInit,
+  signal,
+  ViewChild,
+} from '@angular/core';
 import { ContextMenuComponent } from '../common/context-menu/context-menu.component';
 import { FormsModule } from '@angular/forms';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { debounceTime, distinctUntilChanged } from 'rxjs';
+import { StoresStore } from '../../store/stores.store';
+import { UserStore } from '../../store/user.store';
+import { DateCustomFormatPipe } from '../../directives/date-custom-format.pipe';
 
 @Component({
   selector: 'my-stores',
   standalone: true,
-  imports: [CommonModule, ContextMenuComponent, FormsModule],
+  imports: [
+    CommonModule,
+    ContextMenuComponent,
+    DateCustomFormatPipe,
+    FormsModule,
+  ],
   templateUrl: './my-stores.component.html',
   styleUrls: ['./my-stores.component.scss'],
 })
 export class MyStoresComponent implements OnInit {
+  private readonly storesStore = inject(StoresStore);
+  private readonly userStore = inject(UserStore);
+  @ViewChild('contextMenu', { static: true })
+  contextMenu!: ContextMenuComponent;
+  stores = this.storesStore.entities;
   menuOpenedForThisId = '';
   searchSig = signal<string>('');
   searchSigToObserve = toSignal(
     toObservable(this.searchSig).pipe(debounceTime(300), distinctUntilChanged())
   );
-
-  constructor() {}
+  constructor() {
+    this.storesStore.emptyStore();
+    effect(() => {
+      if (this.userStore.selectedProfileId()) {
+        this.storesStore.load();
+      }
+    });
+  }
 
   ngOnInit() {}
-
-  competitors = [
-    {
-      name: 'rozetka.com',
-      link: 'https://rozetka.com',
-      higherPrice: 248,
-      lowerPrice: 248,
-      lastCheck: new Date('2023-06-11T22:00:00'),
-      alerts: true,
-    },
-    {
-      name: 'rozetka.com',
-      link: 'https://rozetka.com',
-      higherPrice: 248,
-      lowerPrice: 248,
-      lastCheck: new Date('2023-06-11T22:00:00'),
-      alerts: false,
-    },
-  ];
-
-  previousHigherPrice = 240; // Example previous price
-  previousLowerPrice = 250; // Example previous price
 
   menuItems = [
     {
@@ -69,6 +73,11 @@ export class MyStoresComponent implements OnInit {
 
   openManageStoresModal() {
     console.log('Manage stores modal opened');
+  }
+
+  openContextMenu($event: { event: any; id: string | undefined }) {
+    this.menuOpenedForThisId = $event.id || '';
+    this.contextMenu.open($event.event);
   }
 
   onCloseContextMenu() {

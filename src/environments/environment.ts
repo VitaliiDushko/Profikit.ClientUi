@@ -36,5 +36,6 @@ export const environment: EnvironmentConfig = {
     addBrands: '/api/v1/brands',
     getBrands: '/api/v1/brands',
     deleteBrand: '/api/v1/brands',
+    getStores: '/api/v1/shops/stores',
   } as ProfikitUrls,
 };
