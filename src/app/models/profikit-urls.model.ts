@@ -18,4 +18,5 @@ export interface ProfikitUrls {
   deleteBrand: string;
   removeProducts: string;
   getStores: string;
+  addMyStore: string;
 }

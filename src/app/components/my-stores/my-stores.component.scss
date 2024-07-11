@@ -189,19 +189,12 @@ input.search-box:focus {
 }
 
 .button-actions {
-  font-family: Baloo2;
-  font-weight: 900;
-  font-size: 30px;
-  height: 40px;
-  /* margin-right: 6px; */
-  /* margin-bottom: 20px; */
-  cursor: pointer;
   display: flex;
-  justify-content: end;
-  align-items: self-end;
+  justify-content: right;
+  align-items: center;
   margin-right: 10px;
 }
 
-.button-actions .action-dot {
-  margin-left: 3px;
+.button-actions img {
+  cursor: pointer;
 }

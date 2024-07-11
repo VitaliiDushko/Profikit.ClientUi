@@ -65,9 +65,12 @@
           </td>
           <!-- <td class="alerts-column"><i [class]="store.alerts ? 'alert-icon' : ''"></i></td> -->
           <td class="actions-column">
-            <div class="button-actions"
-                 (click)="openContextMenu({event: $event, id: store.id})"><span class="action-dot">.</span><span
-                    class="action-dot">.</span><span class="action-dot">.</span></div>
+            <div class="button-actions">
+              <img (click)="openContextMenu({event: $event, id: store.id})"
+                   class="price-last-changed-img"
+                   src="assets/icons/three_dots.svg"
+                   alt="icon" />
+            </div>
           </td>
         </tr>
       </tbody>

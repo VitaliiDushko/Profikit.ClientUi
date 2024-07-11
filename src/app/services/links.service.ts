@@ -62,4 +62,13 @@ export class LinksService {
         })
       );
   }
+
+  addMyStore(url: string): Observable<boolean> {
+    return this.http.post(`${this.urls.addMyStore}`, { url }).pipe(
+      map((res) => {
+        console.log(res);
+        return true;
+      })
+    );
+  }
 }
