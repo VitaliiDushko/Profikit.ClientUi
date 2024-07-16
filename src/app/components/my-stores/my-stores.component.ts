@@ -14,6 +14,9 @@ import { debounceTime, distinctUntilChanged } from 'rxjs';
 import { StoresStore } from '../../store/stores.store';
 import { UserStore } from '../../store/user.store';
 import { DateCustomFormatPipe } from '../../directives/date-custom-format.pipe';
+import { ModalService } from '../modal/modal.service';
+import { ModalAddMyStoreComponent } from '../modal/modal-add-my-store/modal-add-my-store.component';
+import { ModalAddMyStoreModel } from '../modal/modal-add-my-store/modal-add-my-store.model';
 
 @Component({
   selector: 'my-stores',
@@ -30,6 +33,7 @@ import { DateCustomFormatPipe } from '../../directives/date-custom-format.pipe';
 export class MyStoresComponent implements OnInit {
   private readonly storesStore = inject(StoresStore);
   private readonly userStore = inject(UserStore);
+  private readonly modalService = inject(ModalService);
   @ViewChild('contextMenu', { static: true })
   contextMenu!: ContextMenuComponent;
   stores = this.storesStore.entities;
@@ -71,10 +75,6 @@ export class MyStoresComponent implements OnInit {
     // Add your delete logic here
   }
 
-  openManageStoresModal() {
-    console.log('Manage stores modal opened');
-  }
-
   openContextMenu($event: { event: any; id: string | undefined }) {
     this.menuOpenedForThisId = $event.id || '';
     this.contextMenu.open($event.event);
@@ -83,5 +83,17 @@ export class MyStoresComponent implements OnInit {
   onCloseContextMenu() {
     console.log('onCloseContextMentu');
     this.menuOpenedForThisId = '';
+  }
+
+  openAddStoreModal() {
+    this.modalService.open(
+      ModalAddMyStoreComponent,
+      {
+        noCloseOnBackgroundClick: false,
+        middleMode: true,
+      },
+      {} as ModalAddMyStoreModel,
+      (data: any) => {}
+    );
   }
 }

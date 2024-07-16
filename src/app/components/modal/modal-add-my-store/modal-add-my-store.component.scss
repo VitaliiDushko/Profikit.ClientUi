@@ -84,22 +84,8 @@
   filter: brightness(94%);
 }
 
-.btn-file-criterias {
-  width: 100%;
-  height: 40px;
-  background-color: #fff1dc;
-  color: #f09204;
-  border-radius: 10px;
-  cursor: pointer;
-  display: flex;
-  font-family: "Baloo2-SemiBold";
-  font-size: 16px;
-  align-items: center;
-  justify-content: center;
-}
-
-.btn-add-products {
-  width: 100%;
+.btn-add-store {
+  width: 292px;
   height: 40px;
   background: #ffe7dc;
   color: #f04e04;
@@ -112,12 +98,7 @@
   justify-content: center;
 }
 
-.btn-add-products.scrape-products {
-  min-width: 200px;
-  max-width: 300px;
-}
-
-.btn-add-products:hover {
+.btn-add-store:hover {
   filter: brightness(94%);
 }
 
@@ -205,7 +186,9 @@
 
 .main-content-area-manually {
   display: flex;
-  flex: 0 0 80%;
+  flex: 0 0 100%;
+  flex-direction: column;
+  align-items: center;
   justify-content: space-between;
 }
 
@@ -255,6 +238,40 @@
 }
 
 .auto-link-input {
+  height: 40px;
+  width: 100%;
+  border-radius: 10px;
+  border: none;
+  background: #f5f5f5;
+  padding: 0;
+  padding-left: 10px;
+  padding-right: 10px;
+  margin-top: 5px;
+  color: black;
+  font-family: Baloo2;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  transition: filter 0.2s ease;
+}
+
+.chain-icon {
+  margin-right: 8px;
+}
+
+.link-and-input {
+  font-family: "Baloo2";
+  font-weight: 600;
+  font-size: 14px;
+  min-width: 500px;
+}
+
+.enter-link {
+  display: flex;
+}
+
+.link-input {
   height: 40px;
   width: 100%;
   border-radius: 10px;

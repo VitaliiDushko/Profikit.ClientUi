@@ -3,58 +3,25 @@
     <h2>ADDING MY STORE</h2>
   </div>
   <div class="main-content-area-manually">
-    <div class="caption-textarea-wrapper">
-      <div style="font-family: 'Baloo2'; font-size: 16px; font-weight: 600; margin-top: 16px; margin-bottom: 3px;">Type
-        in competitor links line by line</div>
-      <div class="textarea-wrapper">
-        <textarea class="links-textarea"
-                  [(ngModel)]="rawLinks"></textarea>
+    <div></div>
+    <div class="link-and-input">
+      <div class="enter-link">
+        <img src="assets/icons/chain_icon.svg"
+             class="chain-icon"
+             alt="icon"> Enter a link to your store
+      </div>
+      <input class="link-input"
+             type="text"
+             [(ngModel)]="urlToStore"
+             placeholder="https://mywebsite.com" />
+      <div style="height: 22px; color: red; margin-top: 10px;">
+        {{ errorMessage }}
       </div>
     </div>
-    <div style="display: flex; flex-direction: column; margin-top: 25px; justify-content: space-between;">
-      <div (click)="!selectedFile && fileInput.click()"
-           (dragover)="dragOver($event)"
-           (dragleave)="dragLeave($event)"
-           (drop)="!selectedFile && onFileDrop($event)"
-           class="file-div"
-           [class.not-allowed-cursor]="!!selectedFile"
-           [class.file-dragged-over]="isFileDraggedOver">
-        <svg width="292"
-             height="292"
-             style="padding-top: 5px;
-                    padding-left: 5px;
-                    padding-right: 5px;"
-             xmlns="http://www.w3.org/2000/svg">
-          <!-- Outer image -->
-          <image href="assets/icons/upload-links-square.svg"
-                 [class.blured-image-background]="!!selectedFile"
-                 width="292"
-                 height="292" />
-          <!-- Inner image positioned inside the outer one -->
-          <image href="assets/icons/upload-file-icon.svg"
-                 [class.blured-image]="!!selectedFile"
-                 x="75"
-                 y="75"
-                 width="152"
-                 height="152" />
-        </svg>
-      </div>
-      <input type="file"
-             #fileInput
-             style="display: none;"
-             (change)="onFileSelected($event)" />
-      <div class="file-name-and-cross">
-        <div id="fileName"
-             class="file-name">{{selectedFile?.name}}</div>
-        <div *ngIf="!!selectedFile"
-             (click)="removeSelectedFile(fileInput)"
-             class="file-cross">x</div>
-      </div>
-      <!-- <a role="button"
-         class="btn-file-criterias">File criterias</a> -->
+    <div style="margin-bottom: 30px;">
       <a role="button"
-         (click)="parseLinks()"
-         class="btn-add-products">Add products & parse</a>
+         (click)="addMyStore()"
+         class="btn-add-store">Add store</a>
     </div>
   </div>
 </div>

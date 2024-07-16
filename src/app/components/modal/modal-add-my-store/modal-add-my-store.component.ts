@@ -15,11 +15,11 @@ import { RouterLink } from '@angular/router';
   templateUrl: './modal-add-my-store.component.html',
   styleUrls: ['./modal-add-my-store.component.scss'],
 })
-export class ModalAddProductComponent
+export class ModalAddMyStoreComponent
   implements IModal<ModalAddMyStoreModel, void>
 {
   private userStore = inject(UserStore);
-
+  errorMessage: string = '';
   constructor(
     private modalService: ModalService,
     private linksService: LinksService
@@ -27,18 +27,19 @@ export class ModalAddProductComponent
 
   setData(data: ModalAddMyStoreModel): void {}
   getData(): void {}
-
+  urlToStore: string = '';
   addMyStore() {
-    this.links = this.rawLinks.split('\n');
-    this.linksService
-      .addLinks({
-        manualLinks: this.links,
-        file: this.selectedFile,
-        profileId: this.userStore.selectedProfileId()!,
-      })
-      .subscribe({
-        next: (res) => {},
-        error: (err) => {},
-      });
+    this.linksService.addMyStore(this.urlToStore).subscribe({
+      next: (res) => {
+        this.modalService.close();
+        console.log(res);
+      },
+      error: (err) => {
+        debugger;
+        this.errorMessage =
+          '* Error occured while adding store. Please try again.';
+        console.log(err);
+      },
+    });
   }
 }
