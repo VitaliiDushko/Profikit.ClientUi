@@ -16,7 +16,7 @@ import { RouterLink } from '@angular/router';
   styleUrls: ['./modal-add-my-store.component.scss'],
 })
 export class ModalAddMyStoreComponent
-  implements IModal<ModalAddMyStoreModel, void>
+  implements IModal<ModalAddMyStoreModel, boolean>
 {
   private userStore = inject(UserStore);
   errorMessage: string = '';
@@ -25,12 +25,18 @@ export class ModalAddMyStoreComponent
     private linksService: LinksService
   ) {}
 
+  isLoading = false;
+  isStoreAdded = false;
   setData(data: ModalAddMyStoreModel): void {}
-  getData(): void {}
+  getData(): boolean {
+    return this.isStoreAdded;
+  }
   urlToStore: string = '';
   addMyStore() {
+    this.isLoading = true;
     this.linksService.addMyStore(this.urlToStore).subscribe({
       next: (res) => {
+        this.isStoreAdded = true;
         this.modalService.close();
         console.log(res);
       },
@@ -39,6 +45,7 @@ export class ModalAddMyStoreComponent
         this.errorMessage =
           '* Error occured while adding store. Please try again.';
         console.log(err);
+        this.isLoading = false;
       },
     });
   }

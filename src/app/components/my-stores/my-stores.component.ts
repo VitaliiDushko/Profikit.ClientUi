@@ -93,7 +93,11 @@ export class MyStoresComponent implements OnInit {
         middleMode: true,
       },
       {} as ModalAddMyStoreModel,
-      (data: any) => {}
+      (added: boolean) => {
+        if (added && this.userStore.selectedProfileId()) {
+          this.storesStore.load();
+        }
+      }
     );
   }
 }

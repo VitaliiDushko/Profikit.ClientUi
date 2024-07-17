@@ -18,10 +18,13 @@
         {{ errorMessage }}
       </div>
     </div>
-    <div style="margin-bottom: 30px;">
+    <div style="margin-bottom: 30px; display: flex;">
       <a role="button"
          (click)="addMyStore()"
+         [class.margined]="isLoading"
          class="btn-add-store">Add store</a>
+      <div class="spinner"
+           *ngIf="isLoading"></div>
     </div>
   </div>
 </div>
