@@ -21,15 +21,18 @@ import { debounceTime, distinctUntilChanged, pipe, switchMap, tap } from 'rxjs';
 import { Brand } from '../models/brand.model';
 import { StoresService } from '../services/stores.service';
 import { ProfikitStore } from '../models/store.model';
+import { AsyncOperationResult } from '../models/async-operation-result.model';
 
 interface MetadataStoresStore {
   isLoading: boolean;
+  asyncOperationResult: AsyncOperationResult;
   storesFilter: string;
 }
 
 const initialState: MetadataStoresStore = {
   isLoading: false,
   storesFilter: '',
+  asyncOperationResult: AsyncOperationResult.None,
 };
 
 export const StoresStore = signalStore(
@@ -40,17 +43,61 @@ export const StoresStore = signalStore(
     load: rxMethod<void>(
       pipe(
         debounceTime(300),
-        tap(() => patchState(store, { isLoading: true })),
+        tap(() =>
+          patchState(store, {
+            isLoading: true,
+            asyncOperationResult: AsyncOperationResult.InProgress,
+          })
+        ),
         switchMap(() => {
           return storesService.getStores().pipe(
             tapResponse({
               next: (items) => {
                 patchState(store, setAllEntities(items));
-                patchState(store, { isLoading: false });
+                patchState(store, {
+                  isLoading: false,
+                  asyncOperationResult: AsyncOperationResult.Success,
+                });
               },
               error: (err) => {
                 console.error(err);
-                patchState(store, { isLoading: false });
+                patchState(store, {
+                  isLoading: false,
+                  asyncOperationResult: AsyncOperationResult.Error,
+                });
+              },
+            })
+          );
+        })
+      )
+    ),
+    removeStore: rxMethod<string>(
+      pipe(
+        tap(() =>
+          patchState(store, {
+            isLoading: true,
+            asyncOperationResult: AsyncOperationResult.InProgress,
+          })
+        ),
+        switchMap((id) => {
+          debugger;
+          return storesService.removeStore(id).pipe(
+            tapResponse({
+              next: (res) => {
+                debugger;
+                patchState(store, removeEntity(id));
+                patchState(store, {
+                  isLoading: false,
+                  asyncOperationResult: AsyncOperationResult.Success,
+                });
+              },
+              error: (err) => {
+                debugger;
+                console.error(err);
+                patchState(store, {
+                  isLoading: false,
+                  asyncOperationResult: AsyncOperationResult.Error,
+                });
               },
             })
           );

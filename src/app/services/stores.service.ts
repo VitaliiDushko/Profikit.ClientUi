@@ -1,6 +1,6 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Observable, map } from 'rxjs';
+import { Observable, catchError, map, throwError } from 'rxjs';
 import { ConfigService } from './config.service';
 import { ProfikitUrls } from '../models/profikit-urls.model';
 import { ProfikitStore } from '../models/store.model';
@@ -27,6 +27,28 @@ export class StoresService {
           }
         });
         return res as ProfikitStore[];
+      })
+    );
+  }
+
+  removeStore(storeId: string): Observable<any> {
+    debugger;
+    return this.http.delete(`${this.urls.removeMyStore}/${storeId}`).pipe(
+      catchError((error: HttpErrorResponse) => {
+        debugger;
+        if (error.status === 404) {
+          // Handle 404 Not Found
+          console.error('404 Not Found', error.message);
+          return throwError(() => new Error('Store not found'));
+        } else if (error.status === 500) {
+          // Handle 500 Internal Server Error
+          console.error('500 Internal Server Error', error.message);
+          return throwError(() => new Error('Internal server error'));
+        } else {
+          // Handle other errors
+          console.error('An error occurred', error.message);
+          return throwError(() => new Error('An error occurred'));
+        }
       })
     );
   }

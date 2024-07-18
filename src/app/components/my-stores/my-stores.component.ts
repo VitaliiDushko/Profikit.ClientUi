@@ -17,6 +17,10 @@ import { DateCustomFormatPipe } from '../../directives/date-custom-format.pipe';
 import { ModalService } from '../modal/modal.service';
 import { ModalAddMyStoreComponent } from '../modal/modal-add-my-store/modal-add-my-store.component';
 import { ModalAddMyStoreModel } from '../modal/modal-add-my-store/modal-add-my-store.model';
+import { ModalConfirm } from '../modal/modal-confirm/modal-confirm.component';
+import { ModalConfirmModel } from '../modal/modal-confirm/modal-confirm.model';
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+import { AsyncOperationResult } from '../../models/async-operation-result.model';
 
 @Component({
   selector: 'my-stores',
@@ -24,6 +28,7 @@ import { ModalAddMyStoreModel } from '../modal/modal-add-my-store/modal-add-my-s
   imports: [
     CommonModule,
     ContextMenuComponent,
+    MatSnackBarModule,
     DateCustomFormatPipe,
     FormsModule,
   ],
@@ -34,9 +39,14 @@ export class MyStoresComponent implements OnInit {
   private readonly storesStore = inject(StoresStore);
   private readonly userStore = inject(UserStore);
   private readonly modalService = inject(ModalService);
+  private readonly snackBar = inject(MatSnackBar);
+
   @ViewChild('contextMenu', { static: true })
   contextMenu!: ContextMenuComponent;
   stores = this.storesStore.entities;
+  asyncOperationResult = this.storesStore.asyncOperationResult;
+  messageForSuccessAsyncOperation = '';
+  messageForFailedAsyncOperation = '';
   menuOpenedForThisId = '';
   searchSig = signal<string>('');
   searchSigToObserve = toSignal(
@@ -47,6 +57,27 @@ export class MyStoresComponent implements OnInit {
     effect(() => {
       if (this.userStore.selectedProfileId()) {
         this.storesStore.load();
+      }
+    });
+
+    effect(() => {
+      if (this.asyncOperationResult() === AsyncOperationResult.Error) {
+        debugger;
+        this.snackBar.open(this.messageForFailedAsyncOperation, 'Close', {
+          duration: 5000,
+          panelClass: ['error-snackbar'],
+          horizontalPosition: 'center',
+          verticalPosition: 'top',
+        });
+      } else if (this.asyncOperationResult() === AsyncOperationResult.Success) {
+        debugger;
+        if (this.messageForSuccessAsyncOperation) {
+          this.snackBar.open(this.messageForSuccessAsyncOperation, 'Close', {
+            duration: 5000,
+            horizontalPosition: 'center',
+            verticalPosition: 'top',
+          });
+        }
       }
     });
   }
@@ -71,11 +102,29 @@ export class MyStoresComponent implements OnInit {
   }
 
   delete() {
-    console.log('Delete clicked');
-    // Add your delete logic here
+    this.modalService.open(
+      ModalConfirm,
+      {
+        noCloseOnBackgroundClick: true,
+        smallMode: true,
+      },
+      {
+        title: 'Confirm removal',
+        message: `Are you sure you want to remove this store and all associated products?`,
+      } as ModalConfirmModel,
+      (confirmed: boolean) => {
+        if (confirmed) {
+          this.messageForSuccessAsyncOperation = 'Store removed successfully';
+          this.messageForFailedAsyncOperation = 'An error occurred. Try again.';
+          debugger;
+          this.storesStore.removeStore(this.menuOpenedForThisId);
+        }
+      }
+    );
   }
 
   openContextMenu($event: { event: any; id: string | undefined }) {
+    debugger;
     this.menuOpenedForThisId = $event.id || '';
     this.contextMenu.open($event.event);
   }

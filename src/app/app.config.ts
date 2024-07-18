@@ -12,6 +12,7 @@ import {
 import { AuthInterceptorService } from './auth/auth-interceptor.service';
 import { ProfikitUrls } from './models/profikit-urls.model';
 import { provideAnimations } from '@angular/platform-browser/animations';
+import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -23,7 +24,7 @@ export const appConfig: ApplicationConfig = {
       provide: HTTP_INTERCEPTORS,
       useClass: AuthInterceptorService,
       multi: true,
-    },
+    }, provideAnimationsAsync(),
   ],
 };
 
