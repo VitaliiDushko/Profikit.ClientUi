@@ -1,0 +1,30 @@
+<div class="modal-container">
+  <div class="title">
+    <h2>MANAGING STORE {{}}</h2>
+  </div>
+  <div class="main-content-area-manually">
+    <div></div>
+    <div class="link-and-input">
+      <div class="enter-link">
+        <img src="assets/icons/chain_icon.svg"
+             class="chain-icon"
+             alt="icon"> Enter a link to your store
+      </div>
+      <input class="link-input"
+             type="text"
+             [(ngModel)]="urlToStore"
+             placeholder="https://mywebsite.com" />
+      <div style="height: 22px; color: red; margin-top: 10px;">
+        {{ errorMessage }}
+      </div>
+    </div>
+    <div style="margin-bottom: 30px; display: flex;">
+      <a role="button"
+         (click)="addMyStore()"
+         [class.margined]="isLoading"
+         class="btn-add-store">Add store</a>
+      <div class="spinner"
+           *ngIf="isLoading"></div>
+    </div>
+  </div>
+</div>
