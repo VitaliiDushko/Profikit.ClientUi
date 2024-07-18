@@ -102,6 +102,8 @@ export class MyStoresComponent implements OnInit {
   }
 
   delete() {
+    debugger;
+    console.log(this.menuOpenedForThisId);
     this.modalService.open(
       ModalConfirm,
       {
@@ -111,13 +113,14 @@ export class MyStoresComponent implements OnInit {
       {
         title: 'Confirm removal',
         message: `Are you sure you want to remove this store and all associated products?`,
+        data: this.menuOpenedForThisId,
       } as ModalConfirmModel,
-      (confirmed: boolean) => {
+      ({ confirmed, data }) => {
         if (confirmed) {
           this.messageForSuccessAsyncOperation = 'Store removed successfully';
           this.messageForFailedAsyncOperation = 'An error occurred. Try again.';
           debugger;
-          this.storesStore.removeStore(this.menuOpenedForThisId);
+          this.storesStore.removeStore(data);
         }
       }
     );

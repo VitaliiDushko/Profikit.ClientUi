@@ -81,7 +81,7 @@ export class GoodsBtnBarComponent {
         title: 'Confirm removal',
         message: `Are you sure you want to delete ${this.selectedCounter()} selected products?`,
       } as ModalConfirmModel,
-      (confirmed: boolean) => {
+      ({ confirmed, data }) => {
         if (confirmed) {
           this.productsStore.removeSelectedProducts();
         }

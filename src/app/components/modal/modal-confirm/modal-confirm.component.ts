@@ -13,19 +13,23 @@ import { RouterLink } from '@angular/router';
   templateUrl: './modal-confirm.component.html',
   styleUrls: ['./modal-confirm.component.scss'],
 })
-export class ModalConfirm implements IModal<ModalConfirmModel, boolean> {
+export class ModalConfirm
+  implements IModal<ModalConfirmModel, { confirmed: boolean; data?: any }>
+{
   title = '';
   message = '';
+  data: any = undefined;
   confirmed = false;
   constructor(private modalService: ModalService) {}
 
   setData(data: ModalConfirmModel): void {
     this.title = data.title.toUpperCase();
     this.message = data.message;
+    this.data = data.data;
   }
 
-  getData(): boolean {
-    return this.confirmed;
+  getData(): { confirmed: boolean; data?: any } {
+    return { confirmed: this.confirmed, data: this.data };
   }
 
   remove() {
