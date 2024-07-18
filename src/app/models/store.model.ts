@@ -3,6 +3,7 @@ export interface ProfikitStore {
   domain: string;
   icon?: string;
   numberOfProducts: number;
+  syncIntervalDays: number;
   isSync: boolean;
   lastChanges?: Date;
   lastCheck?: Date;

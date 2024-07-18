@@ -1,3 +1,3 @@
 export interface ModalManagingStoreModel {
-  data: any | undefined;
+  storeId: string;
 }
