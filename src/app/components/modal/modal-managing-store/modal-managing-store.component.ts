@@ -15,7 +15,7 @@ import { RouterLink } from '@angular/router';
   templateUrl: './modal-managing-store.component.html',
   styleUrls: ['./modal-managing-store.component.scss'],
 })
-export class ModalAddMyStoreComponent
+export class ModalManagingStoreComponent
   implements IModal<ModalManagingStoreModel, boolean>
 {
   private userStore = inject(UserStore);

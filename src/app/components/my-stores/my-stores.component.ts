@@ -21,6 +21,8 @@ import { ModalConfirm } from '../modal/modal-confirm/modal-confirm.component';
 import { ModalConfirmModel } from '../modal/modal-confirm/modal-confirm.model';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { AsyncOperationResult } from '../../models/async-operation-result.model';
+import { ModalManagingStoreComponent } from '../modal/modal-managing-store/modal-managing-store.component';
+import { ModalManagingStoreModel } from '../modal/modal-managing-store/modal-managing-store.model';
 
 @Component({
   selector: 'my-stores',
@@ -99,6 +101,17 @@ export class MyStoresComponent implements OnInit {
 
   manage() {
     console.log('Manage clicked for ');
+    this.modalService.open(
+      ModalManagingStoreComponent,
+      {
+        noCloseOnBackgroundClick: true,
+        middleMode: true,
+      },
+      {
+        storeId: this.menuOpenedForThisId,
+      } as ModalManagingStoreModel,
+      (data) => {}
+    );
   }
 
   delete() {
