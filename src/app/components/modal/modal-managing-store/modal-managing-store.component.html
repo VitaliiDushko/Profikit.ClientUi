@@ -4,18 +4,25 @@
   </div>
   <div class="main-content-area-manually">
     <div></div>
-    <div class="link-and-input">
-      <div class="enter-link">
-        <img src="assets/icons/chain_icon.svg"
-             class="chain-icon"
-             alt="icon"> add sync days
+    <div class="checkbox-and-dropdown">
+      <div class="checkbox-container">
+        <input type="checkbox"
+               id="sync-checkbox"
+               [(ngModel)]="isSynced" />
+        <label for="sync-checkbox"
+               class="checkbox-label">
+          <span class="custom-checkbox"></span> Synchronization
+        </label>
       </div>
-      <input class="link-input"
-             type="text"
-             [(ngModel)]="urlToStore"
-             placeholder="https://mywebsite.com" />
-      <div style="height: 22px; color: red; margin-top: 10px;">
-        {{ errorMessage }}
+      <div>
+        <div class="enter-link">
+          Synchronization frequency, every:
+        </div>
+        <input type="number"
+               class="syncdays-input"
+               [class.disabled]="!isSynced"
+               [(ngModel)]="syncFrequency"
+               [disabled]="!isSynced" />
       </div>
     </div>
     <div style="margin-bottom: 30px; display: flex;">

@@ -41,7 +41,6 @@ export class ModalAddMyStoreComponent
         console.log(res);
       },
       error: (err) => {
-        debugger;
         this.errorMessage =
           '* Error occured while adding store. Please try again.';
         console.log(err);

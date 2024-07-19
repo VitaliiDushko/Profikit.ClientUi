@@ -20,6 +20,8 @@ export class ModalManagingStoreComponent
 {
   private userStore = inject(UserStore);
   errorMessage: string = '';
+  isSynced: boolean = false;
+  syncFrequency: number = 0;
   constructor(
     private modalService: ModalService,
     private linksService: LinksService
@@ -41,7 +43,6 @@ export class ModalManagingStoreComponent
         console.log(res);
       },
       error: (err) => {
-        debugger;
         this.errorMessage =
           '* Error occured while adding store. Please try again.';
         console.log(err);
@@ -49,4 +50,6 @@ export class ModalManagingStoreComponent
       },
     });
   }
+
+  onFrequencySelected(event: any) {}
 }

@@ -32,10 +32,8 @@ export class StoresService {
   }
 
   removeStore(storeId: string): Observable<any> {
-    debugger;
     return this.http.delete(`${this.urls.removeMyStore}/${storeId}`).pipe(
       catchError((error: HttpErrorResponse) => {
-        debugger;
         if (error.status === 404) {
           // Handle 404 Not Found
           console.error('404 Not Found', error.message);

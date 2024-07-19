@@ -64,7 +64,6 @@ export class MyStoresComponent implements OnInit {
 
     effect(() => {
       if (this.asyncOperationResult() === AsyncOperationResult.Error) {
-        debugger;
         this.snackBar.open(this.messageForFailedAsyncOperation, 'Close', {
           duration: 5000,
           panelClass: ['error-snackbar'],
@@ -72,7 +71,6 @@ export class MyStoresComponent implements OnInit {
           verticalPosition: 'top',
         });
       } else if (this.asyncOperationResult() === AsyncOperationResult.Success) {
-        debugger;
         if (this.messageForSuccessAsyncOperation) {
           this.snackBar.open(this.messageForSuccessAsyncOperation, 'Close', {
             duration: 5000,
@@ -105,7 +103,7 @@ export class MyStoresComponent implements OnInit {
       ModalManagingStoreComponent,
       {
         noCloseOnBackgroundClick: true,
-        middleMode: true,
+        smallMode: true,
       },
       {
         storeId: this.menuOpenedForThisId,
@@ -115,7 +113,6 @@ export class MyStoresComponent implements OnInit {
   }
 
   delete() {
-    debugger;
     console.log(this.menuOpenedForThisId);
     this.modalService.open(
       ModalConfirm,
@@ -132,7 +129,7 @@ export class MyStoresComponent implements OnInit {
         if (confirmed) {
           this.messageForSuccessAsyncOperation = 'Store removed successfully';
           this.messageForFailedAsyncOperation = 'An error occurred. Try again.';
-          debugger;
+
           this.storesStore.removeStore(data);
         }
       }
@@ -140,7 +137,6 @@ export class MyStoresComponent implements OnInit {
   }
 
   openContextMenu($event: { event: any; id: string | undefined }) {
-    debugger;
     this.menuOpenedForThisId = $event.id || '';
     this.contextMenu.open($event.event);
   }

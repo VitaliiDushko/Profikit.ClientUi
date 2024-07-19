@@ -80,11 +80,9 @@ export const StoresStore = signalStore(
           })
         ),
         switchMap((id) => {
-          debugger;
           return storesService.removeStore(id).pipe(
             tapResponse({
               next: (res) => {
-                debugger;
                 patchState(store, removeEntity(id));
                 patchState(store, {
                   isLoading: false,
@@ -92,7 +90,6 @@ export const StoresStore = signalStore(
                 });
               },
               error: (err) => {
-                debugger;
                 console.error(err);
                 patchState(store, {
                   isLoading: false,
