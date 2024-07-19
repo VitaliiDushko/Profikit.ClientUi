@@ -20,8 +20,12 @@
         </div>
         <input type="number"
                class="syncdays-input"
+               [min]="minFrequency"
+               [max]="maxFrequency"
+               [step]="stepFrequency"
                [class.disabled]="!isSynced"
                [(ngModel)]="syncFrequency"
+               (change)="validateValue()"
                [disabled]="!isSynced" />
       </div>
     </div>

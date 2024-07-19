@@ -22,6 +22,23 @@ export class ModalManagingStoreComponent
   errorMessage: string = '';
   isSynced: boolean = false;
   syncFrequency: number = 0;
+
+  minFrequency: number = 2;
+  maxFrequency: number = 365;
+  stepFrequency: number = 1;
+
+  validateValue() {
+    if (this.syncFrequency < this.minFrequency) {
+      this.syncFrequency = this.minFrequency;
+    } else if (this.syncFrequency > this.maxFrequency) {
+      this.syncFrequency = this.maxFrequency;
+    } else if (this.syncFrequency % this.stepFrequency !== 0) {
+      this.syncFrequency =
+        Math.round(this.syncFrequency / this.stepFrequency) *
+        this.stepFrequency;
+    }
+  }
+
   constructor(
     private modalService: ModalService,
     private linksService: LinksService
