@@ -4,34 +4,44 @@
   </div>
   <div class="main-content-area-manually">
     <div></div>
-    <div class="checkbox-and-dropdown">
-      <div class="checkbox-container">
-        <input type="checkbox"
-               id="sync-checkbox"
-               [(ngModel)]="isSynced" />
-        <label for="sync-checkbox"
-               class="checkbox-label">
-          <span class="custom-checkbox"></span> Synchronization
-        </label>
-      </div>
-      <div>
-        <div class="enter-link">
-          Synchronization frequency, every:
+    <div>
+      <div class="checkbox-and-dropdown">
+        <div class="checkbox-container">
+          <input type="checkbox"
+                 id="sync-checkbox"
+                 [(ngModel)]="isSynced" />
+          <label for="sync-checkbox"
+                 class="checkbox-label">
+            <span class="custom-checkbox"></span> Synchronization
+          </label>
         </div>
-        <input type="number"
-               class="syncdays-input"
-               [min]="minFrequency"
-               [max]="maxFrequency"
-               [step]="stepFrequency"
-               [class.disabled]="!isSynced"
-               [(ngModel)]="syncFrequency"
-               (change)="validateValue()"
-               [disabled]="!isSynced" />
+        <div>
+          <div class="enter-link">
+            Synchronization frequency, every:
+          </div>
+          <input type="number"
+                 class="syncdays-input"
+                 [min]="minFrequency"
+                 [max]="maxFrequency"
+                 [step]="stepFrequency"
+                 [class.disabled]="!isSynced"
+                 [(ngModel)]="syncFrequency"
+                 (change)="validateValue()"
+                 [disabled]="!isSynced" />
+        </div>
+      </div>
+      <div style="
+      height: 22px;
+      color: red;
+      margin-top: 10px;
+      text-align: right;
+      padding-right: 70px;">
+        {{ errorMessage }}
       </div>
     </div>
     <div style="margin-bottom: 30px; display: flex;">
       <a role="button"
-         (click)="addMyStore()"
+         (click)="updateStore()"
          [class.margined]="isLoading"
          class="btn-add-store">Update</a>
       <div class="spinner"

@@ -71,6 +71,52 @@ export const StoresStore = signalStore(
         })
       )
     ),
+    updateStore: rxMethod<{
+      id: string;
+      isSync: boolean;
+      syncIntervalDays: number;
+    }>(
+      pipe(
+        debounceTime(300),
+        tap(() =>
+          patchState(store, {
+            isLoading: true,
+            asyncOperationResult: AsyncOperationResult.InProgress,
+          })
+        ),
+        switchMap((param) => {
+          return storesService
+            .updateStore(param.id, param.isSync, param.syncIntervalDays)
+            .pipe(
+              tapResponse({
+                next: (res) => {
+                  patchState(
+                    store,
+                    updateEntity({
+                      id: param.id,
+                      changes: {
+                        isSync: param.isSync,
+                        syncIntervalDays: param.syncIntervalDays,
+                      },
+                    })
+                  );
+                  patchState(store, {
+                    isLoading: false,
+                    asyncOperationResult: AsyncOperationResult.Success,
+                  });
+                },
+                error: (err) => {
+                  console.error(err);
+                  patchState(store, {
+                    isLoading: false,
+                    asyncOperationResult: AsyncOperationResult.Error,
+                  });
+                },
+              })
+            );
+        })
+      )
+    ),
     removeStore: rxMethod<string>(
       pipe(
         tap(() =>

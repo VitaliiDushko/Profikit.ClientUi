@@ -64,6 +64,7 @@ export class MyStoresComponent implements OnInit {
 
     effect(() => {
       if (this.asyncOperationResult() === AsyncOperationResult.Error) {
+        this.modalService.close();
         this.snackBar.open(this.messageForFailedAsyncOperation, 'Close', {
           duration: 5000,
           panelClass: ['error-snackbar'],
@@ -72,6 +73,7 @@ export class MyStoresComponent implements OnInit {
         });
       } else if (this.asyncOperationResult() === AsyncOperationResult.Success) {
         if (this.messageForSuccessAsyncOperation) {
+          this.modalService.close();
           this.snackBar.open(this.messageForSuccessAsyncOperation, 'Close', {
             duration: 5000,
             horizontalPosition: 'center',
@@ -99,6 +101,12 @@ export class MyStoresComponent implements OnInit {
 
   manage() {
     console.log('Manage clicked for ');
+    this.messageForSuccessAsyncOperation =
+      'Store sync configuration updated successfully';
+    this.messageForFailedAsyncOperation = 'An error occurred. Try again.';
+    const store = this.storesStore
+      .entities()
+      .find((s) => s.id === this.menuOpenedForThisId);
     this.modalService.open(
       ModalManagingStoreComponent,
       {
@@ -107,6 +115,8 @@ export class MyStoresComponent implements OnInit {
       },
       {
         storeId: this.menuOpenedForThisId,
+        isSync: store?.isSync || false,
+        syncIntervalDays: store?.syncIntervalDays || 0,
       } as ModalManagingStoreModel,
       (data) => {}
     );
@@ -147,6 +157,8 @@ export class MyStoresComponent implements OnInit {
   }
 
   openAddStoreModal() {
+    this.messageForSuccessAsyncOperation = 'Store added successfully.';
+    this.messageForFailedAsyncOperation = 'An error occurred. Try again.';
     this.modalService.open(
       ModalAddMyStoreComponent,
       {

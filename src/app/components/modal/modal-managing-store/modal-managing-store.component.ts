@@ -1,4 +1,10 @@
-import { Component, ElementRef, ViewChild, inject } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  ViewChild,
+  effect,
+  inject,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { LinksService } from '../../../services/links.service';
@@ -7,6 +13,8 @@ import { UserStore } from '../../../store/user.store';
 import { IModal } from '../modal-data.interface';
 import { ModalManagingStoreModel } from './modal-managing-store.model';
 import { RouterLink } from '@angular/router';
+import { StoresStore } from '../../../store/stores.store';
+import { AsyncOperationResult } from '../../../models/async-operation-result.model';
 
 @Component({
   selector: 'modal-managing-store',
@@ -18,11 +26,13 @@ import { RouterLink } from '@angular/router';
 export class ModalManagingStoreComponent
   implements IModal<ModalManagingStoreModel, boolean>
 {
-  private userStore = inject(UserStore);
+  private store = inject(StoresStore);
+  private modalService = inject(ModalService);
+  private storeId: string = '';
   errorMessage: string = '';
   isSynced: boolean = false;
   syncFrequency: number = 0;
-
+  updatedClicked: boolean = false;
   minFrequency: number = 2;
   maxFrequency: number = 365;
   stepFrequency: number = 1;
@@ -39,34 +49,26 @@ export class ModalManagingStoreComponent
     }
   }
 
-  constructor(
-    private modalService: ModalService,
-    private linksService: LinksService
-  ) {}
+  constructor() {}
 
   isLoading = false;
   isStoreAdded = false;
-  setData(data: ModalManagingStoreModel): void {}
+  setData(data: ModalManagingStoreModel): void {
+    this.isSynced = data.isSync;
+    this.syncFrequency = data.syncIntervalDays;
+    this.storeId = data.storeId;
+  }
   getData(): boolean {
     return this.isStoreAdded;
   }
   urlToStore: string = '';
-  addMyStore() {
+  updateStore() {
     this.isLoading = true;
-    this.linksService.addMyStore(this.urlToStore).subscribe({
-      next: (res) => {
-        this.isStoreAdded = true;
-        this.modalService.close();
-        console.log(res);
-      },
-      error: (err) => {
-        this.errorMessage =
-          '* Error occured while adding store. Please try again.';
-        console.log(err);
-        this.isLoading = false;
-      },
+    this.updatedClicked = true;
+    this.store.updateStore({
+      id: this.storeId,
+      isSync: this.isSynced,
+      syncIntervalDays: this.syncFrequency,
     });
   }
-
-  onFrequencySelected(event: any) {}
 }
