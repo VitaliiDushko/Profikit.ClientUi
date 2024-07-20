@@ -1,17 +1,21 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+/* tslint:disable:no-unused-variable */
+import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
+import { DebugElement } from '@angular/core';
 
 import { CompetitorsComponent } from './competitors.component';
 
-describe('CompetitorsComponent', () => {
+describe('MyStoresComponent', () => {
   let component: CompetitorsComponent;
   let fixture: ComponentFixture<CompetitorsComponent>;
 
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [CompetitorsComponent]
-    })
-    .compileComponents();
-    
+  beforeEach(async(() => {
+    TestBed.configureTestingModule({
+      declarations: [CompetitorsComponent],
+    }).compileComponents();
+  }));
+
+  beforeEach(() => {
     fixture = TestBed.createComponent(CompetitorsComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();

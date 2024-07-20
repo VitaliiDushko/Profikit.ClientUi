@@ -1,12 +1,177 @@
-import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import {
+  Component,
+  effect,
+  inject,
+  OnInit,
+  signal,
+  ViewChild,
+} from '@angular/core';
+import { ContextMenuComponent } from '../common/context-menu/context-menu.component';
+import { FormsModule } from '@angular/forms';
+import { toObservable, toSignal } from '@angular/core/rxjs-interop';
+import { debounceTime, distinctUntilChanged } from 'rxjs';
+import { StoresStore } from '../../store/stores.store';
+import { UserStore } from '../../store/user.store';
+import { DateCustomFormatPipe } from '../../directives/date-custom-format.pipe';
+import { ModalService } from '../modal/modal.service';
+import { ModalAddMyStoreComponent } from '../modal/modal-add-my-store/modal-add-my-store.component';
+import { ModalAddMyStoreModel } from '../modal/modal-add-my-store/modal-add-my-store.model';
+import { ModalConfirm } from '../modal/modal-confirm/modal-confirm.component';
+import { ModalConfirmModel } from '../modal/modal-confirm/modal-confirm.model';
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+import { AsyncOperationResult } from '../../models/async-operation-result.model';
+import { ModalManagingStoreComponent } from '../modal/modal-managing-store/modal-managing-store.component';
+import { ModalManagingStoreModel } from '../modal/modal-managing-store/modal-managing-store.model';
+import { CompetitorsStore } from '../../store/competitors.store';
 
 @Component({
-  selector: 'app-competitors',
+  selector: 'competitors',
   standalone: true,
-  imports: [],
+  imports: [
+    CommonModule,
+    ContextMenuComponent,
+    MatSnackBarModule,
+    DateCustomFormatPipe,
+    FormsModule,
+  ],
   templateUrl: './competitors.component.html',
-  styleUrl: './competitors.component.scss'
+  styleUrls: ['./competitors.component.scss'],
 })
-export class CompetitorsComponent {
+export class CompetitorsComponent implements OnInit {
+  private readonly competitorsStore = inject(CompetitorsStore);
+  private readonly userStore = inject(UserStore);
+  private readonly modalService = inject(ModalService);
+  private readonly snackBar = inject(MatSnackBar);
 
+  @ViewChild('contextMenu', { static: true })
+  contextMenu!: ContextMenuComponent;
+  stores = this.competitorsStore.entities;
+  asyncOperationResult = this.competitorsStore.asyncOperationResult;
+  messageForSuccessAsyncOperation = '';
+  messageForFailedAsyncOperation = '';
+  menuOpenedForThisId = '';
+  searchSig = signal<string>('');
+  searchSigToObserve = toSignal(
+    toObservable(this.searchSig).pipe(debounceTime(300), distinctUntilChanged())
+  );
+  constructor() {
+    this.competitorsStore.emptyStore();
+    effect(() => {
+      if (this.userStore.selectedProfileId()) {
+        this.competitorsStore.load();
+      }
+    });
+
+    effect(() => {
+      if (this.asyncOperationResult() === AsyncOperationResult.Error) {
+        this.modalService.close();
+        this.snackBar.open(this.messageForFailedAsyncOperation, 'Close', {
+          duration: 5000,
+          panelClass: ['error-snackbar'],
+          horizontalPosition: 'center',
+          verticalPosition: 'top',
+        });
+      } else if (this.asyncOperationResult() === AsyncOperationResult.Success) {
+        if (this.messageForSuccessAsyncOperation) {
+          this.modalService.close();
+          this.snackBar.open(this.messageForSuccessAsyncOperation, 'Close', {
+            duration: 5000,
+            horizontalPosition: 'center',
+            verticalPosition: 'top',
+          });
+        }
+      }
+    });
+  }
+
+  ngOnInit() {}
+
+  menuItems = [
+    {
+      label: 'Manage',
+      icon: 'assets/icons/cogwheel_icon.svg',
+      action: () => this.manage(),
+    },
+    {
+      label: 'Delete',
+      icon: 'assets/icons/red_trash_can_icon.svg',
+      action: () => this.delete(),
+    },
+  ];
+
+  manage() {
+    console.log('Manage clicked for ');
+    this.messageForSuccessAsyncOperation =
+      'Store sync configuration updated successfully';
+    this.messageForFailedAsyncOperation = 'An error occurred. Try again.';
+    const store = this.competitorsStore
+      .entities()
+      .find((s) => s.id === this.menuOpenedForThisId);
+    this.modalService.open(
+      ModalManagingStoreComponent,
+      {
+        noCloseOnBackgroundClick: true,
+        smallMode: true,
+      },
+      {
+        storeId: this.menuOpenedForThisId,
+        isSync: store?.isSync || false,
+        syncIntervalDays: store?.syncIntervalDays || 0,
+      } as ModalManagingStoreModel,
+      (data) => {}
+    );
+  }
+
+  delete() {
+    console.log(this.menuOpenedForThisId);
+    this.modalService.open(
+      ModalConfirm,
+      {
+        noCloseOnBackgroundClick: true,
+        smallMode: true,
+      },
+      {
+        title: 'Confirm removal',
+        message: `Are you sure you want to remove this store and all associated products?`,
+        data: this.menuOpenedForThisId,
+      } as ModalConfirmModel,
+      ({ confirmed, data }) => {
+        if (confirmed) {
+          this.messageForSuccessAsyncOperation = 'Store removed successfully';
+          this.messageForFailedAsyncOperation = 'An error occurred. Try again.';
+
+          // this.competitorsStore.removeStore(data);
+        }
+      }
+    );
+  }
+
+  openContextMenu($event: { event: any; id: string | undefined }) {
+    this.menuOpenedForThisId = $event.id || '';
+    this.contextMenu.open($event.event);
+  }
+
+  onCloseContextMenu() {
+    console.log('onCloseContextMentu');
+    this.menuOpenedForThisId = '';
+  }
+
+  openAddStoreModal() {
+    this.messageForSuccessAsyncOperation = 'Store added successfully.';
+    this.messageForFailedAsyncOperation = 'An error occurred. Try again.';
+    this.modalService.open(
+      ModalAddMyStoreComponent,
+      {
+        noCloseOnBackgroundClick: false,
+        middleMode: true,
+      },
+      {} as ModalAddMyStoreModel,
+      (added: boolean) => {
+        if (added && this.userStore.selectedProfileId()) {
+          this.competitorsStore.load();
+        }
+      }
+    );
+  }
 }

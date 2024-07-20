@@ -40,5 +40,6 @@ export const environment: EnvironmentConfig = {
     addMyStore: '/api/v1/shops/stores',
     removeMyStore: '/api/v1/shops/stores',
     updateMyStore: '/api/v1/shops/stores',
+    getCompetitors: '/api/v1/shops/competitors',
   } as ProfikitUrls,
 };
