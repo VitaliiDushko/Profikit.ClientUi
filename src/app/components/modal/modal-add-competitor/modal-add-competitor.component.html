@@ -36,11 +36,15 @@
              type="text"
              [(ngModel)]="competitorUrl"
              placeholder="https://competitorwebsite.com" />
+      <div style="height: 22px; color: red; margin-top: 10px;">
+        {{ errorMessage }}
+      </div>
     </div>
-    <div>
+    <div style="display: flex;">
       <a role="button"
          (click)="addCompetitor()"
-         class="btn-add-products scrape-products">Add competitor</a>
+         [class.margined]="isLoading"
+         class="btn-add-competitor">Add competitor</a>
       <div class="spinner"
            *ngIf="isLoading"></div>
     </div>

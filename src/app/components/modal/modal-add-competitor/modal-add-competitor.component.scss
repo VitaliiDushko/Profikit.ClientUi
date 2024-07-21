@@ -98,8 +98,8 @@
   justify-content: center;
 }
 
-.btn-add-products {
-  width: 100%;
+.btn-add-competitor {
+  width: 292px;
   height: 40px;
   background: #ffe7dc;
   color: #f04e04;
@@ -112,12 +112,12 @@
   justify-content: center;
 }
 
-.btn-add-products.scrape-products {
-  min-width: 200px;
-  max-width: 300px;
+.btn-add-competitor.margined {
+  margin-right: 20px;
+  margin-left: 56px;
 }
 
-.btn-add-products:hover {
+.btn-add-competitor:hover {
   filter: brightness(94%);
 }
 
