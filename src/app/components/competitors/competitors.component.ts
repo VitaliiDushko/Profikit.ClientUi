@@ -24,6 +24,8 @@ import { AsyncOperationResult } from '../../models/async-operation-result.model'
 import { ModalManagingStoreComponent } from '../modal/modal-managing-store/modal-managing-store.component';
 import { ModalManagingStoreModel } from '../modal/modal-managing-store/modal-managing-store.model';
 import { CompetitorsStore } from '../../store/competitors.store';
+import { ModalAddCompetitorModel } from '../modal/modal-add-competitor/modal-add-competitor.model';
+import { ModalAddCompetitorComponent } from '../modal/modal-add-competitor/modal-add-competitor.component';
 
 @Component({
   selector: 'competitors',
@@ -161,17 +163,29 @@ export class CompetitorsComponent implements OnInit {
     this.messageForSuccessAsyncOperation = 'Store added successfully.';
     this.messageForFailedAsyncOperation = 'An error occurred. Try again.';
     this.modalService.open(
-      ModalAddMyStoreComponent,
+      ModalAddCompetitorComponent,
       {
         noCloseOnBackgroundClick: false,
-        middleMode: true,
       },
-      {} as ModalAddMyStoreModel,
+      { data: undefined } as ModalAddCompetitorModel,
       (added: boolean) => {
         if (added && this.userStore.selectedProfileId()) {
           this.competitorsStore.load();
         }
       }
     );
+    // this.modalService.open(
+    //   ModalAddMyStoreComponent,
+    //   {
+    //     noCloseOnBackgroundClick: false,
+    //     middleMode: true,
+    //   },
+    //   {} as ModalAddMyStoreModel,
+    //   (added: boolean) => {
+    //     if (added && this.userStore.selectedProfileId()) {
+    //       this.competitorsStore.load();
+    //     }
+    //   }
+    // );
   }
 }

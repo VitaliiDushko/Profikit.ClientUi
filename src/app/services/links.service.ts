@@ -71,4 +71,13 @@ export class LinksService {
       })
     );
   }
+
+  addCompetitorStore(url: string): Observable<boolean> {
+    return this.http.post(`${this.urls.addCompetitor}`, { url }).pipe(
+      map((res) => {
+        console.log(res);
+        return true;
+      })
+    );
+  }
 }

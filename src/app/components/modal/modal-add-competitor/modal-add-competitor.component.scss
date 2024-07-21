@@ -1,0 +1,292 @@
+.modal-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.title h2 {
+  margin: 0;
+  font-family: "Baloo2-SemiBold";
+  // letter-spacing: 0.5px;
+  font-size: 20px;
+  color: #343434;
+}
+
+.content p {
+  line-height: 1.4;
+  font-size: 1.1rem;
+}
+
+.content .current {
+  color: rgb(24, 71, 129);
+  font-weight: 700;
+}
+
+.mode-switcher {
+  display: flex;
+  justify-content: end;
+  align-items: center;
+  align-self: end;
+  margin-top: 25px;
+  font-family: "Baloo2-SemiBold";
+  // letter-spacing: 0.5px;
+  font-size: 19px;
+}
+
+.mode-switcher-manually.mode-switcher-selected {
+  background: #ffe7dc;
+  color: #f04e04;
+}
+
+.mode-switcher-auto.mode-switcher-selected {
+  background: #ffe7dc;
+  color: #f04e04;
+}
+
+.mode-switcher-manually {
+  width: 50%;
+  height: 50px;
+  border-radius: 10px 0px 0px 10px;
+  background: #f5f5f5;
+  color: #343434;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: filter 0.2s ease;
+}
+
+.mode-switcher-auto {
+  width: 50%;
+  height: 50px;
+  border-radius: 0px 10px 10px 0px;
+  background: #f5f5f5;
+  color: #343434;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: filter 0.2s ease;
+}
+
+.mode-switcher-manually:hover {
+  filter: brightness(94%);
+}
+
+.mode-switcher-auto:hover {
+  filter: brightness(94%);
+}
+
+.btn-file-criterias {
+  width: 100%;
+  height: 40px;
+  background-color: #fff1dc;
+  color: #f09204;
+  border-radius: 10px;
+  cursor: pointer;
+  display: flex;
+  font-family: "Baloo2-SemiBold";
+  font-size: 16px;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-add-products {
+  width: 100%;
+  height: 40px;
+  background: #ffe7dc;
+  color: #f04e04;
+  border-radius: 10px;
+  cursor: pointer;
+  display: flex;
+  font-family: "Baloo2-SemiBold";
+  font-size: 16px;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-add-products.scrape-products {
+  min-width: 200px;
+  max-width: 300px;
+}
+
+.btn-add-products:hover {
+  filter: brightness(94%);
+}
+
+.links-textarea {
+  width: calc(100% - 40px);
+  height: calc(100% - 40px);
+  border: none;
+  background-color: transparent;
+  outline-color: transparent;
+  resize: none;
+  color: #8b8b8b;
+  font-family: "Baloo2-SemiBold";
+  // font-weight: 600;
+  font-size: 16px;
+  padding: 20px;
+}
+
+.file-div {
+  border: 2px dashed transparent;
+  cursor: pointer;
+}
+
+.file-div:hover {
+  border: 2px dashed #8b8b8b;
+  border-radius: 10px;
+}
+
+.file-div.not-allowed-cursor:hover {
+  border: 2px dashed transparent;
+}
+
+.file-div.file-dragged-over.not-allowed-cursor {
+  border: 2px dashed transparent;
+}
+
+.file-div.file-dragged-over {
+  border: 2px dashed #8b8b8b;
+  border-radius: 10px;
+}
+
+.file-name-and-cross {
+  display: flex;
+  margin-left: 10px;
+  margin-top: -35px;
+  font-family: "Baloo2-SemiBold";
+}
+
+.file-name {
+  color: #343434;
+}
+
+.file-cross {
+  color: #f04e04;
+  margin-left: 10px;
+  font-size: 22px;
+  cursor: pointer;
+  margin-top: -6px;
+}
+
+.blured-image {
+  filter: contrast(0.3) blur(2px);
+}
+
+.blured-image-background {
+  filter: blur(2px);
+}
+
+.not-allowed-cursor {
+  cursor: not-allowed;
+}
+
+.caption-textarea-wrapper {
+  flex: 0 0 70%;
+  margin-right: 27px;
+  display: flex;
+  flex-direction: column;
+}
+
+.textarea-wrapper {
+  background: #f5f5f5;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+}
+
+.auto-text-wrapper {
+  width: 100%;
+  margin-top: 15px;
+  font-family: "Baloo2";
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.auto-text-1 {
+  display: flex;
+}
+
+.auto-text-2 {
+  display: flex;
+  margin-top: 3px;
+}
+
+.support-link {
+  color: #f04e04;
+  text-decoration: underline;
+}
+
+.excl-mark-icon {
+  margin-right: 8px;
+}
+
+.main-content-area {
+  display: flex;
+  flex: 0 0 80%;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.main-content-area-auto {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  gap: 25px;
+}
+
+.auto-link-and-input {
+  font-family: "Baloo2";
+  font-weight: 600;
+  font-size: 14px;
+  min-width: 500px;
+}
+
+.auto-enter-link {
+  display: flex;
+}
+
+.auto-link-input {
+  height: 40px;
+  width: 100%;
+  border-radius: 10px;
+  border: none;
+  background: #f5f5f5;
+  padding: 0;
+  padding-left: 10px;
+  padding-right: 10px;
+  margin-top: 5px;
+  color: black;
+  font-family: Baloo2;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  transition: filter 0.2s ease;
+}
+
+.chain-icon {
+  margin-right: 8px;
+}
+
+.clock-icon {
+  margin-left: 1px;
+}
+
+.in-development-text {
+  display: flex;
+  font-family: "BALOO2-SEMIBOLD";
+  font-size: 20px;
+  cursor: pointer;
+}

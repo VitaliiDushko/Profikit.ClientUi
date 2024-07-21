@@ -56,3 +56,10 @@ body {
   --mat-snack-bar-button-color: white;
   --mdc-snackbar-supporting-text-color: white;
 }
+
+.no-select {
+  -webkit-user-select: none; /* Safari */
+  -moz-user-select: none; /* Firefox */
+  -ms-user-select: none; /* Internet Explorer/Edge */
+  user-select: none; /* Standard */
+}
