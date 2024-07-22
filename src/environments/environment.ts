@@ -39,6 +39,7 @@ export const environment: EnvironmentConfig = {
     getStores: '/api/v1/shops/stores',
     addMyStore: '/api/v1/shops/stores',
     removeMyStore: '/api/v1/shops/stores',
+    removeCompetitor: '/api/v1/shops/competitors',
     updateMyStore: '/api/v1/shops/stores',
     getCompetitors: '/api/v1/shops/competitors',
     addCompetitor: '/api/v1/shops/competitors',

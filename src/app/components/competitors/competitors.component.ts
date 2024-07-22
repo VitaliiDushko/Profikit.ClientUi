@@ -135,15 +135,15 @@ export class CompetitorsComponent implements OnInit {
       },
       {
         title: 'Confirm removal',
-        message: `Are you sure you want to remove this store and all associated products?`,
+        message: `Are you sure you want to remove this competitor and all associated products?`,
         data: this.menuOpenedForThisId,
       } as ModalConfirmModel,
       ({ confirmed, data }) => {
         if (confirmed) {
-          this.messageForSuccessAsyncOperation = 'Store removed successfully';
+          this.messageForSuccessAsyncOperation =
+            'Competitor removed successfully';
           this.messageForFailedAsyncOperation = 'An error occurred. Try again.';
-
-          // this.competitorsStore.removeStore(data);
+          this.competitorsStore.removeCompetitor(data);
         }
       }
     );

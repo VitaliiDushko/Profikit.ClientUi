@@ -23,4 +23,5 @@ export interface ProfikitUrls {
   addCompetitor: string;
   updateMyStore: string;
   removeMyStore: string;
+  removeCompetitor: string;
 }

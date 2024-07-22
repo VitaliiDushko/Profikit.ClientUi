@@ -72,6 +72,36 @@ export const CompetitorsStore = signalStore(
         })
       )
     ),
+    removeCompetitor: rxMethod<string>(
+      pipe(
+        tap(() =>
+          patchState(store, {
+            isLoading: true,
+            asyncOperationResult: AsyncOperationResult.InProgress,
+          })
+        ),
+        switchMap((id) => {
+          return compService.removeCompetitor(id).pipe(
+            tapResponse({
+              next: (res) => {
+                patchState(store, removeEntity(id));
+                patchState(store, {
+                  isLoading: false,
+                  asyncOperationResult: AsyncOperationResult.Success,
+                });
+              },
+              error: (err) => {
+                console.error(err);
+                patchState(store, {
+                  isLoading: false,
+                  asyncOperationResult: AsyncOperationResult.Error,
+                });
+              },
+            })
+          );
+        })
+      )
+    ),
     emptyStore(): void {
       patchState(store, removeAllEntities());
       patchState(store, (state) => {
