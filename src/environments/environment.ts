@@ -4,7 +4,7 @@ import { ProfikitUrls } from '../app/models/profikit-urls.model';
 
 export const environment: EnvironmentConfig = {
   production: true,
-  version: '1.0.42',
+  version: '1.0.43',
   auth: {
     config: {
       realm: 'main-realm',
@@ -41,6 +41,7 @@ export const environment: EnvironmentConfig = {
     removeMyStore: '/api/v1/shops/stores',
     removeCompetitor: '/api/v1/shops/competitors',
     updateMyStore: '/api/v1/shops/stores',
+    updateCompetitor: '/api/v1/shops/competitors',
     getCompetitors: '/api/v1/shops/competitors',
     addCompetitor: '/api/v1/shops/competitors',
   } as ProfikitUrls,

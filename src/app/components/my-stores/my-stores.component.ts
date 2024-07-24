@@ -114,9 +114,11 @@ export class MyStoresComponent implements OnInit {
         smallMode: true,
       },
       {
-        storeId: this.menuOpenedForThisId,
+        storeCompetitorId: this.menuOpenedForThisId,
         isSync: store?.isSync || false,
         syncIntervalDays: store?.syncIntervalDays || 0,
+        domainName: store?.domain,
+        isForCompetitor: false,
       } as ModalManagingStoreModel,
       (data) => {}
     );

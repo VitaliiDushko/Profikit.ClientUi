@@ -1,5 +1,7 @@
 export interface ModalManagingStoreModel {
-  storeId: string;
+  isForCompetitor: boolean;
+  domainName: string;
+  storeCompetitorId: string;
   isSync: boolean;
   syncIntervalDays: number;
 }

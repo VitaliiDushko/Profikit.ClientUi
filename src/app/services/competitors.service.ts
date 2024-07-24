@@ -31,6 +31,35 @@ export class CompetitorsService {
     );
   }
 
+  updateCompetitor(
+    competitorId: string,
+    isSync: boolean,
+    syncIntervalDays: number
+  ): Observable<any> {
+    return this.http
+      .put(`${this.urls.updateCompetitor}/${competitorId}`, {
+        isSync,
+        syncIntervalDays,
+      })
+      .pipe(
+        catchError((error: HttpErrorResponse) => {
+          if (error.status === 404) {
+            // Handle 404 Not Found
+            console.error('404 Not Found', error.message);
+            return throwError(() => new Error('Competitor not found'));
+          } else if (error.status === 500) {
+            // Handle 500 Internal Server Error
+            console.error('500 Internal Server Error', error.message);
+            return throwError(() => new Error('Internal server error'));
+          } else {
+            // Handle other errors
+            console.error('An error occurred', error.message);
+            return throwError(() => new Error('An error occurred'));
+          }
+        })
+      );
+  }
+
   removeCompetitor(competitorId: string): Observable<any> {
     return this.http
       .delete(`${this.urls.removeCompetitor}/${competitorId}`)

@@ -72,6 +72,52 @@ export const CompetitorsStore = signalStore(
         })
       )
     ),
+    updateCompetitor: rxMethod<{
+      id: string;
+      isSync: boolean;
+      syncIntervalDays: number;
+    }>(
+      pipe(
+        debounceTime(300),
+        tap(() =>
+          patchState(store, {
+            isLoading: true,
+            asyncOperationResult: AsyncOperationResult.InProgress,
+          })
+        ),
+        switchMap((param) => {
+          return compService
+            .updateCompetitor(param.id, param.isSync, param.syncIntervalDays)
+            .pipe(
+              tapResponse({
+                next: (res) => {
+                  patchState(
+                    store,
+                    updateEntity({
+                      id: param.id,
+                      changes: {
+                        isSync: param.isSync,
+                        syncIntervalDays: param.syncIntervalDays,
+                      },
+                    })
+                  );
+                  patchState(store, {
+                    isLoading: false,
+                    asyncOperationResult: AsyncOperationResult.Success,
+                  });
+                },
+                error: (err) => {
+                  console.error(err);
+                  patchState(store, {
+                    isLoading: false,
+                    asyncOperationResult: AsyncOperationResult.Error,
+                  });
+                },
+              })
+            );
+        })
+      )
+    ),
     removeCompetitor: rxMethod<string>(
       pipe(
         tap(() =>

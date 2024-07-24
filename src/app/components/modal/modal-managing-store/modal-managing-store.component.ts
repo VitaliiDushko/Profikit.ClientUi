@@ -15,6 +15,7 @@ import { ModalManagingStoreModel } from './modal-managing-store.model';
 import { RouterLink } from '@angular/router';
 import { StoresStore } from '../../../store/stores.store';
 import { AsyncOperationResult } from '../../../models/async-operation-result.model';
+import { CompetitorsStore } from '../../../store/competitors.store';
 
 @Component({
   selector: 'modal-managing-store',
@@ -26,9 +27,11 @@ import { AsyncOperationResult } from '../../../models/async-operation-result.mod
 export class ModalManagingStoreComponent
   implements IModal<ModalManagingStoreModel, boolean>
 {
-  private store = inject(StoresStore);
-  private modalService = inject(ModalService);
-  private storeId: string = '';
+  private isForCompetitor = true;
+  private competitorStore = inject(CompetitorsStore);
+  private storeStore = inject(StoresStore);
+  private storeCompetitorId: string = '';
+  domainName: string = '';
   errorMessage: string = '';
   isSynced: boolean = false;
   syncFrequency: number = 0;
@@ -36,6 +39,9 @@ export class ModalManagingStoreComponent
   minFrequency: number = 2;
   maxFrequency: number = 365;
   stepFrequency: number = 1;
+  get modalName(): string {
+    return `MANAGING ${this.isForCompetitor ? 'COMPETITOR' : 'STORE'}`;
+  }
 
   validateValue() {
     if (this.syncFrequency < this.minFrequency) {
@@ -52,23 +58,34 @@ export class ModalManagingStoreComponent
   constructor() {}
 
   isLoading = false;
-  isStoreAdded = false;
+  isStoreCompetitorAdded = false;
   setData(data: ModalManagingStoreModel): void {
+    this.isForCompetitor = data.isForCompetitor;
     this.isSynced = data.isSync;
     this.syncFrequency = data.syncIntervalDays;
-    this.storeId = data.storeId;
+    this.storeCompetitorId = data.storeCompetitorId;
+    this.domainName = data.domainName;
   }
   getData(): boolean {
-    return this.isStoreAdded;
+    return this.isStoreCompetitorAdded;
   }
   urlToStore: string = '';
-  updateStore() {
+
+  updateCompetitorOrStore() {
     this.isLoading = true;
     this.updatedClicked = true;
-    this.store.updateStore({
-      id: this.storeId,
-      isSync: this.isSynced,
-      syncIntervalDays: this.syncFrequency,
-    });
+    if (this.isForCompetitor) {
+      this.competitorStore.updateCompetitor({
+        id: this.storeCompetitorId,
+        isSync: this.isSynced,
+        syncIntervalDays: this.syncFrequency,
+      });
+    } else {
+      this.storeStore.updateStore({
+        id: this.storeCompetitorId,
+        isSync: this.isSynced,
+        syncIntervalDays: this.syncFrequency,
+      });
+    }
   }
 }

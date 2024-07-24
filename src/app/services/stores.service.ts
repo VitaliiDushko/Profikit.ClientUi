@@ -37,7 +37,7 @@ export class StoresService {
     syncIntervalDays: number
   ): Observable<any> {
     return this.http
-      .put(`${this.urls.removeMyStore}/${storeId}`, {
+      .put(`${this.urls.updateMyStore}/${storeId}`, {
         isSync,
         syncIntervalDays,
       })
