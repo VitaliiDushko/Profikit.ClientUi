@@ -59,6 +59,8 @@ export class SidebarComponent implements OnInit {
   isMenuCollapsed = this.store.isMenuCollapsed;
   firstPartOfEmail: string = '';
   secondPartOfEmail: string = '';
+  isProfileDropdownOpen = false;
+
   constructor(private readonly authService: AuthService) {}
 
   async ngOnInit() {
@@ -68,6 +70,20 @@ export class SidebarComponent implements OnInit {
     if (temp?.length > 1) {
       this.firstPartOfEmail = this.email.split('@')[0];
       this.secondPartOfEmail = this.email.split('@')[1];
+    }
+  }
+
+  toogleProfileDropdown() {
+    console.log('toogleProfileDropdown: before', this.isProfileDropdownOpen);
+    if (this.isMenuCollapsed()) {
+      this.store.updateMenuState(false);
+      setTimeout(() => {
+        this.isProfileDropdownOpen = true;
+        console.log('toogleProfileDropdown: after', this.isProfileDropdownOpen);
+      });
+    } else {
+      this.isProfileDropdownOpen = !this.isProfileDropdownOpen;
+      console.log('toogleProfileDropdown: after', this.isProfileDropdownOpen);
     }
   }
 
@@ -85,6 +101,9 @@ export class SidebarComponent implements OnInit {
   }
 
   toogleSidebar() {
+    if (this.isProfileDropdownOpen) {
+      this.isProfileDropdownOpen = false;
+    }
     this.store.updateMenuState(!this.isMenuCollapsed());
   }
 

@@ -1,13 +1,18 @@
 /* custom-dropdown.component.css */
 .dropdown-container {
   position: relative;
-  width: 265px;
   font-family: "Baloo2-SemiBold";
   display: flex;
-  width: 240px;
+  width: 210px;
   font-size: 16px;
   color: #343434;
   z-index: 1001;
+}
+
+@media (max-width: 1750px) {
+  .dropdown-container {
+    width: 168px;
+  }
 }
 
 .selected-option {
@@ -19,6 +24,12 @@
   border-radius: 10px;
   height: 42px;
   width: 100%;
+}
+
+.selected-option.hidden {
+  opacity: 0;
+  transition: transform 0.5s ease-in-out, opacity 0.5s ease-in-out;
+  transform: translateX(-200%);
 }
 
 .color-box {
@@ -38,13 +49,19 @@
 .options-container {
   position: absolute;
   top: 100%;
-  left: -20px;
+  left: -46px;
   width: 261px;
   height: 130px;
   background-color: #f1f1f1;
   overflow-y: auto;
   border-radius: 10px;
   z-index: 1001;
+}
+
+@media (max-width: 1750px) {
+  .options-container {
+    width: 215px;
+  }
 }
 
 .option {

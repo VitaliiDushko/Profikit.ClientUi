@@ -1,6 +1,6 @@
 <div class="dropdown-container">
-     <ng-content class="icon"></ng-content>
-     <div class="selected-option"
+     <div class="selected-option no-select"
+          [class.hidden]="isMenuCollapsed"
           (click)="toggleDropdown()">
           {{selectedItem.value}}
           <div class="arrow">
@@ -12,7 +12,7 @@
      <div class="options-container"
           [style.height]="heightForOptions"
           *ngIf="isOpen">
-          <div class="option"
+          <div class="option no-select"
                *ngFor="let item of items"
                (click)="selectItem(item)">
                {{item.value}}

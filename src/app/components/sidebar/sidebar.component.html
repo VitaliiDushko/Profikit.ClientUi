@@ -22,20 +22,23 @@
   <nav class="nav-menu">
     <ul>
       <li>
-        <a class="menu-anchor">
+        <a class="menu-anchor profile-menu-anchor"
+           (click)="toogleProfileDropdown()">
           <div class="menu-block">
-            <div class="menu-name"
-                 style="z-index: 1001;"
+            <img class="profile-icon"
+                 src="assets/icons/main_profile_menuicon.svg"
+                 [class.hidden-menu]="isMenuCollapsed()"
+                 alt="icon">
+            <div class="menu-name profile-menu-name"
+                 style="z-index: 1001; display: flex;"
                  [class.hidden]="isMenuCollapsed()">
               <dropdown [items]="profilesToSelect()"
+                        [isOpen]="isProfileDropdownOpen"
                         [selectedItem]="selectedProfile()"
                         (itemSelected)="onProfileSelected($event)">
-                <img style="margin-left: -10px;"
-                     src="assets/icons/main_profile_menuicon.svg"
-                     alt="icon">
                 <div class="last-item"
                      (click)="manageProfiles()">
-                  <button class="create-profile-button">
+                  <button class="create-profile-button no-select">
                     <span>MANAGE PROFILES</span>
                     <img src="assets/icons/pencil_icon.svg"
                          class="pencil-icon"

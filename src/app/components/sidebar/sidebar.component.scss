@@ -190,6 +190,16 @@
   transition: margin 0.5s ease-in-out;
 }
 
+.profile-icon {
+  transition: margin 0.5s ease-in-out;
+  margin-left: 2px;
+}
+
+.profile-icon.hidden-menu {
+  margin-left: 20px;
+  transition: margin 0.5s ease-in-out;
+}
+
 .collapsed .nav-menu li a.menu-anchor {
   width: 85px;
 }
