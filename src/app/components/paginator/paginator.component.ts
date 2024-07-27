@@ -3,6 +3,7 @@ import { GoodsStore } from '../../store/goods.store';
 import { AppStateStore } from '../../store/app-state.store';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
   selector: 'paginator',
@@ -14,6 +15,8 @@ import { CommonModule } from '@angular/common';
 export class PaginatorComponent {
   private readonly appStateStore = inject(AppStateStore);
   private readonly productsStore = inject(GoodsStore);
+  private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
   products = this.productsStore.entities;
   currentPage = this.appStateStore.productsCurrentPage;
   totalPages = this.appStateStore.productsTotalPages;
@@ -29,8 +32,9 @@ export class PaginatorComponent {
           numberOfProducts > 0
             ? Math.ceil(numberOfProducts / this.itemsPerPage() || 12)
             : 1;
+        console.log('paginator constructor:', numberOfProducts > 0);
         this.appStateStore.updateProductPageState(
-          numberOfProducts > 0 ? undefined : 1,
+          undefined,
           productTotalPages,
           this.itemsPerPage() || 12
         );
@@ -42,6 +46,7 @@ export class PaginatorComponent {
   onItemsOnPageSelected(target: any) {
     const itemsOnPage = +target.value;
     const productTotalPages = Math.ceil(this.products().length / itemsOnPage);
+    console.log('onItemsOnPageSelected:');
     this.appStateStore.updateProductPageState(
       1,
       productTotalPages,
@@ -56,6 +61,7 @@ export class PaginatorComponent {
     }
     currentPage = currentPage - 1;
     this.appStateStore.updateProductPageState(currentPage);
+    this.updateUrl();
   }
 
   onNextPageClick() {
@@ -65,6 +71,7 @@ export class PaginatorComponent {
     }
     currentPage = currentPage + 1;
     this.appStateStore.updateProductPageState(currentPage);
+    this.updateUrl();
   }
 
   pages = computed(() => {
@@ -95,6 +102,15 @@ export class PaginatorComponent {
     const pageNum = +pageNumber;
     if (!Number.isNaN(pageNum) && pageNum !== this.currentPage()) {
       this.appStateStore.updateProductPageState(pageNum);
+      this.updateUrl();
     }
+  }
+
+  private updateUrl() {
+    this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: { page: this.currentPage() },
+      queryParamsHandling: 'merge', // Preserve other query parameters
+    });
   }
 }

@@ -220,6 +220,12 @@
   color: #343434;
 }
 
+.nav-menu li a.menu-anchor.selected {
+  background-color: #f1f1f1;
+  cursor: pointer;
+  color: #343434;
+}
+
 .nav-menu li.separator-parent:hover {
   background-color: white;
   cursor: default;

@@ -100,7 +100,9 @@ export class CompetitorsProductsListComponent {
   }
 
   backToProducts() {
-    this.router.navigate(['/products/all']);
+    this.router.navigate(['/products/all'], {
+      queryParams: { page: this.appStateStore.productsCurrentPage() },
+    });
   }
 
   sortData(column: string) {

@@ -11,7 +11,7 @@ import {
 import { CommonModule } from '@angular/common';
 import { GoodCardComponent } from '../good-card/good-card.component';
 import { Good } from '../../models/good.model';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { GoodsStore } from '../../store/goods.store';
 import { GoodRowComponent } from '../good-row/good-row.component';
 import {
@@ -59,6 +59,7 @@ export class GoodsGridComponent implements OnInit {
   private readonly userStore = inject(UserStore);
   private readonly store = inject(GoodsStore);
   private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
   private readonly modalService = inject(ModalService);
   private goods = this.store.entities;
   selectedGoods = this.store.selectedGoods;
@@ -106,7 +107,17 @@ export class GoodsGridComponent implements OnInit {
     }
   });
 
-  ngOnInit(): void {}
+  ngOnInit(): void {
+    this.route.queryParams.subscribe((params) => {
+      const page = params['page'];
+      const pageNum = +page;
+      if (pageNum) {
+        if (!Number.isNaN(pageNum) && pageNum !== this.productsCurrentPage()) {
+          this.appStateStore.updateProductPageState(pageNum);
+        }
+      }
+    });
+  }
 
   onCardClick(good: Good) {
     if (this.isSelectMode()) {

@@ -17,14 +17,7 @@ import {
   styleUrl: './dropdown.component.scss',
 })
 export class DropdownComponent implements OnInit {
-  @Input() set isOpen(value: boolean) {
-    console.log('set isOpen:', value);
-    this._isOpen = value;
-  }
-  get isOpen(): boolean {
-    return this._isOpen;
-  }
-  private _isOpen = false;
+  @Input() isOpen: boolean = false;
 
   @Output() itemSelected = new EventEmitter<{ id: string; value: string }>();
   @Input() items: Array<{ id: string; value: string }> = [];
@@ -46,7 +39,6 @@ export class DropdownComponent implements OnInit {
       event.target.className !== 'menu-name profile-menu-name' &&
       event.target.className !== 'menu-anchor profile-menu-anchor'
     ) {
-      debugger;
       this.closeDropdown();
     }
   }
@@ -55,7 +47,7 @@ export class DropdownComponent implements OnInit {
 
   toggleDropdown() {
     // console.log('toggleDropdown before:', this.isOpen);
-    // this.isOpen = !this.isOpen;
+    this.isOpen = !this.isOpen;
     // console.log('toggleDropdown after:', this.isOpen);
   }
 

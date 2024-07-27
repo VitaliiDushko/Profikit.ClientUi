@@ -78,6 +78,9 @@ export const AppStateStore = signalStore(
       productsTotalPages: number | undefined = undefined,
       productsItemsOnPage: number | undefined = undefined
     ): void {
+      console.log(
+        `updateProductPageState: productsCurrentPage = ${productsCurrentPage}; productsTotalPages = ${productsTotalPages}; productsItemsOnPage = ${productsItemsOnPage}`
+      );
       patchState(store, (state) => {
         const pCp =
           productsCurrentPage === undefined
@@ -100,6 +103,7 @@ export const AppStateStore = signalStore(
       });
     },
     updateMenuState(isCollapsed: boolean): void {
+      console.log('updateMenuState:', isCollapsed);
       patchState(store, (state) => {
         const newState = {
           ...state,

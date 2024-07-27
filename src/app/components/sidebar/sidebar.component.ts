@@ -1,4 +1,12 @@
-import { Component, OnInit, ViewChild, computed, inject } from '@angular/core';
+import {
+  ChangeDetectorRef,
+  Component,
+  OnInit,
+  ViewChild,
+  computed,
+  effect,
+  inject,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { AuthService } from '../../auth/auth.service';
 import { KeycloakProfile } from 'keycloak-js';
@@ -24,12 +32,19 @@ export class SidebarComponent implements OnInit {
    *
    */
   onProfileSelected(profileSelected: { id: string; value: string }) {
+    if (this.collapseMenuAfterProfileSelected) {
+      this.collapseMenuAfterProfileSelected = false;
+      this.skipToggleProfileDropdown = true;
+      this.store.updateMenuState(!this.isMenuCollapsed());
+    }
     this.userStore.selectProfile(profileSelected.id);
   }
   private readonly store = inject(AppStateStore);
   private readonly userStore = inject(UserStore);
   private readonly modalService = inject(ModalService);
   private selectedProfileId = this.userStore.selectedProfileId;
+  private collapseMenuAfterProfileSelected = false;
+  private skipToggleProfileDropdown = false;
   private profikitProfiles = this.userStore.profiles;
   @ViewChild(DropdownComponent) dropdownComponent!: DropdownComponent;
   profilesToSelect = computed(() => {
@@ -61,7 +76,10 @@ export class SidebarComponent implements OnInit {
   secondPartOfEmail: string = '';
   isProfileDropdownOpen = false;
 
-  constructor(private readonly authService: AuthService) {}
+  constructor(
+    private readonly authService: AuthService,
+    private readonly changeDetectorRef: ChangeDetectorRef
+  ) {}
 
   async ngOnInit() {
     this.userProfile = await this.authService.getUserProfile();
@@ -74,16 +92,19 @@ export class SidebarComponent implements OnInit {
   }
 
   toogleProfileDropdown() {
-    console.log('toogleProfileDropdown: before', this.isProfileDropdownOpen);
+    if (this.skipToggleProfileDropdown) {
+      this.skipToggleProfileDropdown = false;
+      return;
+    }
     if (this.isMenuCollapsed()) {
       this.store.updateMenuState(false);
-      setTimeout(() => {
-        this.isProfileDropdownOpen = true;
-        console.log('toogleProfileDropdown: after', this.isProfileDropdownOpen);
-      });
+      this.collapseMenuAfterProfileSelected = true;
+      this.isProfileDropdownOpen = true;
+      this.changeDetectorRef.detectChanges();
     } else {
-      this.isProfileDropdownOpen = !this.isProfileDropdownOpen;
-      console.log('toogleProfileDropdown: after', this.isProfileDropdownOpen);
+      setTimeout(() => {
+        this.isProfileDropdownOpen = !this.isProfileDropdownOpen;
+      });
     }
   }
 
@@ -109,6 +130,10 @@ export class SidebarComponent implements OnInit {
 
   logout() {
     this.authService.logout();
+  }
+
+  isCurrentRoute(route: string) {
+    return this.store.currentPagePath().startsWith(route);
   }
 
   async getUserProfile(): Promise<string | undefined> {
