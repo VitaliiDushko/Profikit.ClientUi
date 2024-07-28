@@ -17,8 +17,7 @@ import {
   styleUrl: './dropdown.component.scss',
 })
 export class DropdownComponent implements OnInit {
-  @Input() isOpen: boolean = false;
-
+  @Input() isOpen = false;
   @Output() itemSelected = new EventEmitter<{ id: string; value: string }>();
   @Input() items: Array<{ id: string; value: string }> = [];
   @Input() isMenuCollapsed = false;
@@ -46,20 +45,16 @@ export class DropdownComponent implements OnInit {
   ngOnInit() {}
 
   toggleDropdown() {
-    // console.log('toggleDropdown before:', this.isOpen);
     this.isOpen = !this.isOpen;
-    // console.log('toggleDropdown after:', this.isOpen);
   }
 
   selectItem(item: { id: string; value: string }) {
-    console.log('selectItem:');
     this.selectedItem = item;
     this.isOpen = false;
     this.itemSelected.emit(this.selectedItem);
   }
 
   closeDropdown() {
-    console.log('closeDropdown:');
     this.isOpen = false;
   }
 }

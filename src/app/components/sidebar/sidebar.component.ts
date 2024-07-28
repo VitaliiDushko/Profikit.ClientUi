@@ -99,8 +99,10 @@ export class SidebarComponent implements OnInit {
     if (this.isMenuCollapsed()) {
       this.store.updateMenuState(false);
       this.collapseMenuAfterProfileSelected = true;
-      this.isProfileDropdownOpen = true;
-      this.changeDetectorRef.detectChanges();
+      setTimeout(() => {
+        this.isProfileDropdownOpen = true;
+        this.changeDetectorRef.detectChanges();
+      });
     } else {
       setTimeout(() => {
         this.isProfileDropdownOpen = !this.isProfileDropdownOpen;
