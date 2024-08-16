@@ -63,7 +63,7 @@
         <a class="menu-anchor"
            [class.selected]="isCurrentRoute('/analytics')"
            [routerLink]="['/analytics']">
-          <div class="menu-block">
+          <div class="menu-block" [class.menu-block-small]="isMenuCollapsed()">
             <img src="assets/icons/analytics_menuicon.svg"
                  alt="icon">
             <div class="menu-name"
@@ -75,7 +75,7 @@
         <a class="menu-anchor"
            [class.selected]="isCurrentRoute('/products')"
            [routerLink]="['/products']">
-          <div class="menu-block">
+          <div class="menu-block" [class.menu-block-small]="isMenuCollapsed()">
             <img src="assets/icons/products_menuicon.svg"
                  alt="icon">
             <div class="menu-name"
@@ -87,7 +87,7 @@
         <a class="menu-anchor"
            [class.selected]="isCurrentRoute('/my-stores')"
            [routerLink]="['/my-stores']">
-          <div class="menu-block">
+          <div class="menu-block" [class.menu-block-small]="isMenuCollapsed()">
             <img src="assets/icons/mystores_menuicon.svg"
                  alt="icon">
             <div class="menu-name"
@@ -99,7 +99,7 @@
         <a class="menu-anchor"
            [class.selected]="isCurrentRoute('/competitors')"
            [routerLink]="['/competitors']">
-          <div class="menu-block">
+          <div class="menu-block" [class.menu-block-small]="isMenuCollapsed()">
             <img src="assets/icons/competitors_menuicon.svg"
                  alt="icon">
             <div class="menu-name"
@@ -111,7 +111,7 @@
         <a class="menu-anchor"
            [class.selected]="isCurrentRoute('/categories-brands')"
            [routerLink]="['/categories-brands']">
-          <div class="menu-block">
+          <div class="menu-block" [class.menu-block-small]="isMenuCollapsed()">
             <img src="assets/icons/categories_brands_menuicon.svg"
                  alt="icon">
             <div class="menu-name"
@@ -124,7 +124,7 @@
         <a class="menu-anchor"
            [class.selected]="isCurrentRoute('/support')"
            [routerLink]="['/support']">
-          <div class="menu-block">
+          <div class="menu-block" [class.menu-block-small]="isMenuCollapsed()">
             <img src="assets/icons/support.svg"
                  alt="icon">
             <div class="menu-name"
@@ -136,7 +136,7 @@
         <a class="menu-anchor"
            [class.selected]="isCurrentRoute('/settings')"
            [routerLink]="['/settings']">
-          <div class="menu-block">
+          <div class="menu-block" [class.menu-block-small]="isMenuCollapsed()">
             <img src="assets/icons/settings_menuicon.svg"
                  alt="icon">
             <div class="menu-name"
@@ -148,7 +148,7 @@
         <a class="menu-anchor"
            role="button"
            (click)="logout()">
-          <div class="menu-block">
+          <div class="menu-block" [class.menu-block-small]="isMenuCollapsed()">
             <img src="assets/icons/logout_menuicon.svg"
                  alt="icon">
             <div class="menu-name"
