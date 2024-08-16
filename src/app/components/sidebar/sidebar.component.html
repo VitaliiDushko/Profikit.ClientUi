@@ -23,8 +23,9 @@
     <ul>
       <li>
         <a class="menu-anchor profile-menu-anchor"
-           (click)="toogleProfileDropdown()">
-          <div class="menu-block">
+           (click)="toogleProfileDropdown()"
+           [ngClass]="{'dropdown-open': isProfileDropdownOpen}">
+          <div class="menu-block" [class.menu-block-small]="isMenuCollapsed()">
             <img class="profile-icon"
                  src="assets/icons/main_profile_menuicon.svg"
                  [class.hidden-menu]="isMenuCollapsed()"

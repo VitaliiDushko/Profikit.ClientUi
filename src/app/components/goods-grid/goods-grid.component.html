@@ -59,6 +59,9 @@
                 [selected]="!!selectedGoods()[good.id]"></good-row>
     </div>
   </div>
+  <div *ngIf="filteredGoods() && !isLoading()" class="empty_box">
+    <img src="assets/images/empty-box.png" alt="icon"/>
+  </div>
   <spinner [StylesForOverlay]="'position: absolute; height: calc(100vh - 150px); margin-top: 119px;'"
            *ngIf="isLoading()"></spinner>
 </div>

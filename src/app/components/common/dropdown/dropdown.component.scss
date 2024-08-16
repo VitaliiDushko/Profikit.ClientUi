@@ -20,10 +20,9 @@
   align-items: center;
   justify-content: space-between;
   cursor: pointer;
-  padding-left: 10px;
   border-radius: 10px;
   height: 42px;
-  width: 100%;
+  width: 100%;  
 }
 
 .selected-option.hidden {
@@ -40,21 +39,30 @@
 }
 
 .arrow {
+  flex-shrink: 0;
   margin-left: auto;
-  margin-right: 8px;
+  margin-right: 20px;
   font-size: 20px;
-  font-family: "";
+  margin-top: 3px;
+}
+
+.text-container {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  margin-right: 10px;
 }
 
 .options-container {
   position: absolute;
   top: 100%;
-  left: -46px;
+  left: -47px;
   width: 261px;
   height: 130px;
   background-color: #f1f1f1;
   overflow-y: auto;
-  border-radius: 10px;
+  border-radius:0px  0px 10px 10px;
   z-index: 1001;
 }
 

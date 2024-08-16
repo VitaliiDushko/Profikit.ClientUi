@@ -27,6 +27,7 @@ export class DropdownComponent implements OnInit {
     const height = this.items.length * 41 + 46 + 'px';
     return height;
   }
+  @Output() closed = new EventEmitter<void>();
 
   constructor(private eRef: ElementRef) {}
 
@@ -52,9 +53,11 @@ export class DropdownComponent implements OnInit {
     this.selectedItem = item;
     this.isOpen = false;
     this.itemSelected.emit(this.selectedItem);
+    this.closed.emit();
   }
 
   closeDropdown() {
     this.isOpen = false;
+    this.closed.emit();
   }
 }
