@@ -13,7 +13,6 @@ import { MyStoresComponent } from './components/my-stores/my-stores.component';
 //import { AuthGuard } from './auth/auth.guard';
 
 export const routes: Routes = [
-  { path: 'landing', component: LandingPageComponent },
   { path: 'products', redirectTo: '/products/all', pathMatch: 'full' },
   {
     path: 'products',

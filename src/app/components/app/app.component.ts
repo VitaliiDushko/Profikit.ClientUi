@@ -35,9 +35,11 @@ export class AppComponent {
       this.userStore.updateKeycloakProfile(this.userProfile);
     }
   }
-
   public login() {
-    this.keycloak.login();
+    const { origin } = window.location;
+    this.keycloak.login({
+      redirectUri: `${origin}/home`,
+    });
   }
 
   public logout() {
