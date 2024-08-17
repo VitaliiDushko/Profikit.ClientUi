@@ -9,10 +9,10 @@ spec:
   ingressClassName: nginx
   tls:
   - hosts:
-    - dev.profikit.com
-    secretName: dev-all-subs-profikit-tls
+    - portal.dev.profikit.com
+    secretName: dev-all-profikit-new-tls
   rules:
-  - host: dev.profikit.com
+  - host: portal.dev.profikit.com
     http:
       paths:
       - path: /
