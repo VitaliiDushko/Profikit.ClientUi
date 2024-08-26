@@ -29,6 +29,7 @@ export const environment: EnvironmentConfig = {
     scrapeAndParseLink: '/api/v1/links/scrape-and-parse',
     getUserProfiles: '/api/v1/user/profiles',
     getUserTariff: '/api/v1/user/tariff',
+    assignInitialTariff: '/api/v1/user/tariff/assign-initial',
     createUserProfile: '/api/v1/user/profiles',
     getCategories: '/api/v1/categories',
     addCategory: '/api/v1/categories',

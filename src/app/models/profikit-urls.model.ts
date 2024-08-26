@@ -9,6 +9,7 @@ export interface ProfikitUrls {
   scrapeAndParseLink: string;
   getUserProfiles: string;
   getUserTariff: string;
+  assignInitialTariff: string;
   createUserProfile: string;
   getCategories: string;
   getBrands: string;

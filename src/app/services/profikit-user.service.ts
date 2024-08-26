@@ -8,6 +8,7 @@ import { mapCompetitorsProducts, mapGoods } from './mapper.functions';
 import { CompetitorsProduct } from '../models/competitors-product.model';
 import { ProfikitProfile } from '../models/profile.model';
 import { ProfikitTariff } from '../models/tariff.model';
+import { AssignInitialTariff } from '../models/assign-initial-tariff.model';
 
 @Injectable({
   providedIn: 'root',
@@ -33,6 +34,16 @@ export class ProfikitUserService {
         return res;
       })
     );
+  }
+
+  assignInitialTariff(): Observable<AssignInitialTariff> {
+    return this.http
+      .get<AssignInitialTariff>(this.urls.assignInitialTariff)
+      .pipe(
+        map((res) => {
+          return res;
+        })
+      );
   }
 
   createProfile(

@@ -84,6 +84,23 @@ export const UserStore = signalStore(
           return userService.getTariff().pipe(
             tapResponse({
               next: (tariff) => {
+                if (!tariff) {
+                  patchState(store, { isLoading: true });
+                  userService.assignInitialTariff().subscribe((res) => {
+                    const profilesObj = {
+                      [res.profile.id]: {
+                        name: res.profile.name,
+                        scanFrequencyHours: res.profile.scanFrequencyHours,
+                      },
+                    };
+                    patchState(store, {
+                      tariff: res.tariff,
+                      isLoading: false,
+                      profiles: profilesObj,
+                    });
+                  });
+                  return;
+                }
                 patchState(store, {
                   tariff,
                   isLoading: false,
@@ -192,8 +209,8 @@ export const UserStore = signalStore(
   })),
   withHooks({
     onInit: (store) => {
-      store.loadProfiles();
       store.loadTariff();
+      store.loadProfiles();
     },
   })
 );
