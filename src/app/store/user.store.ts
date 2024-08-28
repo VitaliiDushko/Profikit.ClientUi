@@ -11,7 +11,14 @@ import { Good } from '../models/good.model';
 import { inject } from '@angular/core';
 import { ProductsService } from '../services/products.service';
 import { rxMethod } from '@ngrx/signals/rxjs-interop';
-import { debounceTime, distinctUntilChanged, pipe, switchMap, tap } from 'rxjs';
+import {
+  debounceTime,
+  distinctUntilChanged,
+  of,
+  pipe,
+  switchMap,
+  tap,
+} from 'rxjs';
 import { ProfikitUserService } from '../services/profikit-user.service';
 import { KeycloakProfile } from 'keycloak-js';
 import { ProfikitTariff } from '../models/tariff.model';
@@ -82,32 +89,38 @@ export const UserStore = signalStore(
         tap(() => patchState(store, { isLoading: true })),
         switchMap(() => {
           return userService.getTariff().pipe(
-            tapResponse({
-              next: (tariff) => {
-                if (!tariff) {
-                  patchState(store, { isLoading: true });
-                  userService.assignInitialTariff().subscribe((res) => {
-                    const profilesObj = {
-                      [res.profile.id]: {
-                        name: res.profile.name,
-                        scanFrequencyHours: res.profile.scanFrequencyHours,
-                      },
-                    };
-                    patchState(store, {
-                      tariff: res.tariff,
-                      isLoading: false,
-                      profiles: profilesObj,
-                    });
-                  });
-                  return;
-                }
+            switchMap((tariff) => {
+              if (tariff) {
                 patchState(store, {
                   tariff,
                   isLoading: false,
                 });
+                return of(undefined);
+              }
+              return userService.assignInitialTariff();
+            }),
+            tapResponse({
+              next: (initialSettings) => {
+                if (initialSettings) {
+                  const profilesObj = {
+                    [initialSettings.profile.id]: {
+                      name: initialSettings.profile.name,
+                      scanFrequencyHours:
+                        initialSettings.profile.scanFrequencyHours,
+                    },
+                  };
+                  patchState(store, {
+                    tariff: initialSettings.tariff,
+                    isLoading: false,
+                    profiles: profilesObj,
+                    selectedProfileId: initialSettings.profile.id,
+                  });
+                }
               },
-              error: console.error,
-              finalize: () => patchState(store, { isLoading: false }),
+              error: (err) => {
+                console.error(err);
+                patchState(store, { isLoading: false });
+              },
             })
           );
         })

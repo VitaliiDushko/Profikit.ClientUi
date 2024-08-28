@@ -27,7 +27,7 @@ import { ModalManageProfilesModel } from '../modal/modal-manage-profiles/modal-m
   templateUrl: './sidebar.component.html',
   styleUrl: './sidebar.component.scss',
 })
-export class SidebarComponent implements OnInit{
+export class SidebarComponent implements OnInit {
   /**
    *
    */
@@ -39,10 +39,10 @@ export class SidebarComponent implements OnInit{
     }
     this.userStore.selectProfile(profileSelected.id);
     setTimeout(() => {
-      this.isProfileDropdownOpen = false; 
+      this.isProfileDropdownOpen = false;
     }, 50);
   }
-  
+
   private readonly store = inject(AppStateStore);
   private readonly userStore = inject(UserStore);
   private readonly modalService = inject(ModalService);
@@ -92,7 +92,7 @@ export class SidebarComponent implements OnInit{
     this.dropdownComponent.closed.subscribe(() => {
       this.isProfileDropdownOpen = false;
       this.changeDetectorRef.detectChanges();
-      if(this.collapseMenuAfterProfileSelected){
+      if (this.collapseMenuAfterProfileSelected) {
         this.store.updateMenuState(true);
         this.skipToggleProfileDropdown = false;
         this.isToggleInProgress = false;
@@ -104,7 +104,7 @@ export class SidebarComponent implements OnInit{
       this.secondPartOfEmail = this.email.split('@')[1];
     }
   }
-  
+
   toogleProfileDropdown() {
     if (this.skipToggleProfileDropdown) {
       this.skipToggleProfileDropdown = false;
