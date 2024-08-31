@@ -1,13 +1,12 @@
-import { Component, Injector, effect, inject } from '@angular/core';
-import { RouterModule, RouterOutlet } from '@angular/router';
-import { routes } from '../../app.routes';
-import { SharedModule } from '../../shared/shared.module';
+import { Component, Injector, inject } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { KeycloakProfile } from 'keycloak-js';
 import { KeycloakService } from 'keycloak-angular';
 import { UserStore } from '../../store/user.store';
 import { SpinnerComponent } from '../spinner/spinner.component';
 import { AppStateStore } from '../../store/app-state.store';
+import { ModalService } from '../modal/modal.service';
 
 @Component({
   selector: 'app-root',
@@ -25,6 +24,7 @@ export class AppComponent {
   private readonly keycloak = inject(KeycloakService);
   private readonly injector = inject(Injector);
   private readonly appStateStore = inject(AppStateStore);
+  private readonly modalService = this.injector.get(ModalService);
   isLoadingWithSpinner = this.appStateStore.isLoadingWithSpinner;
 
   public async ngOnInit() {
@@ -35,6 +35,7 @@ export class AppComponent {
       this.userStore.updateKeycloakProfile(this.userProfile);
     }
   }
+
   public login() {
     const { origin } = window.location;
     this.keycloak.login({

@@ -94,6 +94,12 @@ export class ModalComponent implements OnInit {
     this.setBodySize(true);
   }
 
+  onModalOverlayClick() {
+    if (!this.options?.noCloseOnBackgroundClick) {
+      this.close();
+    }
+  }
+
   close() {
     if (this.processResult) {
       this.processResult(

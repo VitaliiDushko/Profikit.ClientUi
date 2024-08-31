@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, map } from 'rxjs';
 import { Good } from '../models/good.model';
@@ -9,14 +9,22 @@ import { CompetitorsProduct } from '../models/competitors-product.model';
 import { ProfikitProfile } from '../models/profile.model';
 import { ProfikitTariff } from '../models/tariff.model';
 import { AssignInitialTariff } from '../models/assign-initial-tariff.model';
+import { ModalService } from '../components/modal/modal.service';
+import { ModalCutomerTypeComponent } from '../components/modal/modal-cutomer-type/modal-cutomer-type.component';
+import { ModalCustomerTypeModel } from '../components/modal/modal-cutomer-type/modal-cutomer-type.model';
+import { AppStateStore } from '../store/app-state.store';
 
 @Injectable({
   providedIn: 'root',
 })
 export class ProfikitUserService {
   private urls: ProfikitUrls;
-
-  constructor(private http: HttpClient, private configService: ConfigService) {
+  private appState = inject(AppStateStore);
+  constructor(
+    private http: HttpClient,
+    private configService: ConfigService,
+    private modalService: ModalService
+  ) {
     this.urls = configService.getUrls();
   }
 
@@ -37,13 +45,41 @@ export class ProfikitUserService {
   }
 
   assignInitialTariff(): Observable<AssignInitialTariff> {
-    return this.http
-      .get<AssignInitialTariff>(this.urls.assignInitialTariff)
-      .pipe(
-        map((res) => {
-          return res;
-        })
+    return new Observable<AssignInitialTariff>((observer) => {
+      this.modalService.open(
+        ModalCutomerTypeComponent,
+        {
+          noCloseOnBackgroundClick: false,
+          smallMode: true,
+        },
+        {} as ModalCustomerTypeModel,
+        ({ customerType }) => {
+          console.log('Customer Type Selected');
+          console.log(customerType);
+          this.appState.loadingWithSpinner(true);
+          this.http
+            .get<AssignInitialTariff>(
+              `${this.urls.assignInitialTariff}?customerType=${customerType}`
+            )
+            .pipe(
+              map((res) => {
+                return res;
+              })
+            )
+            .subscribe({
+              next: (res) => {
+                observer.next(res);
+                observer.complete();
+                this.appState.loadingWithSpinner(false);
+              },
+              error: (err) => {
+                observer.error(err);
+                this.appState.loadingWithSpinner(false);
+              },
+            });
+        }
       );
+    });
   }
 
   createProfile(
