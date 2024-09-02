@@ -20,7 +20,13 @@ export type AppState = {
   isMenuCollapsed: boolean;
   isProductList: boolean;
   isLoadingWithSpinner: boolean;
+  language: Languages;
 };
+
+export enum Languages {
+  EN = 'en',
+  PL = 'pl',
+}
 
 const initialState: AppState = {
   title: '',
@@ -34,6 +40,7 @@ const initialState: AppState = {
   isMenuCollapsed: false,
   isProductList: false,
   isLoadingWithSpinner: false,
+  language: Languages.EN,
 };
 
 export const AppStateStore = signalStore(
@@ -123,6 +130,16 @@ export const AppStateStore = signalStore(
         return newState;
       });
     },
+    updateSiteLanguage(language: Languages): void {
+      patchState(store, (state) => {
+        const newState = {
+          ...state,
+          language: language,
+        };
+        localStorage.setItem(ProfikitAppState, JSON.stringify(newState));
+        return newState;
+      });
+    },
     loadingWithSpinner(isLoading: boolean): void {
       patchState(store, (state) => {
         return {
@@ -140,6 +157,7 @@ export const AppStateStore = signalStore(
           const appState = JSON.parse(appStateStr);
           store.updateMenuState(appState.isMenuCollapsed);
           store.updateProductsView(appState.isProductList);
+          store.updateSiteLanguage(appState.language);
         }
       } catch (e) {}
     },
