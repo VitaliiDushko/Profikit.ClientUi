@@ -7,6 +7,7 @@ import { UserStore } from '../../store/user.store';
 import { SpinnerComponent } from '../spinner/spinner.component';
 import { AppStateStore } from '../../store/app-state.store';
 import { ModalService } from '../modal/modal.service';
+import { TranslationService } from '../../services/translation.service';
 
 @Component({
   selector: 'app-root',
@@ -24,7 +25,8 @@ export class AppComponent {
   private readonly keycloak = inject(KeycloakService);
   private readonly injector = inject(Injector);
   private readonly appStateStore = inject(AppStateStore);
-  private readonly modalService = this.injector.get(ModalService);
+  private readonly modalService = inject(ModalService);
+  private readonly translationService = inject(TranslationService);
   isLoadingWithSpinner = this.appStateStore.isLoadingWithSpinner;
 
   public async ngOnInit() {

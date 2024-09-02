@@ -1,0 +1,15 @@
+{
+  "SIDEBAR": {
+    "MENU": {
+      "ANALYTICS": "Analizy",
+      "PRODUCTS": "Produkty",
+      "MY_STORES": "Moje sklepy",
+      "COMPETITORS": "Konkurenci",
+      "CATEGORIES_BRANDS": "Kategorie i marki",
+      "SUPPORT": "Wsparcie",
+      "SETTINGS": "Ustawienia",
+      "LOGOUT": "Wyloguj się",
+      "MANAGE_PROFILES": "Zarządzaj profilami"
+    }
+  }
+}

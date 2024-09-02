@@ -25,7 +25,8 @@
         <a class="menu-anchor profile-menu-anchor"
            (click)="toogleProfileDropdown()"
            [ngClass]="{'dropdown-open': isProfileDropdownOpen}">
-          <div class="menu-block" [class.menu-block-small]="isMenuCollapsed()">
+          <div class="menu-block"
+               [class.menu-block-small]="isMenuCollapsed()">
             <img class="profile-icon"
                  src="assets/icons/main_profile_menuicon.svg"
                  [class.hidden-menu]="isMenuCollapsed()"
@@ -40,7 +41,7 @@
                 <div class="last-item"
                      (click)="manageProfiles()">
                   <button class="create-profile-button no-select">
-                    <span>MANAGE PROFILES</span>
+                    <span>{{ 'SIDEBAR.MENU.MANAGE_PROFILES' | translate }}</span>
                     <img src="assets/icons/pencil_icon.svg"
                          class="pencil-icon"
                          alt="icon">
@@ -63,11 +64,12 @@
         <a class="menu-anchor"
            [class.selected]="isCurrentRoute('/analytics')"
            [routerLink]="['/analytics']">
-          <div class="menu-block" [class.menu-block-small]="isMenuCollapsed()">
+          <div class="menu-block"
+               [class.menu-block-small]="isMenuCollapsed()">
             <img src="assets/icons/analytics_menuicon.svg"
                  alt="icon">
             <div class="menu-name"
-                 [class.hidden]="isMenuCollapsed()">Analytics</div>
+                 [class.hidden]="isMenuCollapsed()">{{ 'SIDEBAR.MENU.ANALYTICS' | translate }}</div>
           </div>
         </a>
       </li>
@@ -75,11 +77,12 @@
         <a class="menu-anchor"
            [class.selected]="isCurrentRoute('/products')"
            [routerLink]="['/products']">
-          <div class="menu-block" [class.menu-block-small]="isMenuCollapsed()">
+          <div class="menu-block"
+               [class.menu-block-small]="isMenuCollapsed()">
             <img src="assets/icons/products_menuicon.svg"
                  alt="icon">
             <div class="menu-name"
-                 [class.hidden]="isMenuCollapsed()">Products</div>
+                 [class.hidden]="isMenuCollapsed()">{{ 'SIDEBAR.MENU.PRODUCTS' | translate }}</div>
           </div>
         </a>
       </li>
@@ -87,11 +90,12 @@
         <a class="menu-anchor"
            [class.selected]="isCurrentRoute('/my-stores')"
            [routerLink]="['/my-stores']">
-          <div class="menu-block" [class.menu-block-small]="isMenuCollapsed()">
+          <div class="menu-block"
+               [class.menu-block-small]="isMenuCollapsed()">
             <img src="assets/icons/mystores_menuicon.svg"
                  alt="icon">
             <div class="menu-name"
-                 [class.hidden]="isMenuCollapsed()">My&nbsp;Stores</div>
+                 [class.hidden]="isMenuCollapsed()">{{ 'SIDEBAR.MENU.MY_STORES' | translate }}</div>
           </div>
         </a>
       </li>
@@ -99,11 +103,12 @@
         <a class="menu-anchor"
            [class.selected]="isCurrentRoute('/competitors')"
            [routerLink]="['/competitors']">
-          <div class="menu-block" [class.menu-block-small]="isMenuCollapsed()">
+          <div class="menu-block"
+               [class.menu-block-small]="isMenuCollapsed()">
             <img src="assets/icons/competitors_menuicon.svg"
                  alt="icon">
             <div class="menu-name"
-                 [class.hidden]="isMenuCollapsed()">Competitors</div>
+                 [class.hidden]="isMenuCollapsed()">{{ 'SIDEBAR.MENU.COMPETITORS' | translate }}</div>
           </div>
         </a>
       </li>
@@ -111,11 +116,12 @@
         <a class="menu-anchor"
            [class.selected]="isCurrentRoute('/categories-brands')"
            [routerLink]="['/categories-brands']">
-          <div class="menu-block" [class.menu-block-small]="isMenuCollapsed()">
+          <div class="menu-block"
+               [class.menu-block-small]="isMenuCollapsed()">
             <img src="assets/icons/categories_brands_menuicon.svg"
                  alt="icon">
             <div class="menu-name"
-                 [class.hidden]="isMenuCollapsed()">Categories&nbsp;&&nbsp;Brands</div>
+                 [class.hidden]="isMenuCollapsed()">{{ 'SIDEBAR.MENU.CATEGORIES_BRANDS' | translate }}</div>
           </div>
         </a>
       </li>
@@ -124,11 +130,12 @@
         <a class="menu-anchor"
            [class.selected]="isCurrentRoute('/support')"
            [routerLink]="['/support']">
-          <div class="menu-block" [class.menu-block-small]="isMenuCollapsed()">
+          <div class="menu-block"
+               [class.menu-block-small]="isMenuCollapsed()">
             <img src="assets/icons/support.svg"
                  alt="icon">
             <div class="menu-name"
-                 [class.hidden]="isMenuCollapsed()">Support</div>
+                 [class.hidden]="isMenuCollapsed()">{{ 'SIDEBAR.MENU.SUPPORT' | translate }}</div>
           </div>
         </a>
       </li>
@@ -136,11 +143,12 @@
         <a class="menu-anchor"
            [class.selected]="isCurrentRoute('/settings')"
            [routerLink]="['/settings']">
-          <div class="menu-block" [class.menu-block-small]="isMenuCollapsed()">
+          <div class="menu-block"
+               [class.menu-block-small]="isMenuCollapsed()">
             <img src="assets/icons/settings_menuicon.svg"
                  alt="icon">
             <div class="menu-name"
-                 [class.hidden]="isMenuCollapsed()">Settings</div>
+                 [class.hidden]="isMenuCollapsed()">{{ 'SIDEBAR.MENU.SETTINGS' | translate }}</div>
           </div>
         </a>
       </li>
@@ -148,11 +156,12 @@
         <a class="menu-anchor"
            role="button"
            (click)="logout()">
-          <div class="menu-block" [class.menu-block-small]="isMenuCollapsed()">
+          <div class="menu-block"
+               [class.menu-block-small]="isMenuCollapsed()">
             <img src="assets/icons/logout_menuicon.svg"
                  alt="icon">
             <div class="menu-name"
-                 [class.hidden]="isMenuCollapsed()">Log&nbsp;out</div>
+                 [class.hidden]="isMenuCollapsed()">{{ 'SIDEBAR.MENU.LOGOUT' | translate }}</div>
           </div>
         </a>
       </li>

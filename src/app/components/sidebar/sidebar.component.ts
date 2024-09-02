@@ -19,11 +19,12 @@ import { ModalAddEditProfile } from '../modal/modal-add-edit-profile/modal-add-e
 import { ModalAddEditProfileModel } from '../modal/modal-add-edit-profile/modal-add-edit-profile.model';
 import { ModalManageProfilesComponent } from '../modal/modal-manage-profiles/modal-manage-profiles.component';
 import { ModalManageProfilesModel } from '../modal/modal-manage-profiles/modal-manage-profiles.model';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'sidebar',
   standalone: true,
-  imports: [CommonModule, DropdownComponent, RouterLink],
+  imports: [CommonModule, TranslateModule, DropdownComponent, RouterLink],
   templateUrl: './sidebar.component.html',
   styleUrl: './sidebar.component.scss',
 })
@@ -46,6 +47,7 @@ export class SidebarComponent implements OnInit {
   private readonly store = inject(AppStateStore);
   private readonly userStore = inject(UserStore);
   private readonly modalService = inject(ModalService);
+  readonly translate = inject(TranslateService);
   private selectedProfileId = this.userStore.selectedProfileId;
   private collapseMenuAfterProfileSelected = false;
   private skipToggleProfileDropdown = false;

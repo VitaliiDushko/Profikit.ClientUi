@@ -36,7 +36,11 @@ export class AuthInterceptorService implements HttpInterceptor {
   ): Observable<HttpEvent<any>> {
     console.log('intercepting');
     const urlWithoutParams = req.url.split('?')[0];
-    if (this.urlsThatDontNeedProfileId.includes(urlWithoutParams)) {
+    debugger;
+    if (
+      urlWithoutParams.includes('assets/i18n') ||
+      this.urlsThatDontNeedProfileId.includes(urlWithoutParams)
+    ) {
       console.log('no profile id needed');
       return this.authService.getTokenObservable().pipe(
         switchMap((token) => {
