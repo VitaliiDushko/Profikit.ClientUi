@@ -4,7 +4,7 @@
   <div class="status-bar"
        [class.menu-collapsed]="isMenuCollapsed()">
     <div class="title">
-      <div>{{title()}}</div>
+      <div>{{ title() | translate }}</div>
       <div class="subtitle-separator"
            *ngIf="subtitle()">&nbsp;|&nbsp;</div>
       <div class="subtitle"

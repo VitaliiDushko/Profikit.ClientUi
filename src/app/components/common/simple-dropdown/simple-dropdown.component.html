@@ -1,0 +1,24 @@
+<div class="dropdown-container">
+    <div class="selected-option no-select"
+         [class.hidden]="isMenuCollapsed"
+         (click)="toggleDropdown()">
+        <div class="text-container">
+            {{selectedItem.value}}
+        </div>
+        <div class="arrow">
+            <img [class.mirror-vertical]="isOpen"
+                 src="assets/icons/arrow_down_icon.svg"
+                 alt="icon">
+        </div>
+    </div>
+    <div class="options-container"
+         [style.height]="heightForOptions"
+         [style.margin-left]="marginLeft"
+         *ngIf="isOpen">
+        <div class="option no-select"
+             *ngFor="let item of items"
+             (click)="selectItem(item)">
+            {{item.value}}
+        </div>
+    </div>
+</div>

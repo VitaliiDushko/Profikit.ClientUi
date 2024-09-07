@@ -20,12 +20,14 @@ export type AppState = {
   isMenuCollapsed: boolean;
   isProductList: boolean;
   isLoadingWithSpinner: boolean;
-  language: Languages;
+  selectedLanguage: Languages;
+  languages: Languages[];
 };
 
 export enum Languages {
   EN = 'en',
   PL = 'pl',
+  BG = 'bg',
 }
 
 const initialState: AppState = {
@@ -40,7 +42,8 @@ const initialState: AppState = {
   isMenuCollapsed: false,
   isProductList: false,
   isLoadingWithSpinner: false,
-  language: Languages.EN,
+  selectedLanguage: Languages.EN,
+  languages: Object.values(Languages) as Languages[],
 };
 
 export const AppStateStore = signalStore(
@@ -134,7 +137,7 @@ export const AppStateStore = signalStore(
       patchState(store, (state) => {
         const newState = {
           ...state,
-          language: language,
+          selectedLanguage: language,
         };
         localStorage.setItem(ProfikitAppState, JSON.stringify(newState));
         return newState;
@@ -157,7 +160,7 @@ export const AppStateStore = signalStore(
           const appState = JSON.parse(appStateStr);
           store.updateMenuState(appState.isMenuCollapsed);
           store.updateProductsView(appState.isProductList);
-          store.updateSiteLanguage(appState.language);
+          store.updateSiteLanguage(appState.selectedLanguage);
         }
       } catch (e) {}
     },

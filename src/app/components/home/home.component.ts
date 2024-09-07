@@ -21,6 +21,7 @@ import { CommonModule } from '@angular/common';
 import { ModalComponent } from '../modal/modal.component';
 import { ModalService } from '../modal/modal.service';
 import { SpinnerComponent } from '../spinner/spinner.component';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'home',
@@ -28,6 +29,7 @@ import { SpinnerComponent } from '../spinner/spinner.component';
   imports: [
     CommonModule,
     SharedModule,
+    TranslateModule,
     SidebarComponent,
     GoodCardComponent,
     TestCompComponent,
@@ -55,7 +57,7 @@ export class HomeComponent implements OnInit, AfterViewInit {
     private readonly modalService: ModalService,
     private readonly pageInfoService: PageInfoService,
     private cdr: ChangeDetectorRef
-  ) { }
+  ) {}
 
   public async ngOnInit() {
     this.isLoggedIn = await this.authService.isLoggedIn();
@@ -87,7 +89,7 @@ export class HomeComponent implements OnInit, AfterViewInit {
       this.cdr.detectChanges();
       setTimeout(() => {
         this.copyInProgress = false;
-        this.cdr.detectChanges()
+        this.cdr.detectChanges();
       }, 2000);
     } catch (err) {
       console.error('Failed to copy text: ', err);

@@ -1,22 +1,60 @@
-import { Component } from '@angular/core';
+import { Component, inject, computed } from '@angular/core';
 import { TranslationService } from '../../services/translation.service';
-import { Languages } from '../../store/app-state.store';
+import { AppStateStore, Languages } from '../../store/app-state.store';
+import { SimpleDropdownComponent } from '../common/simple-dropdown/simple-dropdown.component';
+import { TranslateModule } from '@ngx-translate/core';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-settings',
   standalone: true,
-  imports: [],
+  imports: [CommonModule, TranslateModule, SimpleDropdownComponent],
   templateUrl: './settings.component.html',
   styleUrl: './settings.component.scss',
 })
 export class SettingsComponent {
-  constructor(private translationService: TranslationService) {}
+  private readonly appState = inject(AppStateStore);
+  private languages = this.appState.languages;
+  private selectedLanguage = this.appState.selectedLanguage;
+  isLanguageDropdownOpen = false;
+  languagesToSelect = computed(() => {
+    return this.languages().map((language) => ({
+      id: language,
+      value: this.getLanguageFullName(language),
+    }));
+  });
+  selectedLanguageObj = computed(() => {
+    const selLanguage = this.selectedLanguage();
+    debugger;
+    if (!selLanguage) {
+      return { id: '', value: '' };
+    }
+    debugger;
+    return {
+      id: selLanguage,
+      value: this.getLanguageFullName(selLanguage),
+    };
+  });
 
-  switchToEnglish() {
-    this.translationService.switchLanguage(Languages.EN);
+  constructor() {}
+
+  onLanguageSelected(languageSelected: { id: string; value: string }) {
+    this.appState.updateSiteLanguage(languageSelected.id as Languages);
+    setTimeout(() => {
+      this.isLanguageDropdownOpen = false;
+    }, 50);
   }
 
-  switchToPolish() {
-    this.translationService.switchLanguage(Languages.PL);
+  private getLanguageFullName(lang: Languages) {
+    switch (lang) {
+      case Languages.EN:
+        return 'English';
+      case Languages.PL:
+        return 'Polski';
+      case Languages.BG:
+        return 'Български';
+      default:
+        return '';
+    }
   }
 }

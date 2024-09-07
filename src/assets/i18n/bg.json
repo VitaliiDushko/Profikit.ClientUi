@@ -1,0 +1,16 @@
+{
+  "SIDEBAR": {
+    "MENU": {
+      "ANALYTICS": "Анализи",
+      "PRODUCTS": "Продукти",
+      "MY_STORES": "Моите магазини",
+      "COMPETITORS": "Конкуренти",
+      "CATEGORIES_BRANDS": "Категории и марки",
+      "SUPPORT": "Поддръжка",
+      "SETTINGS": "Настройки",
+      "LOGOUT": "Изход",
+      "MANAGE_PROFILES": "Управление на профили",
+      "COLLAPSE_MENU": "Свиване на менюто"
+    }
+  }
+}
