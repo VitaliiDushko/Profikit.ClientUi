@@ -5,11 +5,12 @@ import { ModalService } from '../modal.service';
 import { IModal } from '../modal-data.interface';
 import { ModalConfirmModel } from './modal-confirm.model';
 import { RouterLink } from '@angular/router';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'modal-confirm',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule, RouterLink, TranslateModule],
   templateUrl: './modal-confirm.component.html',
   styleUrls: ['./modal-confirm.component.scss'],
 })

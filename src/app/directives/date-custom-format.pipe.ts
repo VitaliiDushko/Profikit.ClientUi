@@ -1,22 +1,31 @@
 import { Pipe, PipeTransform } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
 
 @Pipe({
   name: 'dateCustomFormat',
-  standalone: true
+  standalone: true,
 })
 export class DateCustomFormatPipe implements PipeTransform {
+  constructor(private translate: TranslateService) {}
 
-  transform(value: Date | null | undefined, showTimeDifference: boolean = true): string {
+  transform(
+    value: Date | null | undefined,
+    showTimeDifference: boolean = true
+  ): string {
     if (value === undefined) {
       return ``;
     }
     if (value === null || value.getTime() === new Date(0).getTime()) {
-      return showTimeDifference ? "--.--.-- | --:--&nbsp;<span class=\"date-pipe-style\">(never)</span>" : "--.--.-- | --:--";
+      return showTimeDifference
+        ? '--.--.-- | --:--&nbsp;<span class="date-pipe-style">(never)</span>'
+        : '--.--.-- | --:--';
     }
     const formattedDate = this.formatDate(value);
     const timeDiff = this.calculateTimeDiff(value);
 
-    const differencePart = showTimeDifference ? `&nbsp;<span class="date-pipe-style">(${timeDiff})</span>` : '';
+    const differencePart = showTimeDifference
+      ? `&nbsp;<span class="date-pipe-style">(${timeDiff})</span>`
+      : '';
     return `<span>${formattedDate}</span>${differencePart}`;
   }
 
@@ -39,11 +48,23 @@ export class DateCustomFormatPipe implements PipeTransform {
     const days = Math.floor(hours / 24);
 
     if (minutes < 60) {
-      return minutes + ' minute' + (minutes === 1 ? '' : 's') + ' ago';
+      return `${minutes} ${this.translate.instant(
+        minutes === 1
+          ? 'DATE_CUSTOM_FORMAT_PIPE.SECOND_AGO'
+          : 'DATE_CUSTOM_FORMAT_PIPE.SECONDS_AGO'
+      )}`;
     } else if (hours < 24) {
-      return hours + ' hour' + (hours === 1 ? '' : 's') + ' ago';
+      return `${hours} ${this.translate.instant(
+        hours === 1
+          ? 'DATE_CUSTOM_FORMAT_PIPE.HOUR_AGO'
+          : 'DATE_CUSTOM_FORMAT_PIPE.HOURS_AGO'
+      )}`;
     } else {
-      return days + ' day' + (days === 1 ? '' : 's') + ' ago';
+      return `${days} ${this.translate.instant(
+        days === 1
+          ? 'DATE_CUSTOM_FORMAT_PIPE.DAY_AGO'
+          : 'DATE_CUSTOM_FORMAT_PIPE.DAYS_AGO'
+      )}`;
     }
   }
 }

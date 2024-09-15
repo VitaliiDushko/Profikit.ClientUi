@@ -5,10 +5,11 @@
   <h3 class="good-title">
     {{ good?.name }}
   </h3>
-  <img class="good-image" [src]="getImageLink()" />
+  <img class="good-image"
+       [src]="getImageLink()" />
   <div class="good-category">{{ good?.category }}</div>
   <div class="good-brand">{{ good?.brand }}</div>
-  <div class="good-minmaxprice">Min / max</div>
+  <div class="good-minmaxprice">{{ 'PAGES.PRODUCTS.COMPONENTS.GOOD_CARD.MIN_MAX' | translate }}</div>
   <div class="good-ranking">
     <div>
       <span class="ranking-number-first">{{good?.ranking}}</span><span class="ranking-number-delimiter">/</span><span
@@ -18,17 +19,20 @@
   <div class="good-minmaxpricevalue"><span>{{good?.minPrice}}</span> <span>&nbsp;/&nbsp;</span>
     <span>{{good?.maxPrice}}</span>
   </div>
-  <div class="good-clientprice">Your price</div>
-  <div class="good-clientpricevalue" [ngClass]="{'product-unavailable': good?.ownProductIsAvailable === false}">
+  <div class="good-clientprice">{{ 'PAGES.PRODUCTS.COMPONENTS.GOOD_CARD.YOUR_PRICE' | translate }}</div>
+  <div class="good-clientpricevalue"
+       [ngClass]="{'product-unavailable': good?.ownProductIsAvailable === false}">
     <ng-container *ngIf="good?.ownProductIsAvailable === false">
-      <img src="assets/icons/unavailable-product.svg" alt="N/A" title="Your product is unavailable">
+      <img src="assets/icons/unavailable-product.svg"
+           alt="N/A"
+           title="Your product is unavailable">
     </ng-container>
     {{good?.clientPrice}}
   </div>
-  <div class="good-lastcheck">Last check</div>
+  <div class="good-lastcheck">{{ 'PAGES.PRODUCTS.COMPONENTS.GOOD_CARD.LAST_CHECK' | translate }}</div>
   <div class="good-lastcheckvalue"
        [innerHTML]="good?.lastCheck | dateCustomFormat"></div>
-  <div class="good-lastpricech">Last price changing</div>
+  <div class="good-lastpricech">{{ 'PAGES.PRODUCTS.COMPONENTS.GOOD_CARD.LAST_PRICE_CHANGE' | translate }}</div>
   <div class="good-lastpricechvalue"
        [innerHTML]="good?.lastPriceChanged | dateCustomFormat"></div>
 </div>

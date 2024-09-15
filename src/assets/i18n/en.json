@@ -11,5 +11,144 @@
       "LOGOUT": "Log out",
       "MANAGE_PROFILES": "Manage Profiles"
     }
+  },
+  "NEXT_CHECK_AT": "Next check at",
+  "DATE_CUSTOM_FORMAT_PIPE": {
+    "SECONDS_AGO": "seconds ago",
+    "MINUTES_AGO": "minutes ago",
+    "HOURS_AGO": "hours ago",
+    "DAYS_AGO": "days ago",
+    "SECOND_AGO": "second ago",
+    "MINUTE_AGO": "minute ago",
+    "HOUR_AGO": "hour ago",
+    "DAY_AGO": "day ago"
+  },
+  "CONTEXT_MENU": {
+    "MANAGE": "Manage",
+    "DELETE": "Delete"
+  },
+  "PAGES": {
+    "PRODUCTS": {
+      "TITLE": "Products",
+      "COMPONENTS": {
+        "GOOD_CARD": {
+          "MIN_MAX": "Min / max",
+          "YOUR_PRICE": "Your price",
+          "LAST_CHECK": "Last check",
+          "LAST_PRICE_CHANGE": "Last price changing"
+        },
+        "PAGINATOR": {
+          "TOTAL": "total",
+          "PRODUCTS": "products",
+          "ITEMS": "items",
+          "ON_PAGE": "on page"
+        },
+        "GOODS_BTN_BAR": {
+          "ADD_PRODUCT": "Add product",
+          "SELECTED": "selected",
+          "SEARCH": "Search"
+        },
+        "MODAL_ADD_PRODUCT": {
+          "TITLE": "ADDING PRODUCTS",
+          "TAB_MANUALLY": "MANUALLY",
+          "TAB_AUTO": "AUTOMATICALLY",
+          "TYPE_IN_COMPETITOR": "Type in competitor links line by line",
+          "ADD_PR_AND_PARSE": "Add products & parse",
+          "IF_YOU_HAVE": "If you have a website and want to scrape all the products from it automatically, then this feature is for you.",
+          "YOU_CAN_SCAN": "You can scan",
+          "ONE_WEB_SITE": "1 website in 24 hours",
+          "IF_YOU_NEED": "If you need more capabilities, please contact us at",
+          "SUPPORT": "support",
+          "ENTER_LINK": "Enter a link to your website",
+          "SCRAPE_PRODUCTS": "Scrape products & parse"
+        },
+        "GOODS_GRID_LIST": {
+          "NAME": "Name",
+          "CATEGORY": "Category",
+          "BRAND": "Brand",
+          "POSITION": "Position",
+          "MIN_MAX": "Min / Max",
+          "YOUR_PRICE": "Your Price",
+          "LAST_CHECK": "Last Check",
+          "LAST_PRICE_CHANGE": "Last Price Change",
+          "ACTIONS": "Actions"
+        },
+        "MODAL_DELETE_PRODUCTS": {
+          "TITLE": "Confirm removal",
+          "DESCRIPTION": "Are you sure you want to delete <value> selected products?"
+        }
+      }
+    },
+    "COMPETITORS_PRODUCTS": {
+      "BACK_TO_PRODUCTS": "Back to products",
+      "ADD_COMPETITOR_LINK": "Add competitor link",
+      "PRODUCT_ID": "Product ID",
+      "POSITION": "Position",
+      "COMPETITOR": "Competitor",
+      "PRICE": "Price",
+      "DIFFERENCE": "Difference",
+      "AVAILABLE": "Available",
+      "LAST_UPDATE": "Last update",
+      "ACTIONS": "Actions",
+      "YOU": "You",
+      "AVERAGE": "Average",
+      "PRODUCT_CARD": {
+        "PRODUCT_DETAILS": "Product details",
+        "YOUR_POSITION": "Your Position",
+        "YOUR_PRICE": "Last update",
+        "ACTIONS": "Actions",
+        "PRODUCT_IS_NOT_AVAILABLE": "Your product is unavailable",
+        "MIN_MAX": "Min / Max",
+        "AVERAGE": "Average",
+        "MIN": "Min",
+        "MAX": "Max"
+      }
+    },
+    "ANALYTICS": {
+      "TITLE": "Analytics"
+    },
+    "MY_STORES": {
+      "TITLE": "My Stores",
+      "ADD_STORE_BTN": "Add Store",
+      "TABLE_HEADERS": {
+        "STORE": "Store",
+        "NUMBER_OF_PRODUCTS": "Number of products",
+        "SYNCHRONIZATION": "Synchronization",
+        "LAST_CHECK": "Last check",
+        "ACTIONS": "Actions"
+      },
+      "MODAL_ADD_STORE": {
+        "TITLE": "ADDING MY STORE",
+        "DESCRIPTION": "Enter a link to your store",
+        "ADD_STORE": "Add store"
+      },
+      "MODAL_UPDATE_STORE": {}
+    },
+    "COMPETITORS": {
+      "TITLE": "Competitors",
+      "ADD_COMPETITOR_BTN": "Add Competitor",
+      "TABLE_HEADERS": {
+        "COMPETITOR": "Competitor",
+        "NUMBER_OF_PRODUCTS": "Number of products",
+        "SYNCHRONIZATION": "Synchronization",
+        "LAST_CHECK": "Last check",
+        "ACTIONS": "Actions"
+      }
+    },
+    "CATEGORIES_BRANDS": {
+      "TITLE": "Categories & Brands"
+    },
+    "SUPPORT": {
+      "TITLE": "Support"
+    },
+    "SETTINGS": {
+      "TITLE": "Settings"
+    }
+  },
+  "COMMON_MODALS": {
+    "CONFIRM": {
+      "CANCEL": "Cancel",
+      "DELETE": "Delete"
+    }
   }
 }

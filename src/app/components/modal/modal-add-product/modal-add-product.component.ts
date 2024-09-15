@@ -7,11 +7,12 @@ import { UserStore } from '../../../store/user.store';
 import { IModal } from '../modal-data.interface';
 import { ModalAddProductModel } from './modal-add-product.model';
 import { RouterLink } from '@angular/router';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'modal-add-product',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule, RouterLink, TranslateModule],
   templateUrl: './modal-add-product.component.html',
   styleUrls: ['./modal-add-product.component.scss'],
 })

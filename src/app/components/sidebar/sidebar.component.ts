@@ -32,6 +32,7 @@ export class SidebarComponent implements OnInit {
   /**
    *
    */
+
   onProfileSelected(profileSelected: { id: string; value: string }) {
     if (this.collapseMenuAfterProfileSelected) {
       this.collapseMenuAfterProfileSelected = false;

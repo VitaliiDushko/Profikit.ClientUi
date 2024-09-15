@@ -29,7 +29,7 @@
       <input type="text"
              [ngModel]="searchSig()"
              (ngModelChange)="searchSig.set($event)"
-             placeholder="Search"
+             placeholder="{{ 'PAGES.PRODUCTS.COMPONENTS.GOODS_BTN_BAR.SEARCH' | translate }}"
              class="search-box" />
     </div>
   </div>
@@ -64,7 +64,7 @@
     <a role="button"
        class="add-product-button"
        (click)="openAddProductModal()">
-      <div class="add-product-button-text">Add product</div>
+      <div class="add-product-button-text">{{ 'PAGES.PRODUCTS.COMPONENTS.GOODS_BTN_BAR.ADD_PRODUCT' | translate }}</div>
     </a>
   </div>
 </div>
@@ -97,7 +97,7 @@
   </div>
   <paginator class="paginator"></paginator>
   <div class="selected-counter">
-    selected: {{totalSelected()}}
+    {{ 'PAGES.PRODUCTS.COMPONENTS.GOODS_BTN_BAR.SELECTED' | translate }}: {{totalSelected()}}
   </div>
   <div class="right-select-btns">
     <a role="button"

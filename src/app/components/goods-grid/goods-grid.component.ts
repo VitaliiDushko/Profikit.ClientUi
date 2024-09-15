@@ -27,6 +27,7 @@ import { AppStateStore } from '../../store/app-state.store';
 import { GoodsBtnBarComponent } from '../goods-btn-bar/goods-btn-bar.component';
 import { SpinnerComponent } from '../spinner/spinner.component';
 import { UserStore } from '../../store/user.store';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'goods-grid',
@@ -38,6 +39,7 @@ import { UserStore } from '../../store/user.store';
     GoodsBtnBarComponent,
     FormsModule,
     SpinnerComponent,
+    TranslateModule,
   ],
   templateUrl: './goods-grid.component.html',
   styleUrl: './goods-grid.component.scss',

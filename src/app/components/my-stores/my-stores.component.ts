@@ -23,6 +23,7 @@ import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { AsyncOperationResult } from '../../models/async-operation-result.model';
 import { ModalManagingStoreComponent } from '../modal/modal-managing-store/modal-managing-store.component';
 import { ModalManagingStoreModel } from '../modal/modal-managing-store/modal-managing-store.model';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'my-stores',
@@ -33,6 +34,7 @@ import { ModalManagingStoreModel } from '../modal/modal-managing-store/modal-man
     MatSnackBarModule,
     DateCustomFormatPipe,
     FormsModule,
+    TranslateModule,
   ],
   templateUrl: './my-stores.component.html',
   styleUrls: ['./my-stores.component.scss'],
@@ -42,6 +44,7 @@ export class MyStoresComponent implements OnInit {
   private readonly userStore = inject(UserStore);
   private readonly modalService = inject(ModalService);
   private readonly snackBar = inject(MatSnackBar);
+  private readonly translator = inject(TranslateService);
 
   @ViewChild('contextMenu', { static: true })
   contextMenu!: ContextMenuComponent;
@@ -88,12 +91,12 @@ export class MyStoresComponent implements OnInit {
 
   menuItems = [
     {
-      label: 'Manage',
+      label: this.translator.instant('CONTEXT_MENU.MANAGE'),
       icon: 'assets/icons/cogwheel_icon.svg',
       action: () => this.manage(),
     },
     {
-      label: 'Delete',
+      label: this.translator.instant('CONTEXT_MENU.DELETE'),
       icon: 'assets/icons/red_trash_can_icon.svg',
       action: () => this.delete(),
     },

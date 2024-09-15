@@ -5,16 +5,16 @@
     <a role="button"
        class="back-to-products"
        (click)="backToProducts()">
-      <div class="back-to-products-text">Back to products</div>
+      <div class="back-to-products-text">{{ 'PAGES.COMPETITORS_PRODUCTS.BACK_TO_PRODUCTS' | translate }}</div>
     </a>
     <a role="button"
        class="add-comp-link-button"
        (click)="openAddCompLinksModal()">
-      <div class="add-comp-link-button-text">Add competitor link</div>
+      <div class="add-comp-link-button-text">{{ 'PAGES.COMPETITORS_PRODUCTS.ADD_COMPETITOR_LINK' | translate }}</div>
     </a>
   </div>
   <div class="product_id_block">
-    <p>Product ID</p>
+    <p>{{ 'PAGES.COMPETITORS_PRODUCTS.PRODUCT_ID' | translate }}</p>
     <div class="product_id_copy">
       <img *ngIf="!copyInProgress"
            src="assets/icons/copy_icon.svg"
@@ -33,18 +33,18 @@
     <div class="table-header">
       <div class="header-item"></div>
       <div class="header-item"
-           (click)="sortData('position')">Position</div>
+           (click)="sortData('position')">{{ 'PAGES.COMPETITORS_PRODUCTS.POSITION' | translate }}</div>
       <div class="header-item"
-           (click)="sortData('competitor')">Competitor</div>
+           (click)="sortData('competitor')">{{ 'PAGES.COMPETITORS_PRODUCTS.COMPETITOR' | translate }}</div>
       <div class="header-item"
-           (click)="sortData('price')">Price</div>
+           (click)="sortData('price')">{{ 'PAGES.COMPETITORS_PRODUCTS.PRICE' | translate }}</div>
       <div class="header-item"
-           (click)="sortData('difference')">Difference</div>
+           (click)="sortData('difference')">{{ 'PAGES.COMPETITORS_PRODUCTS.DIFFERENCE' | translate }}</div>
       <div class="header-item"
-           (click)="sortData('available')">Available</div>
+           (click)="sortData('available')">{{ 'PAGES.COMPETITORS_PRODUCTS.AVAILABLE' | translate }}</div>
       <div class="header-item"
-           (click)="sortData('lastUpdate')">Last Update</div>
-      <div class="header-item">Actions</div>
+           (click)="sortData('lastUpdate')">{{ 'PAGES.COMPETITORS_PRODUCTS.LAST_UPDATE' | translate }}</div>
+      <div class="header-item">{{ 'PAGES.COMPETITORS_PRODUCTS.ACTIONS' | translate }}</div>
     </div>
   </div>
   <div class="table-header-filler"
@@ -78,11 +78,13 @@
       </div>
       <div class="row-item row-item-vertical">
         <div class="price-difference">
-          <span class="price-difference-labels">You</span><span class="client-price-difference">{{ item.clientDifference
+          <span class="price-difference-labels">{{ 'PAGES.COMPETITORS_PRODUCTS.YOU' | translate }}</span><span
+                class="client-price-difference">{{ item.clientDifference
             > 0 ? '+' + item.clientDifference : item.clientDifference }}%</span>
         </div>
         <div class="price-difference">
-          <span class="price-difference-labels">Average</span><span class="average-price-difference">{{
+          <span class="price-difference-labels">{{ 'PAGES.COMPETITORS_PRODUCTS.AVERAGE' | translate }}</span><span
+                class="average-price-difference">{{
             item.averageDifference > 0 ? '+' + item.averageDifference : item.averageDifference }}%</span>
         </div>
       </div>

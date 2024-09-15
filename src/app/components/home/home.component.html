@@ -22,7 +22,8 @@
       </div>
     </div>
     <div class="next-check-bell">
-      <div class="next-check-txt">Next check at {{ nextCheck | date: 'dd.MM.yyyy' }} | {{ nextCheck | date: 'HH:mm' }}
+      <div class="next-check-txt">{{ 'NEXT_CHECK_AT' | translate }} {{ nextCheck | date: 'dd.MM.yyyy' }} |
+        {{ nextCheck | date: 'HH:mm' }}
       </div>
       <a role="button"
          class="bell-btn">

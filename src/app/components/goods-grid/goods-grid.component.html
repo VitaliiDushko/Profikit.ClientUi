@@ -26,19 +26,32 @@
        class="goods-list-container">
     <div class="row-captions-container">
       <div class="row-captions row-captions-empty"></div>
-      <div class="row-captions row-captions-name">Name</div>
-      <div class="row-captions row-captions-category-brand">
-        <div>Category</div>
+      <div class="row-captions row-captions-name">{{ 'PAGES.PRODUCTS.COMPONENTS.GOODS_GRID_LIST.NAME' | translate }}
       </div>
       <div class="row-captions row-captions-category-brand">
-        <div>Brand</div>
+        <div>{{ 'PAGES.PRODUCTS.COMPONENTS.GOODS_GRID_LIST.CATEGORY' | translate }}</div>
       </div>
-      <div class="row-captions row-captions-position">Position</div>
-      <div class="row-captions row-captions-min-max">Min / Max</div>
-      <div class="row-captions row-captions-your-price">Your Price</div>
-      <div class="row-captions row-captions-last-check">Last check</div>
-      <div class="row-captions row-captions-last-price-changes">Last price changes</div>
-      <div class="row-captions row-captions-actions">Actions</div>
+      <div class="row-captions row-captions-category-brand">
+        <div>{{ 'PAGES.PRODUCTS.COMPONENTS.GOODS_GRID_LIST.BRAND' | translate }}</div>
+      </div>
+      <div class="row-captions row-captions-position">
+        {{ 'PAGES.PRODUCTS.COMPONENTS.GOODS_GRID_LIST.POSITION' | translate }}
+      </div>
+      <div class="row-captions row-captions-min-max">
+        {{ 'PAGES.PRODUCTS.COMPONENTS.GOODS_GRID_LIST.MIN_MAX' | translate}}
+      </div>
+      <div class="row-captions row-captions-your-price">
+        {{ 'PAGES.PRODUCTS.COMPONENTS.GOODS_GRID_LIST.YOUR_PRICE' | translate }}
+      </div>
+      <div class="row-captions row-captions-last-check">
+        {{ 'PAGES.PRODUCTS.COMPONENTS.GOODS_GRID_LIST.LAST_CHECK' | translate }}
+      </div>
+      <div class="row-captions row-captions-last-price-changes">
+        {{ 'PAGES.PRODUCTS.COMPONENTS.GOODS_GRID_LIST.LAST_PRICE_CHANGE' | translate }}
+      </div>
+      <div class="row-captions row-captions-actions">
+        {{ 'PAGES.PRODUCTS.COMPONENTS.GOODS_GRID_LIST.ACTIONS' | translate }}
+      </div>
     </div>
     <div *ngFor="let good of filteredGoods()"
          (click)="onCardClick(good)">
@@ -59,8 +72,10 @@
                 [selected]="!!selectedGoods()[good.id]"></good-row>
     </div>
   </div>
-  <div *ngIf="filteredGoods()?.length === 0 && !isLoading()" class="empty_box">
-    <img src="assets/images/empty-box.png" alt="icon"/>
+  <div *ngIf="filteredGoods()?.length === 0 && !isLoading()"
+       class="empty_box">
+    <img src="assets/images/empty-box.png"
+         alt="icon" />
   </div>
   <spinner [StylesForOverlay]="'position: absolute; height: calc(100vh - 150px); margin-top: 119px;'"
            *ngIf="isLoading()"></spinner>

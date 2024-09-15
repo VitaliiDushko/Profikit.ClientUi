@@ -11,5 +11,143 @@
       "LOGOUT": "Wyloguj się",
       "MANAGE_PROFILES": "Zarządzaj profilami"
     }
+  },
+  "NEXT_CHECK_AT": "Następna kontrola o",
+  "DATE_CUSTOM_FORMAT_PIPE": {
+    "SECONDS_AGO": "sekund temu",
+    "MINUTES_AGO": "minut temu",
+    "HOURS_AGO": "godzin temu",
+    "DAYS_AGO": "dni temu",
+    "SECOND_AGO": "sekundę temu",
+    "MINUTE_AGO": "minutę temu",
+    "HOUR_AGO": "godzinę temu",
+    "DAY_AGO": "dzień temu"
+  },
+  "CONTEXT_MENU": {
+    "MANAGE": "Zarządzaj",
+    "DELETE": "Usuń"
+  },
+  "PAGES": {
+    "PRODUCTS": {
+      "TITLE": "Produkty",
+      "COMPONENTS": {
+        "GOOD_CARD": {
+          "MIN_MAX": "Min / max",
+          "YOUR_PRICE": "Twoja cena",
+          "LAST_CHECK": "Ostatnia kontrola",
+          "LAST_PRICE_CHANGE": "Ostatnia zmiana ceny"
+        },
+        "PAGINATOR": {
+          "TOTAL": "razem",
+          "PRODUCTS": "produkty",
+          "ITEMS": "przedmioty",
+          "ON_PAGE": "na stronie"
+        },
+        "GOODS_BTN_BAR": {
+          "ADD_PRODUCT": "Dodaj produkt",
+          "SELECTED": "wybrane",
+          "SEARCH": "Szukaj"
+        },
+        "MODAL_ADD_PRODUCT": {
+          "TITLE": "DODAWANIE PRODUKTÓW",
+          "TAB_MANUALLY": "RĘCZNIE",
+          "TAB_AUTO": "AUTOMATYCZNIE",
+          "TYPE_IN_COMPETITOR": "Wpisz linki konkurentów linia po linii",
+          "ADD_PR_AND_PARSE": "Dodaj produkty i analizuj",
+          "IF_YOU_HAVE": "Jeśli masz stronę internetową i chcesz automatycznie zeskrobać z niej wszystkie produkty, ta funkcja jest dla Ciebie.",
+          "YOU_CAN_SCAN": "Możesz zeskanować",
+          "ONE_WEB_SITE": "1 stronę internetową w ciągu 24 godzin",
+          "IF_YOU_NEED": "Jeśli potrzebujesz więcej możliwości, skontaktuj się z nami pod adresem",
+          "SUPPORT": "wsparcie",
+          "ENTER_LINK": "Wprowadź link do swojej strony internetowej",
+          "SCRAPE_PRODUCTS": "Zeskrob produkty i analizuj"
+        },
+        "GOODS_GRID_LIST": {
+          "NAME": "Nazwa",
+          "CATEGORY": "Kategoria",
+          "BRAND": "Marka",
+          "POSITION": "Pozycja",
+          "MIN_MAX": "Min / Max",
+          "YOUR_PRICE": "Twoja Cena",
+          "LAST_CHECK": "Ostatnia Kontrola",
+          "LAST_PRICE_CHANGE": "Ostatnia Zmiana Ceny",
+          "ACTIONS": "Akcje"
+        },
+        "MODAL_DELETE_PRODUCTS": {
+          "TITLE": "Potwierdź usunięcie",
+          "DESCRIPTION": "Czy na pewno chcesz usunąć <value> wybranych produktów?"
+        }
+      }
+    },
+    "ANALYTICS": {
+      "TITLE": "Analizy"
+    },
+    "MY_STORES": {
+      "TITLE": "Moje Sklepy",
+      "ADD_STORE_BTN": "Dodaj Sklep",
+      "TABLE_HEADERS": {
+        "STORE": "Sklep",
+        "NUMBER_OF_PRODUCTS": "Liczba produktów",
+        "SYNCHRONIZATION": "Synchronizacja",
+        "LAST_CHECK": "Ostatnia kontrola",
+        "ACTIONS": "Akcje"
+      },
+      "MODAL_ADD_STORE": {
+        "TITLE": "DODAWANIE MOJEGO SKLEPU",
+        "DESCRIPTION": "Wprowadź link do swojego sklepu",
+        "ADD_STORE": "Dodaj sklep"
+      }
+    },
+    "COMPETITORS": {
+      "TITLE": "Konkurenci",
+      "ADD_COMPETITOR_BTN": "Dodaj Konkurenta",
+      "TABLE_HEADERS": {
+        "COMPETITOR": "Konkurent",
+        "NUMBER_OF_PRODUCTS": "Liczba produktów",
+        "SYNCHRONIZATION": "Synchronizacja",
+        "LAST_CHECK": "Ostatnia kontrola",
+        "ACTIONS": "Akcje"
+      }
+    },
+    "COMPETITORS_PRODUCTS": {
+      "BACK_TO_PRODUCTS": "Powrót do produktów",
+      "ADD_COMPETITOR_LINK": "Dodaj link konkurenta",
+      "PRODUCT_ID": "ID produktu",
+      "POSITION": "Pozycja",
+      "COMPETITOR": "Konkurent",
+      "PRICE": "Cena",
+      "DIFFERENCE": "Różnica",
+      "AVAILABLE": "Dostępny",
+      "LAST_UPDATE": "Ostatnia aktualizacja",
+      "ACTIONS": "Akcje",
+      "YOU": "Ty",
+      "AVERAGE": "Średnia",
+      "PRODUCT_CARD": {
+        "PRODUCT_DETAILS": "Szczegóły produktu",
+        "YOUR_POSITION": "Twoja pozycja",
+        "YOUR_PRICE": "Ostatnia aktualizacja",
+        "ACTIONS": "Akcje",
+        "PRODUCT_IS_NOT_AVAILABLE": "Twój produkt jest niedostępny",
+        "MIN_MAX": "Min / Max",
+        "AVERAGE": "Średnia",
+        "MIN": "Min",
+        "MAX": "Max"
+      }
+    },
+    "CATEGORIES_BRANDS": {
+      "TITLE": "Kategorie i marki"
+    },
+    "SUPPORT": {
+      "TITLE": "Wsparcie"
+    },
+    "SETTINGS": {
+      "TITLE": "Ustawienia"
+    }
+  },
+  "COMMON_MODALS": {
+    "CONFIRM": {
+      "CANCEL": "Anuluj",
+      "DELETE": "Usuń"
+    }
   }
 }

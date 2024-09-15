@@ -1,8 +1,13 @@
 <div>
-    total<span class="hide-products-word"> products</span>: {{products().length}}
+    {{ 'PAGES.PRODUCTS.COMPONENTS.PAGINATOR.TOTAL' | translate }}<span class="hide-products-word"> {{
+        'PAGES.PRODUCTS.COMPONENTS.PAGINATOR.PRODUCTS' | translate }}</span>: {{products().length}}
 </div>
 <div>
-    <span class="hide-items-on-page"><span class="hide-items-word">items </span>on page: </span>
+    <span class="hide-items-on-page">
+        <span class="hide-items-word">{{ 'PAGES.PRODUCTS.COMPONENTS.PAGINATOR.ITEMS' | translate }}
+        </span>
+        {{ 'PAGES.PRODUCTS.COMPONENTS.PAGINATOR.ON_PAGE' | translate }}:
+    </span>
     <select class="paginator-items-per-page"
             [ngModel]="itemsPerPage()"
             (change)="onItemsOnPageSelected($event.target)">

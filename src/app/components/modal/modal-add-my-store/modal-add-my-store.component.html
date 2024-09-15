@@ -1,6 +1,6 @@
 <div class="modal-container">
   <div class="title">
-    <h2>ADDING MY STORE</h2>
+    <h2>{{ 'PAGES.MY_STORES.MODAL_ADD_STORE.TITLE' | translate }}</h2>
   </div>
   <div class="main-content-area-manually">
     <div></div>
@@ -8,7 +8,7 @@
       <div class="enter-link">
         <img src="assets/icons/chain_icon.svg"
              class="chain-icon"
-             alt="icon"> Enter a link to your store
+             alt="icon"> {{ 'PAGES.MY_STORES.MODAL_ADD_STORE.DESCRIPTION' | translate }}
       </div>
       <input class="link-input"
              type="text"
@@ -22,7 +22,7 @@
       <a role="button"
          (click)="addMyStore()"
          [class.margined]="isLoading"
-         class="btn-add-store">Add store</a>
+         class="btn-add-store">{{ 'PAGES.MY_STORES.MODAL_ADD_STORE.ADD_STORE' | translate }}</a>
       <div class="small-spinner"
            *ngIf="isLoading"></div>
     </div>

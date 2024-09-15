@@ -1,26 +1,26 @@
 <div class="modal-container">
   <div class="title">
-    <h2>ADDING PRODUCTS</h2>
+    <h2>{{ 'PAGES.PRODUCTS.COMPONENTS.MODAL_ADD_PRODUCT.TITLE' | translate }}</h2>
   </div>
   <div class="content">
     <div class="mode-switcher">
       <a role="button"
          class="mode-switcher-manually"
          [class.mode-switcher-selected]="!isAutoMode"
-         (click)="switchMode(false)">MANUALLY
+         (click)="switchMode(false)">{{ 'PAGES.PRODUCTS.COMPONENTS.MODAL_ADD_PRODUCT.TAB_MANUALLY' | translate }}
       </a>
       <a role="button"
          class="mode-switcher-auto"
          [class.mode-switcher-selected]="isAutoMode"
-         (click)="switchMode(true)">AUTOMATICALLY
+         (click)="switchMode(true)">{{ 'PAGES.PRODUCTS.COMPONENTS.MODAL_ADD_PRODUCT.TAB_AUTO' | translate }}
       </a>
     </div>
   </div>
   <div *ngIf="!isAutoMode"
        class="main-content-area-manually">
     <div class="caption-textarea-wrapper">
-      <div style="font-family: 'Baloo2'; font-size: 16px; font-weight: 600; margin-top: 16px; margin-bottom: 3px;">Type
-        in competitor links line by line</div>
+      <div style="font-family: 'Baloo2'; font-size: 16px; font-weight: 600; margin-top: 16px; margin-bottom: 3px;">
+        {{ 'PAGES.PRODUCTS.COMPONENTS.MODAL_ADD_PRODUCT.TYPE_IN_COMPETITOR' | translate }}</div>
       <div class="textarea-wrapper">
         <textarea class="links-textarea"
                   [(ngModel)]="rawLinks"></textarea>
@@ -69,7 +69,7 @@
          class="btn-file-criterias">File criterias</a> -->
       <a role="button"
          (click)="parseLinks()"
-         class="btn-add-products">Add products & parse</a>
+         class="btn-add-products">{{ 'PAGES.PRODUCTS.COMPONENTS.MODAL_ADD_PRODUCT.ADD_PR_AND_PARSE' | translate }}</a>
     </div>
   </div>
   <div *ngIf="isAutoMode"
@@ -78,24 +78,24 @@
       <div class="auto-text-1">
         <img src="assets/icons/exclamation_mark_icon.svg"
              class="excl-mark-icon"
-             alt="icon"> If you have a website and want to scrape all the products from it automatically, then this
-        feature is for you.
+             alt="icon"> {{ 'PAGES.PRODUCTS.COMPONENTS.MODAL_ADD_PRODUCT.IF_YOU_HAVE' | translate }}
       </div>
       <div class="auto-text-2">
         <img src="assets/icons/exclamation_mark_yellow_icon.svg"
              class="excl-mark-icon"
-             alt="icon"> You can scan&nbsp;<u>1 website in 24 hours</u>. If you need more capabilities, please contact
-        us at
+             alt="icon"> {{ 'PAGES.PRODUCTS.COMPONENTS.MODAL_ADD_PRODUCT.YOU_CAN_SCAN' | translate }} &nbsp;
+        <u>{{ 'PAGES.PRODUCTS.COMPONENTS.MODAL_ADD_PRODUCT.ONE_WEB_SITE' | translate }}</u>.
+        {{ 'PAGES.PRODUCTS.COMPONENTS.MODAL_ADD_PRODUCT.IF_YOU_NEED' | translate }}
         &nbsp;
         <a class="support-link"
-           [routerLink]="['/analytics']">support</a>.
+           [routerLink]="['/analytics']">{{ 'PAGES.PRODUCTS.COMPONENTS.MODAL_ADD_PRODUCT.SUPPORT' | translate }}</a>.
       </div>
     </div>
     <div class="auto-link-and-input">
       <div class="auto-enter-link">
         <img src="assets/icons/chain_icon.svg"
              class="chain-icon"
-             alt="icon"> Enter a link to your website
+             alt="icon">{{ 'PAGES.PRODUCTS.COMPONENTS.MODAL_ADD_PRODUCT.ENTER_LINK' | translate }}
       </div>
       <input class="auto-link-input"
              type="text"
@@ -104,6 +104,8 @@
     </div>
     <a role="button"
        (click)="scrapeAndParseLink()"
-       class="btn-add-products scrape-products">Scrape products & parse</a>
+       class="btn-add-products scrape-products">
+      {{ 'PAGES.PRODUCTS.COMPONENTS.MODAL_ADD_PRODUCT.SCRAPE_PRODUCTS' | translate }}
+    </a>
   </div>
 </div>

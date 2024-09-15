@@ -26,6 +26,7 @@ import { ModalManagingStoreModel } from '../modal/modal-managing-store/modal-man
 import { CompetitorsStore } from '../../store/competitors.store';
 import { ModalAddCompetitorModel } from '../modal/modal-add-competitor/modal-add-competitor.model';
 import { ModalAddCompetitorComponent } from '../modal/modal-add-competitor/modal-add-competitor.component';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'competitors',
@@ -36,6 +37,7 @@ import { ModalAddCompetitorComponent } from '../modal/modal-add-competitor/modal
     MatSnackBarModule,
     DateCustomFormatPipe,
     FormsModule,
+    TranslateModule,
   ],
   templateUrl: './competitors.component.html',
   styleUrls: ['./competitors.component.scss'],

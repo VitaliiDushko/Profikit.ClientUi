@@ -11,18 +11,20 @@ import { ModalConfirmModel } from '../modal/modal-confirm/modal-confirm.model';
 import { GoodsStore } from '../../store/goods.store';
 import { AppStateStore } from '../../store/app-state.store';
 import { PaginatorComponent } from '../paginator/paginator.component';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'goods-btn-bar',
   standalone: true,
   templateUrl: './goods-btn-bar.component.html',
   styleUrl: './goods-btn-bar.component.scss',
-  imports: [CommonModule, FormsModule, PaginatorComponent],
+  imports: [CommonModule, FormsModule, TranslateModule, PaginatorComponent],
 })
 export class GoodsBtnBarComponent {
   private readonly appStateStore = inject(AppStateStore);
   private readonly modalService = inject(ModalService);
   private readonly productsStore = inject(GoodsStore);
+  private readonly translator = inject(TranslateService);
   isProductList = this.appStateStore.isProductList;
   selectedCounter = this.productsStore.selectedCounter;
   products = this.productsStore.entities;
@@ -78,8 +80,14 @@ export class GoodsBtnBarComponent {
         smallMode: true,
       },
       {
-        title: 'Confirm removal',
-        message: `Are you sure you want to delete ${this.selectedCounter()} selected products?`,
+        title: this.translator.instant(
+          'PAGES.PRODUCTS.COMPONENTS.MODAL_DELETE_PRODUCTS.TITLE'
+        ),
+        message: this.translator
+          .instant(
+            'PAGES.PRODUCTS.COMPONENTS.MODAL_DELETE_PRODUCTS.DESCRIPTION'
+          )
+          .replace('<value>', this.selectedCounter().toString()),
       } as ModalConfirmModel,
       ({ confirmed, data }) => {
         if (confirmed) {

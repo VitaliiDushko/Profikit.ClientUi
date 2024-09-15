@@ -28,6 +28,7 @@ import {
   trigger,
 } from '@angular/animations';
 import { UserStore } from '../../store/user.store';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-competitors-products-list',
@@ -38,6 +39,7 @@ import { UserStore } from '../../store/user.store';
     DateDifferencePipe,
     GoodCardTallComponent,
     SlideSwitcherComponent,
+    TranslateModule,
   ],
   templateUrl: './competitors-products-list.component.html',
   styleUrl: './competitors-products-list.component.scss',

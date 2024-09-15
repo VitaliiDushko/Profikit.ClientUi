@@ -9,8 +9,145 @@
       "SUPPORT": "Поддръжка",
       "SETTINGS": "Настройки",
       "LOGOUT": "Изход",
-      "MANAGE_PROFILES": "Управление на профили",
-      "COLLAPSE_MENU": "Свиване на менюто"
+      "MANAGE_PROFILES": "Управление на профили"
+    }
+  },
+  "NEXT_CHECK_AT": "Следваща проверка в",
+  "DATE_CUSTOM_FORMAT_PIPE": {
+    "SECONDS_AGO": "секунди преди",
+    "MINUTES_AGO": "минути преди",
+    "HOURS_AGO": "часове преди",
+    "DAYS_AGO": "дни преди",
+    "SECOND_AGO": "секунда преди",
+    "MINUTE_AGO": "минута преди",
+    "HOUR_AGO": "час преди",
+    "DAY_AGO": "ден преди"
+  },
+  "CONTEXT_MENU": {
+    "MANAGE": "Управление",
+    "DELETE": "Изтрий"
+  },
+  "PAGES": {
+    "PRODUCTS": {
+      "TITLE": "Продукти",
+      "COMPONENTS": {
+        "GOOD_CARD": {
+          "MIN_MAX": "Мин / макс",
+          "YOUR_PRICE": "Твоята цена",
+          "LAST_CHECK": "Последна проверка",
+          "LAST_PRICE_CHANGE": "Последна промяна на цената"
+        },
+        "PAGINATOR": {
+          "TOTAL": "общо",
+          "PRODUCTS": "продукти",
+          "ITEMS": "предмети",
+          "ON_PAGE": "на страница"
+        },
+        "GOODS_BTN_BAR": {
+          "ADD_PRODUCT": "Добави продукт",
+          "SELECTED": "избрани",
+          "SEARCH": "Търсене"
+        },
+        "MODAL_ADD_PRODUCT": {
+          "TITLE": "ДОБАВЯНЕ НА ПРОДУКТИ",
+          "TAB_MANUALLY": "РЪЧНО",
+          "TAB_AUTO": "АВТОМАТИЧНО",
+          "TYPE_IN_COMPETITOR": "Въведете връзки на конкурентите ред по ред",
+          "ADD_PR_AND_PARSE": "Добавете продукти и анализирайте",
+          "IF_YOU_HAVE": "Ако имате уебсайт и искате автоматично да изтеглите всички продукти от него, тази функция е за вас.",
+          "YOU_CAN_SCAN": "Можете да сканирате",
+          "ONE_WEB_SITE": "1 уебсайт за 24 часа",
+          "IF_YOU_NEED": "Ако имате нужда от повече възможности, моля, свържете се с нас на",
+          "SUPPORT": "поддръжка",
+          "ENTER_LINK": "Въведете връзка към вашия уебсайт",
+          "SCRAPE_PRODUCTS": "Изтеглете продукти и анализирайте"
+        },
+        "GOODS_GRID_LIST": {
+          "NAME": "Име",
+          "CATEGORY": "Категория",
+          "BRAND": "Марка",
+          "POSITION": "Позиция",
+          "MIN_MAX": "Мин / Макс",
+          "YOUR_PRICE": "Вашата Цена",
+          "LAST_CHECK": "Последна Проверка",
+          "LAST_PRICE_CHANGE": "Последна Промяна на Цената",
+          "ACTIONS": "Действия"
+        },
+        "MODAL_DELETE_PRODUCTS": {
+          "TITLE": "Потвърдете премахването",
+          "DESCRIPTION": "Сигурни ли сте, че искате да изтриете <value> избрани продукти?"
+        }
+      }
+    },
+    "ANALYTICS": {
+      "TITLE": "Анализи"
+    },
+    "MY_STORES": {
+      "TITLE": "Моите Магазини",
+      "ADD_STORE_BTN": "Добави Магазин",
+      "TABLE_HEADERS": {
+        "STORE": "Магазин",
+        "NUMBER_OF_PRODUCTS": "Брой продукти",
+        "SYNCHRONIZATION": "Синхронизация",
+        "LAST_CHECK": "Последна проверка",
+        "ACTIONS": "Действия"
+      },
+      "MODAL_ADD_STORE": {
+        "TITLE": "ДОБАВЯНЕ НА МОЯ МАГАЗИН",
+        "DESCRIPTION": "Въведете връзка към вашия магазин",
+        "ADD_STORE": "Добави магазин"
+      }
+    },
+    "COMPETITORS": {
+      "TITLE": "Конкуренти",
+      "ADD_COMPETITOR_BTN": "Добави Конкурент",
+      "TABLE_HEADERS": {
+        "COMPETITOR": "Конкурент",
+        "NUMBER_OF_PRODUCTS": "Брой продукти",
+        "SYNCHRONIZATION": "Синхронизация",
+        "LAST_CHECK": "Последна проверка",
+        "ACTIONS": "Действия"
+      }
+    },
+    "COMPETITORS_PRODUCTS": {
+      "BACK_TO_PRODUCTS": "Назад към продуктите",
+      "ADD_COMPETITOR_LINK": "Добави връзка на конкурент",
+      "PRODUCT_ID": "ID на продукта",
+      "POSITION": "Позиция",
+      "COMPETITOR": "Конкурент",
+      "PRICE": "Цена",
+      "DIFFERENCE": "Разлика",
+      "AVAILABLE": "Наличен",
+      "LAST_UPDATE": "Последна актуализация",
+      "ACTIONS": "Действия",
+      "YOU": "Вие",
+      "AVERAGE": "Средно",
+      "PRODUCT_CARD": {
+        "PRODUCT_DETAILS": "Детайли за продукта",
+        "YOUR_POSITION": "Вашата позиция",
+        "YOUR_PRICE": "Последна актуализация",
+        "ACTIONS": "Действия",
+        "PRODUCT_IS_NOT_AVAILABLE": "Вашият продукт не е наличен",
+        "MIN_MAX": "Мин / Макс",
+        "AVERAGE": "Средно",
+        "MIN": "Мин",
+        "MAX": "Макс"
+      }
+    },
+    "CATEGORIES_BRANDS": {
+      "TITLE": "Категории и марки"
+    },
+    "SUPPORT": {
+      "TITLE": "Поддръжка"
+    },
+    "SETTINGS": {
+      "TITLE": "Настройки"
+    }
+  },
+  "COMMON_MODALS": {
+    "CONFIRM": {
+      "CANCEL": "Отказ",
+      "DELETE": "Изтрий"
     }
   }
 }

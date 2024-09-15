@@ -14,7 +14,7 @@
       <a role="button"
          (click)="openAddStoreModal()"
          class="manage-button">
-        <div class="manage-button-text">Add competitor</div>
+        <div class="manage-button-text">{{ 'PAGES.COMPETITORS.ADD_COMPETITOR_BTN' | translate }}</div>
       </a>
     </div>
   </div>
@@ -23,12 +23,13 @@
       <thead>
         <tr>
           <th class="icon-column"></th>
-          <th class="name-column">Competitor</th>
-          <th class="number-of-products-column">Number of products</th>
-          <th class="issync-column">Synchronization</th>
-          <th class="last-check-column">Last check</th>
+          <th class="name-column">{{ 'PAGES.COMPETITORS.TABLE_HEADERS.COMPETITOR' | translate }}</th>
+          <th class="number-of-products-column">{{ 'PAGES.COMPETITORS.TABLE_HEADERS.NUMBER_OF_PRODUCTS' | translate }}
+          </th>
+          <th class="issync-column">{{ 'PAGES.COMPETITORS.TABLE_HEADERS.SYNCHRONIZATION' | translate }}</th>
+          <th class="last-check-column">{{ 'PAGES.COMPETITORS.TABLE_HEADERS.LAST_CHECK' | translate }}</th>
           <!-- <th class="alerts-column">Alerts</th> -->
-          <th class="actions-column">Actions</th>
+          <th class="actions-column">{{ 'PAGES.COMPETITORS.TABLE_HEADERS.ACTIONS' | translate }}</th>
         </tr>
       </thead>
       <tbody>
