@@ -96,6 +96,14 @@
         "TITLE": "DODAWANIE MOJEGO SKLEPU",
         "DESCRIPTION": "Wprowadź link do swojego sklepu",
         "ADD_STORE": "Dodaj sklep"
+      },
+      "MODAL_MANAGING_STORE": {
+        "MANAGING": "ZARZĄDZANIE",
+        "COMPETITOR": "KONKURENT",
+        "STORE": "SKLEP",
+        "SYNCHRONIZATION": "Synchronizacja",
+        "SYNCHRONIZATION_FREQ": "Częstotliwość synchronizacji, co:",
+        "UPDATE": "Aktualizuj"
       }
     },
     "COMPETITORS": {

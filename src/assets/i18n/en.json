@@ -122,7 +122,14 @@
         "DESCRIPTION": "Enter a link to your store",
         "ADD_STORE": "Add store"
       },
-      "MODAL_UPDATE_STORE": {}
+      "MODAL_MANAGING_STORE": {
+        "MANAGING": "MANAGING",
+        "COMPETITOR": "COMPETITOR",
+        "STORE": "STORE",
+        "SYNCHRONIZATION": "Synchronization",
+        "SYNCHRONIZATION_FREQ": "Synchronization frequency, every:",
+        "UPDATE": "Update"
+      }
     },
     "COMPETITORS": {
       "TITLE": "Competitors",

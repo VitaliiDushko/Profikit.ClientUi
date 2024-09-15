@@ -16,11 +16,12 @@ import { RouterLink } from '@angular/router';
 import { StoresStore } from '../../../store/stores.store';
 import { AsyncOperationResult } from '../../../models/async-operation-result.model';
 import { CompetitorsStore } from '../../../store/competitors.store';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'modal-managing-store',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule, RouterLink, TranslateModule],
   templateUrl: './modal-managing-store.component.html',
   styleUrls: ['./modal-managing-store.component.scss'],
 })
@@ -30,6 +31,8 @@ export class ModalManagingStoreComponent
   private isForCompetitor = true;
   private competitorStore = inject(CompetitorsStore);
   private storeStore = inject(StoresStore);
+  private readonly translator = inject(TranslateService);
+
   private storeCompetitorId: string = '';
   domainName: string = '';
   errorMessage: string = '';
@@ -40,7 +43,15 @@ export class ModalManagingStoreComponent
   maxFrequency: number = 365;
   stepFrequency: number = 1;
   get modalName(): string {
-    return `MANAGING ${this.isForCompetitor ? 'COMPETITOR' : 'STORE'}`;
+    return `${this.translator.instant(
+      'PAGES.MY_STORES.MODAL_MANAGING_STORE.MANAGING'
+    )} ${
+      this.isForCompetitor
+        ? this.translator.instant(
+            'PAGES.MY_STORES.MODAL_MANAGING_STORE.COMPETITOR'
+          )
+        : this.translator.instant('PAGES.MY_STORES.MODAL_MANAGING_STORE.STORE')
+    }`;
   }
 
   validateValue() {

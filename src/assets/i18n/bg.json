@@ -96,6 +96,14 @@
         "TITLE": "ДОБАВЯНЕ НА МОЯ МАГАЗИН",
         "DESCRIPTION": "Въведете връзка към вашия магазин",
         "ADD_STORE": "Добави магазин"
+      },
+      "MODAL_MANAGING_STORE": {
+        "MANAGING": "УПРАВЛЕНИЕ",
+        "COMPETITOR": "КОНКУРЕНТ",
+        "STORE": "МАГАЗИН",
+        "SYNCHRONIZATION": "Синхронизация",
+        "SYNCHRONIZATION_FREQ": "Честота на синхронизация, на всеки:",
+        "UPDATE": "Актуализирай"
       }
     },
     "COMPETITORS": {

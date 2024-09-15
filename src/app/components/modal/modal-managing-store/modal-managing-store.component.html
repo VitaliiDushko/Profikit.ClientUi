@@ -12,12 +12,13 @@
                  [(ngModel)]="isSynced" />
           <label for="sync-checkbox"
                  class="checkbox-label">
-            <span class="custom-checkbox"></span> Synchronization
+            <span class="custom-checkbox"></span>
+            {{ 'PAGES.MY_STORES.MODAL_MANAGING_STORE.SYNCHRONIZATION' | translate}}
           </label>
         </div>
         <div>
           <div class="enter-link">
-            Synchronization frequency, every:
+            {{ 'PAGES.MY_STORES.MODAL_MANAGING_STORE.SYNCHRONIZATION_FREQ' | translate}}
           </div>
           <input type="number"
                  class="syncdays-input"
@@ -43,7 +44,7 @@
       <a role="button"
          (click)="updateCompetitorOrStore()"
          [class.margined]="isLoading"
-         class="btn-add-store">Update</a>
+         class="btn-add-store">{{ 'PAGES.MY_STORES.MODAL_MANAGING_STORE.UPDATE' | translate}}</a>
       <div class="small-spinner"
            *ngIf="isLoading"></div>
     </div>
