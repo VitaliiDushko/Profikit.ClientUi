@@ -157,5 +157,24 @@
       "CANCEL": "Отказ",
       "DELETE": "Изтрий"
     }
+  },
+  "MODAL_MANAGE_PROFILES": {
+    "TITLE": "УПРАВЛЕНИЕ НА ПРОФИЛИ",
+    "OK": "Ok",
+    "CREATE_NEW_PROFILE": "Създаване на нов профил"
+  },
+  "MODAL_ADD_EDIT_PROFILE": {
+    "TITLE_EDIT": "РЕДАКТИРАНЕ НА ПРОФИЛ",
+    "TITLE_ADD": "ДОБАВЯНЕ НА ПРОФИЛ",
+    "NAME_OF_PROFILE": "Име на профила:",
+    "SELECT_HOURS": "Изберете часове, когато сканирането ще започне всеки ден:",
+    "SELECTED_SCANS": "Избраните сканирания на ден са",
+    "MAXIMUM_IS": "Максимумът е",
+    "YOU_CAN": "Можете да",
+    "UPGRADE": "надстроите",
+    "YOUR_TARIFF": "вашия тариф.",
+    "BTN_ADD": "Добави",
+    "BTN_SAVE": "Запази",
+    "BTN_CANCEL": "Отказ"
   }
 }

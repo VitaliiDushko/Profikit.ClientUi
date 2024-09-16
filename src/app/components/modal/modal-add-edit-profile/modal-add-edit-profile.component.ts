@@ -7,11 +7,18 @@ import { IModal } from '../modal-data.interface';
 import { ModalAddEditProfileModel } from './modal-add-edit-profile.model';
 import { RouterLink } from '@angular/router';
 import { ColorPickerComponent } from '../../common/color-picker/color-picker.component';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'modal-add-profile',
   standalone: true,
-  imports: [CommonModule, ColorPickerComponent, FormsModule, RouterLink],
+  imports: [
+    CommonModule,
+    ColorPickerComponent,
+    FormsModule,
+    RouterLink,
+    TranslateModule,
+  ],
   templateUrl: './modal-add-edit-profile.component.html',
   styleUrls: ['./modal-add-edit-profile.component.scss'],
 })
@@ -57,10 +64,14 @@ export class ModalAddEditProfile
   ];
 
   get title(): string {
-    return `${!this.existingId ? 'ADDING' : 'EDITING'} PROFILE`;
+    return `MODAL_MANAGE_PROFILES.MODAL_ADD_EDIT_PROFILE.${
+      !this.existingId ? 'TITLE_ADD' : 'TITLE_EDIT'
+    }`;
   }
   get btnText(): string {
-    return !this.existingId ? 'Add' : 'Save';
+    return `MODAL_MANAGE_PROFILES.MODAL_ADD_EDIT_PROFILE.${
+      !this.existingId ? 'BTN_ADD' : 'BTN_SAVE'
+    }`;
   }
 
   constructor(private modalService: ModalService) {

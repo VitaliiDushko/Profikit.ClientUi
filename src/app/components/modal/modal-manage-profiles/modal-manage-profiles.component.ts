@@ -9,11 +9,12 @@ import { ReducedProduct } from '../../../models/reduced-product.model';
 import { UserStore } from '../../../store/user.store';
 import { ModalAddEditProfileModel } from '../modal-add-edit-profile/modal-add-edit-profile.model';
 import { ModalAddEditProfile } from '../modal-add-edit-profile/modal-add-edit-profile.component';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'modal-manage-profiles',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule, RouterLink, TranslateModule],
   templateUrl: './modal-manage-profiles.component.html',
   styleUrls: ['./modal-manage-profiles.component.scss'],
 })

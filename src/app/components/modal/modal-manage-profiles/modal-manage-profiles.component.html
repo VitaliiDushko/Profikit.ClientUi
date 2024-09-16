@@ -1,6 +1,6 @@
 <div class="modal-container">
   <div class="title">
-    <h2>MANAGE PROFILES</h2>
+    <h2>{{ 'MODAL_MANAGE_PROFILES.TITLE' | translate }}</h2>
   </div>
   <div class="content">
     <div class="list-wrapper">
@@ -23,14 +23,14 @@
          (click)="close()"
          class="btn">
         <div>
-          Ok
+          {{ 'MODAL_MANAGE_PROFILES.OK' | translate }}
         </div>
       </a>
       <a role="button"
-          (click)="createProfile()"
-          class="btn btn-add-profile">
+         (click)="createProfile()"
+         class="btn btn-add-profile">
         <div>
-          Create new profile
+          {{ 'MODAL_MANAGE_PROFILES.CREATE_NEW_PROFILE' | translate }}
         </div>
       </a>
     </div>

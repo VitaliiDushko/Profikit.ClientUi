@@ -157,5 +157,24 @@
       "CANCEL": "Anuluj",
       "DELETE": "Usuń"
     }
+  },
+  "MODAL_MANAGE_PROFILES": {
+    "TITLE": "ZARZĄDZAJ PROFILAMI",
+    "OK": "Ok",
+    "CREATE_NEW_PROFILE": "Utwórz nowy profil",
+    "MODAL_ADD_EDIT_PROFILE": {
+      "TITLE_EDIT": "EDYTOWANIE PROFILU",
+      "TITLE_ADD": "DODAWANIE PROFILU",
+      "NAME_OF_PROFILE": "Nazwa profilu:",
+      "SELECT_HOURS": "Wybierz godziny, kiedy skanowanie rozpocznie się każdego dnia:",
+      "SELECTED_SCANS": "Wybrane skany na dzień to",
+      "MAXIMUM_IS": "Maksimum to",
+      "YOU_CAN": "Możesz",
+      "UPGRADE": "zaktualizować",
+      "YOUR_TARIFF": "swój taryfę.",
+      "BTN_ADD": "Dodaj",
+      "BTN_SAVE": "Zapisz",
+      "BTN_CANCEL": "Anuluj"
+    }
   }
 }

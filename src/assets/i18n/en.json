@@ -157,5 +157,24 @@
       "CANCEL": "Cancel",
       "DELETE": "Delete"
     }
+  },
+  "MODAL_MANAGE_PROFILES": {
+    "TITLE": "MANAGE PROFILES",
+    "OK": "Ok",
+    "CREATE_NEW_PROFILE": "Create new profile",
+    "MODAL_ADD_EDIT_PROFILE": {
+      "TITLE_EDIT": "EDITING PROFILE",
+      "TITLE_ADD": "ADDING PROFILE",
+      "NAME_OF_PROFILE": "Name of Profile:",
+      "SELECT_HOURS": "Select hours when scan will start every day:",
+      "SELECTED_SCANS": "Selected scans per day is",
+      "MAXIMUM_IS": "Maximum is",
+      "YOU_CAN": "You can",
+      "UPGRADE": "upgrade",
+      "YOUR_TARIFF": "your tariff.",
+      "BTN_ADD": "Add",
+      "BTN_SAVE": "Save",
+      "BTN_CANCEL": "Cancel"
+    }
   }
 }

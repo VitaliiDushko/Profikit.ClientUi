@@ -1,21 +1,25 @@
 <div class="modal-container">
   <div class="title">
-    <h2>{{title}}</h2>
+    <h2>{{title | translate}}</h2>
   </div>
   <div class="content">
     <div class="name-wrapper">
-      <div class="label">Name of Profile:&nbsp;</div>
+      <div class="label">{{'MODAL_MANAGE_PROFILES.MODAL_ADD_EDIT_PROFILE.NAME_OF_PROFILE' | translate}}&nbsp;</div>
       <input class="profile-name"
              [(ngModel)]="selectedName" />
     </div>
     <div>
       <div style="margin-top: 20px; margin-bottom: 10px;">
-        <div>Select hours when scan will start every day:</div>
-        <div style="font-size: 16px; color: gray;">Selected scans per day is <span
-                style="font-size: 18px; color: #343434;">{{scanNumbers()}}</span>. Maximum is
-          <span style="font-size: 18px; color: #343434;">{{tariff()?.scanFrequencyRate}}</span>. You can
-          <a style="color: gold; cursor: pointer;">upgrade</a> your
-          tariff.
+        <div>{{'MODAL_MANAGE_PROFILES.MODAL_ADD_EDIT_PROFILE.SELECT_HOURS' | translate}}</div>
+        <div style="font-size: 16px; color: gray;">
+          {{'MODAL_MANAGE_PROFILES.MODAL_ADD_EDIT_PROFILE.SELECTED_SCANS' | translate}}
+          <span style="font-size: 18px; color: #343434;">{{scanNumbers()}}</span>.
+          {{'MODAL_MANAGE_PROFILES.MODAL_ADD_EDIT_PROFILE.MAXIMUM_IS' | translate}}
+          <span style="font-size: 18px; color: #343434;">{{tariff()?.scanFrequencyRate}}</span>.
+          {{'MODAL_MANAGE_PROFILES.MODAL_ADD_EDIT_PROFILE.YOU_CAN' | translate}}
+          <a style="color: gold; cursor: pointer;">
+            {{'MODAL_MANAGE_PROFILES.MODAL_ADD_EDIT_PROFILE.UPGRADE' | translate}}</a>
+          {{'MODAL_MANAGE_PROFILES.MODAL_ADD_EDIT_PROFILE.YOUR_TARIFF' | translate}}
         </div>
       </div>
       <div class="hours-container">
@@ -32,14 +36,14 @@
        class="btn"
        (click)="close()">
       <div>
-        Cancel
+        {{'MODAL_MANAGE_PROFILES.MODAL_ADD_EDIT_PROFILE.BTN_CANCEL' | translate}}
       </div>
     </a>
     <a role="button"
        class="btn assign-products"
        (click)="addOrEditProfile()">
       <div>
-        {{btnText}}
+        {{btnText | translate}}
       </div>
     </a>
   </div>
