@@ -26,7 +26,7 @@ import { ModalManagingStoreModel } from '../modal/modal-managing-store/modal-man
 import { CompetitorsStore } from '../../store/competitors.store';
 import { ModalAddCompetitorModel } from '../modal/modal-add-competitor/modal-add-competitor.model';
 import { ModalAddCompetitorComponent } from '../modal/modal-add-competitor/modal-add-competitor.component';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'competitors',
@@ -47,6 +47,7 @@ export class CompetitorsComponent implements OnInit {
   private readonly userStore = inject(UserStore);
   private readonly modalService = inject(ModalService);
   private readonly snackBar = inject(MatSnackBar);
+  private readonly translator = inject(TranslateService);
 
   @ViewChild('contextMenu', { static: true })
   contextMenu!: ContextMenuComponent;
@@ -93,12 +94,12 @@ export class CompetitorsComponent implements OnInit {
 
   menuItems = [
     {
-      label: 'Manage',
+      label: this.translator.instant('CONTEXT_MENU.MANAGE'),
       icon: 'assets/icons/cogwheel_icon.svg',
       action: () => this.manage(),
     },
     {
-      label: 'Delete',
+      label: this.translator.instant('CONTEXT_MENU.DELETE'),
       icon: 'assets/icons/red_trash_can_icon.svg',
       action: () => this.delete(),
     },
@@ -115,7 +116,7 @@ export class CompetitorsComponent implements OnInit {
     this.modalService.open(
       ModalManagingStoreComponent,
       {
-        noCloseOnBackgroundClick: true,
+        noCloseOnBackgroundClick: false,
         smallMode: true,
       },
       {
@@ -138,8 +139,8 @@ export class CompetitorsComponent implements OnInit {
         smallMode: true,
       },
       {
-        title: 'Confirm removal',
-        message: `Are you sure you want to remove this competitor and all associated products?`,
+        title: this.translator.instant('COMMON_MODALS.CONFIRM.CONFIRM_REMOVAL'),
+        message: this.translator.instant('PAGES.COMPETITORS.REMOVAL_MESSAGE'),
         data: this.menuOpenedForThisId,
       } as ModalConfirmModel,
       ({ confirmed, data }) => {

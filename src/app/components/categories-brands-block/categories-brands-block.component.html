@@ -5,7 +5,7 @@
            src="assets/icons/lens.svg"
            alt="icon">
       <input type="text"
-             placeholder="Search"
+             placeholder="{{ 'PAGES.CATEGORIES_BRANDS.SEARCH' | translate }}"
              [ngModel]="searchSig()"
              (ngModelChange)="searchSig.set($event)"
              class="search-box" />
@@ -14,7 +14,7 @@
       <a role="button"
          (click)="openAddCatOrBrandModal()"
          class="add-item-button">
-        <div class="add-item-button-text">{{btnName}}</div>
+        <div class="add-item-button-text">{{btnName | translate}}</div>
       </a>
     </div>
   </div>

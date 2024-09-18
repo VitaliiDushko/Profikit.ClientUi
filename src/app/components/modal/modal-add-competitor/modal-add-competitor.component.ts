@@ -7,11 +7,12 @@ import { UserStore } from '../../../store/user.store';
 import { IModal } from '../modal-data.interface';
 import { ModalAddCompetitorModel } from './modal-add-competitor.model';
 import { RouterLink } from '@angular/router';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'modal-add-competitor',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule, RouterLink, TranslateModule],
   templateUrl: './modal-add-competitor.component.html',
   styleUrls: ['./modal-add-competitor.component.scss'],
 })
@@ -28,7 +29,8 @@ export class ModalAddCompetitorComponent
 
   constructor(
     private modalService: ModalService,
-    private linksService: LinksService
+    private linksService: LinksService,
+    private translator: TranslateService
   ) {}
 
   setData(data: ModalAddCompetitorModel): void {}
@@ -45,8 +47,9 @@ export class ModalAddCompetitorComponent
         console.log(res);
       },
       error: (err) => {
-        this.errorMessage =
-          '* Error occured while adding store. Please try again.';
+        this.errorMessage = this.translator.instant(
+          'PAGES.COMPETITORS.MODAL_ADD_COMPETITOR.ERROR_MSG'
+        );
         console.log(err);
         this.isLoading = false;
       },

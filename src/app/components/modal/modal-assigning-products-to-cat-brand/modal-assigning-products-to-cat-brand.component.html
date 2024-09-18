@@ -1,6 +1,6 @@
 <div class="modal-container">
   <div class="title">
-    <h2>{{title}}&nbsp;&nbsp;'<span style="color: red;">{{name}}</span>'</h2>
+    <h2>{{title | translate}}&nbsp;&nbsp;'<span style="color: red;">{{name}}</span>'</h2>
   </div>
   <div class="content">
     <div class="list-wrapper">
@@ -27,7 +27,7 @@
                src="assets/icons/lens.svg"
                alt="icon">
           <input type="text"
-                 placeholder="Search"
+                 placeholder="{{ 'SEARCH' | translate }}"
                  [disabled]="isLoading"
                  [ngModel]="searchSig()"
                  (ngModelChange)="searchSig.set($event)"
@@ -55,7 +55,7 @@
          [class.disabled]="isLoading"
          class="btn">
         <div>
-          Save changes
+          {{'PAGES.CATEGORIES_BRANDS.MODAL_ASSIGN_PRODUCTS.SAVE_CHANGES' | translate}}
         </div>
       </a>
       <div class="spinner"

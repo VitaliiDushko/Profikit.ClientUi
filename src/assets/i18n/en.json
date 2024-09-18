@@ -110,6 +110,7 @@
     "MY_STORES": {
       "TITLE": "My Stores",
       "ADD_STORE_BTN": "Add Store",
+      "REMOVAL_MESSAGE": "Are you sure you want to remove this store and all associated products?",
       "TABLE_HEADERS": {
         "STORE": "Store",
         "NUMBER_OF_PRODUCTS": "Number of products",
@@ -134,26 +135,71 @@
     "COMPETITORS": {
       "TITLE": "Competitors",
       "ADD_COMPETITOR_BTN": "Add Competitor",
+      "REMOVAL_MESSAGE:": "Are you sure you want to remove this competitor and all associated products?",
       "TABLE_HEADERS": {
         "COMPETITOR": "Competitor",
         "NUMBER_OF_PRODUCTS": "Number of products",
         "SYNCHRONIZATION": "Synchronization",
         "LAST_CHECK": "Last check",
         "ACTIONS": "Actions"
+      },
+      "MODAL_ADD_COMPETITOR": {
+        "TITLE": "ADDING COMPETITOR",
+        "MANUALLY": "MANUALLY",
+        "AUTOMATICALLY": "AUTOMATICALLY",
+        "IF_YOU_DONT_KNOW": "If you don't know who your competitors are, go on the “AUTOMATICALLY” tab and the system will pick up your competitors by your products.",
+        "ENTER_LINK": "Enter a link to competitor website",
+        "ADD_COMPETITOR": "Add competitor",
+        "THE_FEATURE": "The feature is in development, very soon it will be available!",
+        "ERROR_MSG": "* Error occured while adding store. Please try again."
       }
     },
     "CATEGORIES_BRANDS": {
-      "TITLE": "Categories & Brands"
+      "TITLE": "Categories & Brands",
+      "CATEGORIES": "Categories",
+      "BRANDS": "Brands",
+      "SEARCH": "Search",
+      "ADD_CATEGORY": "Add category",
+      "ADD_BRAND": "Add brand",
+      "MODAL_ADD_CAT_BRAND": {
+        "NAME_OF_CATEGORY": "Name of Category",
+        "NAME_OF_BRAND": "Name of Brand",
+        "COLOR_OF_CATEGORY": "Color of Category",
+        "COLOR_OF_BRAND": "Color of Brand",
+        "ADDING": {
+          "CATEGORY": "ADDING CATEGORY",
+          "BRAND": "ADDING BRAND",
+          "CATEGORY_SM": "Add category",
+          "BRAND_SM": "Add brand",
+          "CATEGORY_SM_AND_ASS": "Add category & assign products",
+          "BRAND_SM_AND_ASS": "Add brand & assign products"
+        },
+        "EDITING": {
+          "CATEGORY": "EDITING CATEGORY",
+          "BRAND": "EDITING BRAND",
+          "CATEGORY_SM": "Update category",
+          "BRAND_SM": "Update brand",
+          "CATEGORY_SM_AND_ASS": "Update category & assign products",
+          "BRAND_SM_AND_ASS": "Update brand & assign products"
+        }
+      },
+      "MODAL_ASSIGN_PRODUCTS": {
+        "CAT_TITLE": "ASSIGNING PRODUCTS TO CATEGORY",
+        "BRAND_TITLE": "ASSIGNING PRODUCTS TO BRAND",
+        "SAVE_CHANGES": "Save changes"
+      }
     },
     "SUPPORT": {
       "TITLE": "Support"
     },
     "SETTINGS": {
-      "TITLE": "Settings"
+      "TITLE": "Settings",
+      "SELECT_LANGUAGE": "Select language:"
     }
   },
   "COMMON_MODALS": {
     "CONFIRM": {
+      "CONFIRM_REMOVAL": "Confirm removal",
       "CANCEL": "Cancel",
       "DELETE": "Delete"
     }
@@ -176,5 +222,6 @@
       "BTN_SAVE": "Save",
       "BTN_CANCEL": "Cancel"
     }
-  }
+  },
+  "SEARCH": "Search"
 }

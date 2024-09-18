@@ -8,7 +8,12 @@ import { CommonModule } from '@angular/common';
 @Component({
   selector: 'app-settings',
   standalone: true,
-  imports: [CommonModule, TranslateModule, SimpleDropdownComponent],
+  imports: [
+    CommonModule,
+    TranslateModule,
+    SimpleDropdownComponent,
+    TranslateModule,
+  ],
   templateUrl: './settings.component.html',
   styleUrl: './settings.component.scss',
 })

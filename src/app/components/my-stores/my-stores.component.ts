@@ -136,8 +136,8 @@ export class MyStoresComponent implements OnInit {
         smallMode: true,
       },
       {
-        title: 'Confirm removal',
-        message: `Are you sure you want to remove this store and all associated products?`,
+        title: this.translator.instant('COMMON_MODALS.CONFIRM.CONFIRM_REMOVAL'),
+        message: this.translator.instant('PAGES.MY_STORES.REMOVAL_MESSAGE'),
         data: this.menuOpenedForThisId,
       } as ModalConfirmModel,
       ({ confirmed, data }) => {

@@ -26,11 +26,12 @@ import { ProductsService } from '../../../services/products.service';
 import { ReducedProduct } from '../../../models/reduced-product.model';
 import { BrandsService } from '../../../services/brands.service';
 import { CategoriesService } from '../../../services/categories.service';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'modal-assign-products-to-cat-brand',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule, RouterLink, TranslateModule],
   templateUrl: './modal-assigning-products-to-cat-brand.component.html',
   styleUrls: ['./modal-assigning-products-to-cat-brand.component.scss'],
 })
@@ -44,8 +45,8 @@ export class ModalAssignProductsToCatBrandComponent
   isLoading = false;
   get title(): string {
     return this.isForCategory
-      ? `ASSIGNING PRODUCTS TO CATEGORY`
-      : `ASSIGNING PRODUCTS TO BRAND`;
+      ? 'PAGES.CATEGORIES_BRANDS.MODAL_ASSIGN_PRODUCTS.CAT_TITLE'
+      : 'PAGES.CATEGORIES_BRANDS.MODAL_ASSIGN_PRODUCTS.BRAND_TITLE';
   }
   isForCategory = true;
   isForNewBrandOrCategory = false;

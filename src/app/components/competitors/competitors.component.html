@@ -5,7 +5,7 @@
            src="assets/icons/lens.svg"
            alt="icon">
       <input type="text"
-             placeholder="Search"
+             placeholder="{{ 'SEARCH' | translate }}"
              [ngModel]="searchSig()"
              (ngModelChange)="searchSig.set($event)"
              class="search-box" />

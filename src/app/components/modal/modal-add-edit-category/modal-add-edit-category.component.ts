@@ -17,11 +17,18 @@ import { CategoryStore } from '../../../store/categories.store';
 import { BrandsStore } from '../../../store/brands.store';
 import { ModalAssignProductsToCatBrandComponent } from '../modal-assigning-products-to-cat-brand/modal-assigning-products-to-cat-brand.component';
 import { ModalAssignProductsToCatBrandModel } from '../modal-assigning-products-to-cat-brand/modal-assigning-products-to-cat-brand.model';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'modal-add-category',
   standalone: true,
-  imports: [CommonModule, ColorPickerComponent, FormsModule, RouterLink],
+  imports: [
+    CommonModule,
+    ColorPickerComponent,
+    FormsModule,
+    RouterLink,
+    TranslateModule,
+  ],
   templateUrl: './modal-add-edit-category.component.html',
   styleUrls: ['./modal-add-edit-category.component.scss'],
 })
@@ -61,25 +68,29 @@ export class ModalAddCategory
   selectedName = '';
 
   get title(): string {
-    return `${!this.existingId ? 'ADDING' : 'EDITING'} ${
-      this.isForCategory ? 'CATEGORY' : 'BRAND'
-    }`;
+    return `PAGES.CATEGORIES_BRANDS.MODAL_ADD_CAT_BRAND.${
+      !this.existingId ? 'ADDING' : 'EDITING'
+    }.${this.isForCategory ? 'CATEGORY' : 'BRAND'}`;
   }
   get frstLabel(): string {
-    return `Name of ${this.isForCategory ? 'Category' : 'Brand'}`;
+    return this.isForCategory
+      ? 'PAGES.CATEGORIES_BRANDS.MODAL_ADD_CAT_BRAND.NAME_OF_CATEGORY'
+      : 'PAGES.CATEGORIES_BRANDS.MODAL_ADD_CAT_BRAND.NAME_OF_BRAND';
   }
   get scnLabel(): string {
-    return `Color of ${this.isForCategory ? 'Category' : 'Brand'}`;
+    return this.isForCategory
+      ? 'PAGES.CATEGORIES_BRANDS.MODAL_ADD_CAT_BRAND.COLOR_OF_CATEGORY'
+      : 'PAGES.CATEGORIES_BRANDS.MODAL_ADD_CAT_BRAND.COLOR_OF_BRAND';
   }
   get frstBtnName(): string {
-    return `${!this.existingId ? 'Add' : 'Update'} ${
-      this.isForCategory ? 'category' : 'brand'
-    }`;
+    return `PAGES.CATEGORIES_BRANDS.MODAL_ADD_CAT_BRAND.${
+      !this.existingId ? 'ADDING' : 'EDITING'
+    }.${this.isForCategory ? 'CATEGORY_SM' : 'BRAND_SM'}`;
   }
   get scnBtnName(): string {
-    return `${!this.existingId ? 'Add' : 'Update'} ${
-      this.isForCategory ? 'category' : 'brand'
-    } & assign products`;
+    return `PAGES.CATEGORIES_BRANDS.MODAL_ADD_CAT_BRAND.${
+      !this.existingId ? 'ADDING' : 'EDITING'
+    }.${this.isForCategory ? 'CATEGORY_SM_AND_ASS' : 'BRAND_SM_AND_ASS'}`;
   }
   isForCategory = true;
   confirmed = false;

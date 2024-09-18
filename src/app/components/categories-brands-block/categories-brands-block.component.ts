@@ -25,6 +25,8 @@ import { UserStore } from '../../store/user.store';
 import { BrandsStore } from '../../store/brands.store';
 import { CategoryStore } from '../../store/categories.store';
 import { ContextMenuComponent } from '../common/context-menu/context-menu.component';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslationService } from '../../services/translation.service';
 
 @Component({
   selector: 'categories-brands-block',
@@ -34,6 +36,7 @@ import { ContextMenuComponent } from '../common/context-menu/context-menu.compon
     CommonModule,
     ContextMenuComponent,
     FormsModule,
+    TranslateModule,
   ],
   templateUrl: './categories-brands-block.component.html',
   styleUrls: ['./categories-brands-block.component.scss'],
@@ -47,12 +50,15 @@ export class CategoriesBrandsBlockComponent implements OnInit {
   private userStore = inject(UserStore);
   private brandStore = inject(BrandsStore);
   private categoriesStore = inject(CategoryStore);
+  private readonly translator = inject(TranslateService);
   private categories = this.categoriesStore.entities as Signal<
     CategoriesBrandsItem[]
   >;
   private brands = this.brandStore.entities as Signal<CategoriesBrandsItem[]>;
   get btnName(): string {
-    return this.isForCategory() ? 'Add category' : 'Add brand';
+    return this.isForCategory()
+      ? 'PAGES.CATEGORIES_BRANDS.ADD_CATEGORY'
+      : 'PAGES.CATEGORIES_BRANDS.ADD_BRAND';
   }
   subscriptions: Subscription[] = [];
   searchSig = signal<string>('');
@@ -113,12 +119,12 @@ export class CategoriesBrandsBlockComponent implements OnInit {
 
   menuItems = [
     {
-      label: 'Manage',
+      label: this.translator.instant('CONTEXT_MENU.MANAGE'),
       icon: 'assets/icons/cogwheel_icon.svg',
       action: () => this.manage(),
     },
     {
-      label: 'Delete',
+      label: this.translator.instant('CONTEXT_MENU.DELETE'),
       icon: 'assets/icons/red_trash_can_icon.svg',
       action: () => this.delete(),
     },
