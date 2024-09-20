@@ -57,6 +57,7 @@ export class MyStoresComponent implements OnInit {
   searchSigToObserve = toSignal(
     toObservable(this.searchSig).pipe(debounceTime(300), distinctUntilChanged())
   );
+  menuItems: any[] = [];
   constructor() {
     this.storesStore.emptyStore();
     effect(() => {
@@ -87,20 +88,24 @@ export class MyStoresComponent implements OnInit {
     });
   }
 
-  ngOnInit() {}
-
-  menuItems = [
-    {
-      label: this.translator.instant('CONTEXT_MENU.MANAGE'),
-      icon: 'assets/icons/cogwheel_icon.svg',
-      action: () => this.manage(),
-    },
-    {
-      label: this.translator.instant('CONTEXT_MENU.DELETE'),
-      icon: 'assets/icons/red_trash_can_icon.svg',
-      action: () => this.delete(),
-    },
-  ];
+  ngOnInit() {
+    this.translator
+      .get(['CONTEXT_MENU.MANAGE', 'CONTEXT_MENU.DELETE'])
+      .subscribe((translations) => {
+        this.menuItems = [
+          {
+            label: translations['CONTEXT_MENU.MANAGE'],
+            icon: 'assets/icons/cogwheel_icon.svg',
+            action: () => this.manage(),
+          },
+          {
+            label: translations['CONTEXT_MENU.DELETE'],
+            icon: 'assets/icons/red_trash_can_icon.svg',
+            action: () => this.delete(),
+          },
+        ];
+      });
+  }
 
   manage() {
     console.log('Manage clicked for ');

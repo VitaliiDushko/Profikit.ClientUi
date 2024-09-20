@@ -30,11 +30,9 @@ export class SettingsComponent {
   });
   selectedLanguageObj = computed(() => {
     const selLanguage = this.selectedLanguage();
-    debugger;
     if (!selLanguage) {
       return { id: '', value: '' };
     }
-    debugger;
     return {
       id: selLanguage,
       value: this.getLanguageFullName(selLanguage),

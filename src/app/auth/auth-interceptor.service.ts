@@ -36,7 +36,6 @@ export class AuthInterceptorService implements HttpInterceptor {
   ): Observable<HttpEvent<any>> {
     console.log('intercepting');
     const urlWithoutParams = req.url.split('?')[0];
-    debugger;
     if (
       urlWithoutParams.includes('assets/i18n') ||
       this.urlsThatDontNeedProfileId.includes(urlWithoutParams)

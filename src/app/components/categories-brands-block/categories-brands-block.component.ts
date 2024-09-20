@@ -65,7 +65,7 @@ export class CategoriesBrandsBlockComponent implements OnInit {
   searchSigToObserve = toSignal(
     toObservable(this.searchSig).pipe(debounceTime(300), distinctUntilChanged())
   );
-
+  menuItems: any[] = [];
   openAddCatOrBrandModal(id: string | undefined = undefined) {
     this.modalService.open(
       ModalAddCategory,
@@ -111,24 +111,28 @@ export class CategoriesBrandsBlockComponent implements OnInit {
     });
   }
 
-  ngOnInit() {}
+  ngOnInit() {
+    this.translator
+      .get(['CONTEXT_MENU.MANAGE', 'CONTEXT_MENU.DELETE'])
+      .subscribe((translations) => {
+        this.menuItems = [
+          {
+            label: translations['CONTEXT_MENU.MANAGE'],
+            icon: 'assets/icons/cogwheel_icon.svg',
+            action: () => this.manage(),
+          },
+          {
+            label: translations['CONTEXT_MENU.DELETE'],
+            icon: 'assets/icons/red_trash_can_icon.svg',
+            action: () => this.delete(),
+          },
+        ];
+      });
+  }
 
   ngOnDestroy() {
     this.subscriptions.forEach((s) => s.unsubscribe());
   }
-
-  menuItems = [
-    {
-      label: this.translator.instant('CONTEXT_MENU.MANAGE'),
-      icon: 'assets/icons/cogwheel_icon.svg',
-      action: () => this.manage(),
-    },
-    {
-      label: this.translator.instant('CONTEXT_MENU.DELETE'),
-      icon: 'assets/icons/red_trash_can_icon.svg',
-      action: () => this.delete(),
-    },
-  ];
 
   manage() {
     console.log('Manage clicked for ' + this.menuOpenedForThisId);
