@@ -8,6 +8,8 @@ import { SpinnerComponent } from '../spinner/spinner.component';
 import { AppStateStore } from '../../store/app-state.store';
 import { ModalService } from '../modal/modal.service';
 import { TranslationService } from '../../services/translation.service';
+import { environment } from '../../../environments/environment';
+import { Title } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-root',
@@ -17,7 +19,8 @@ import { TranslationService } from '../../services/translation.service';
   styleUrl: './app.component.scss',
 })
 export class AppComponent {
-  title = 'profikit-clientui';
+  title = 'Profikit Portal';
+  version = environment.version; // Get the version from the environment
 
   isLoggedIn = false;
   userProfile: KeycloakProfile | null = null;
@@ -27,8 +30,16 @@ export class AppComponent {
   private readonly appStateStore = inject(AppStateStore);
   private readonly modalService = inject(ModalService);
   private readonly translationService = inject(TranslationService);
+  private readonly titleService = inject(Title);
   isLoadingWithSpinner = this.appStateStore.isLoadingWithSpinner;
 
+  constructor() {
+    this.setTitle();
+  }
+
+  setTitle() {
+    this.titleService.setTitle(`${this.title} ${this.version}`);
+  }
   public async ngOnInit() {
     this.isLoggedIn = await this.keycloak.isLoggedIn();
 

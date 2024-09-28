@@ -4,11 +4,11 @@ import { ProfikitUrls } from '../app/models/profikit-urls.model';
 
 export const environment: EnvironmentConfig = {
   production: true,
-  version: '1.0.45',
+  version: 'placeholder',
   auth: {
     config: {
       realm: 'main-realm',
-      url: 'https://auth.dev.profikit.com',
+      url: 'https://auth.profikit.com',
       clientId: 'profikit-clientui',
     },
     initOptions: {

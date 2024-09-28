@@ -41,12 +41,18 @@ jobs:
           echo "VERSION is: ${{ env.VERSION }}"
           echo "IMAGE_TAG is: ${{ env.IMAGE_TAG }}"
 
+      - name: Replace Version in Angular Environment
+        run: |
+          sed -i "s/version: '.*'/version: '${{ env.VERSION }}'/" src/environments/environment.ts
+
       - name: Build and Push
         uses: docker/build-push-action@v3
         with:
           context: .
           file: ./Dockerfile
           push: true
+          build-args: |
+            build_env=production
           tags: registry.dev.profikit.com/profikit-clientui:${{ env.IMAGE_TAG }}
 
       - name: Clean up
