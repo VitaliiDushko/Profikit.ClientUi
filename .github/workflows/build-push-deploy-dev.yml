@@ -1,4 +1,4 @@
-name: Build|Push|Deploy
+name: Build|Push|Deploy Dev
 
 on: workflow_dispatch
 
@@ -29,25 +29,44 @@ jobs:
           username: ${{ secrets.DOCKER_REGISTRY_USERNAME }}
           password: ${{ secrets.DOCKER_REGISTRY_PASSWORD }}
 
+      - name: Set Version Prefix for Dev
+        run: echo "VERSION_PREFIX=-dev" >> $GITHUB_ENV
+
+      - name: Read Version from version.txt
+        run: |
+          VERSION=$(cat version.txt)
+          echo "VERSION=$VERSION" >> $GITHUB_ENV
+          echo "IMAGE_TAG=${VERSION}${{ env.VERSION_PREFIX }}" >> $GITHUB_ENV
+
+      # Debugging step to verify IMAGE_TAG and VERSION
+      - name: Debug - Output IMAGE_TAG and VERSION
+        run: |
+          echo "VERSION is: ${{ env.VERSION }}"
+          echo "IMAGE_TAG is: ${{ env.IMAGE_TAG }}"
+
       - name: Build and Push
         uses: docker/build-push-action@v3
         with:
           context: .
           file: ./Dockerfile
           push: true
-          tags: registry.dev.profikit.com/profikit-clientui:1.0.54
+          tags: registry.dev.profikit.com/profikit-clientui:${{ env.IMAGE_TAG }}
+
+      - name: Clean up
+        if: always()
+        run: docker logout registry.dev.profikit.com
 
       - name: Set up Kubectl
         run: |
           echo "${{ secrets.KUBECONFIG_BASE64 }}" | base64 -d > ${{ github.workspace }}/kubeconfig.yaml
           echo "KUBECONFIG=${{ github.workspace }}/kubeconfig.yaml" >> $GITHUB_ENV
 
+      - name: Replace Version in Deployment Template
+        run: |
+          sed "s/{{VERSION}}/${{ env.VERSION }}/g" clientui-deployment-dev-template.yaml > clientui-deployment.yaml
+
       - name: Deploy to Kubernetes
         run: |
-          kubectl apply -f profikit-clientui.deployment.yaml --validate=false
-          kubectl apply -f profikit-clientui.service.yaml --validate=false
-          kubectl apply -f profikit-clientui.ingress.yaml --validate=false
-
-      - name: Clean up
-        if: always()
-        run: docker logout registry.dev.profikit.com
+          kubectl apply -f clientui-deployment.yaml --validate=false
+          kubectl apply -f clientui-service.yaml --validate=false
+          kubectl apply -f clientui-ingress-dev.yaml --validate=false

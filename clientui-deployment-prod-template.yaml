@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: profikit-clientui-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: profikit-clientui
+  template:
+    metadata:
+      labels:
+        app: profikit-clientui
+    spec:
+      containers:
+      - name: profikit-clientui
+        image: registry.dev.profikit.com/profikit-clientui:{{VERSION}}
+        ports:
+        - containerPort: 80
+      imagePullSecrets:
+      - name: profikit-registry-secret
