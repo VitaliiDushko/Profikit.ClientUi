@@ -28,6 +28,8 @@ export enum Languages {
   EN = 'en',
   PL = 'pl',
   BG = 'bg',
+  UA = 'ua',
+  RU = 'ru',
 }
 
 const initialState: AppState = {

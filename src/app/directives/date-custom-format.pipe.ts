@@ -50,8 +50,8 @@ export class DateCustomFormatPipe implements PipeTransform {
     if (minutes < 60) {
       return `${minutes} ${this.translate.instant(
         minutes === 1
-          ? 'DATE_CUSTOM_FORMAT_PIPE.SECOND_AGO'
-          : 'DATE_CUSTOM_FORMAT_PIPE.SECONDS_AGO'
+          ? 'DATE_CUSTOM_FORMAT_PIPE.MINUTE_AGO'
+          : 'DATE_CUSTOM_FORMAT_PIPE.MINUTES_AGO'
       )}`;
     } else if (hours < 24) {
       return `${hours} ${this.translate.instant(

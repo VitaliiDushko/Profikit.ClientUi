@@ -13,7 +13,7 @@
 
 .title h2 {
   margin: 0;
-  font-family: "Baloo2-SemiBold";
+  font-family: "Baloo2-SemiBold", "Roboto";
   // letter-spacing: 0.5px;
   font-size: 20px;
   color: #343434;
@@ -35,7 +35,7 @@
   align-items: center;
   align-self: end;
   margin-top: 25px;
-  font-family: "Baloo2-SemiBold";
+  font-family: "Baloo2-SemiBold", "Roboto";
   // letter-spacing: 0.5px;
   font-size: 19px;
 }
@@ -92,7 +92,7 @@
   border-radius: 10px;
   cursor: pointer;
   display: flex;
-  font-family: "Baloo2-SemiBold";
+  font-family: "Baloo2-SemiBold", "Roboto";
   font-size: 16px;
   align-items: center;
   justify-content: center;
@@ -106,7 +106,7 @@
   border-radius: 10px;
   cursor: pointer;
   display: flex;
-  font-family: "Baloo2-SemiBold";
+  font-family: "Baloo2-SemiBold", "Roboto";
   font-size: 16px;
   align-items: center;
   justify-content: center;
@@ -129,7 +129,7 @@
   outline-color: transparent;
   resize: none;
   color: #8b8b8b;
-  font-family: "Baloo2-SemiBold";
+  font-family: "Baloo2-SemiBold", "Roboto";
   // font-weight: 600;
   font-size: 16px;
   padding: 20px;
@@ -162,7 +162,7 @@
   display: flex;
   margin-left: 10px;
   margin-top: -35px;
-  font-family: "Baloo2-SemiBold";
+  font-family: "Baloo2-SemiBold", "Roboto";
 }
 
 .file-name {
@@ -206,7 +206,7 @@
 .auto-text-wrapper {
   width: 100%;
   margin-top: 15px;
-  font-family: "Baloo2";
+  font-family: "Baloo2", "Roboto";
   font-weight: 600;
   font-size: 16px;
 }
@@ -247,7 +247,7 @@
 }
 
 .auto-link-and-input {
-  font-family: "Baloo2";
+  font-family: "Baloo2", "Roboto";
   font-weight: 600;
   font-size: 14px;
   min-width: 500px;
@@ -268,7 +268,7 @@
   padding-right: 10px;
   margin-top: 5px;
   color: black;
-  font-family: Baloo2;
+  font-family: Baloo2, "Roboto";
   font-size: 16px;
   font-style: normal;
   font-weight: 400;
@@ -286,7 +286,7 @@
 
 .in-development-text {
   display: flex;
-  font-family: "BALOO2-SEMIBOLD";
+  font-family: "Baloo2-SemiBold", "Roboto";
   font-size: 20px;
   cursor: pointer;
 }

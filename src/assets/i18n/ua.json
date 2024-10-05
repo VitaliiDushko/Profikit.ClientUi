@@ -1,0 +1,227 @@
+{
+  "SIDEBAR": {
+    "MENU": {
+      "ANALYTICS": "Аналітика",
+      "PRODUCTS": "Продукти",
+      "MY_STORES": "Мої Магазини",
+      "COMPETITORS": "Конкуренти",
+      "CATEGORIES_BRANDS": "Категорії та Бренди",
+      "SUPPORT": "Підтримка",
+      "SETTINGS": "Налаштування",
+      "LOGOUT": "Вийти",
+      "MANAGE_PROFILES": "Керування Профілями"
+    }
+  },
+  "NEXT_CHECK_AT": "Наступна перевірка о",
+  "DATE_CUSTOM_FORMAT_PIPE": {
+    "SECONDS_AGO": "секунд тому",
+    "MINUTES_AGO": "хвилин тому",
+    "HOURS_AGO": "годин тому",
+    "DAYS_AGO": "днів тому",
+    "SECOND_AGO": "секунду тому",
+    "MINUTE_AGO": "хвилину тому",
+    "HOUR_AGO": "годину тому",
+    "DAY_AGO": "день тому"
+  },
+  "CONTEXT_MENU": {
+    "MANAGE": "Керувати",
+    "DELETE": "Видалити"
+  },
+  "PAGES": {
+    "PRODUCTS": {
+      "TITLE": "Продукти",
+      "COMPONENTS": {
+        "GOOD_CARD": {
+          "MIN_MAX": "Мін / Макс",
+          "YOUR_PRICE": "Ваша ціна",
+          "LAST_CHECK": "Остання перевірка",
+          "LAST_PRICE_CHANGE": "Остання зміна ціни"
+        },
+        "PAGINATOR": {
+          "TOTAL": "всього",
+          "PRODUCTS": "продукти",
+          "ITEMS": "предмети",
+          "ON_PAGE": "на сторінці"
+        },
+        "GOODS_BTN_BAR": {
+          "ADD_PRODUCT": "Додати продукт",
+          "SELECTED": "вибрано",
+          "SEARCH": "Пошук"
+        },
+        "MODAL_ADD_PRODUCT": {
+          "TITLE": "ДОДАВАННЯ ПРОДУКТІВ",
+          "TAB_MANUALLY": "ВРУЧНУ",
+          "TAB_AUTO": "АВТОМАТИЧНО",
+          "TYPE_IN_COMPETITOR": "Введіть посилання конкурентів рядок за рядком",
+          "ADD_PR_AND_PARSE": "Додати продукти та аналізувати",
+          "IF_YOU_HAVE": "Якщо у вас є веб-сайт і ви хочете автоматично зібрати з нього всі продукти, ця функція для вас.",
+          "YOU_CAN_SCAN": "Ви можете сканувати",
+          "ONE_WEB_SITE": "1 веб-сайт за 24 години",
+          "IF_YOU_NEED": "Якщо вам потрібно більше можливостей, будь ласка, зв'яжіться з нами за адресою",
+          "SUPPORT": "підтримка",
+          "ENTER_LINK": "Введіть посилання на ваш веб-сайт",
+          "SCRAPE_PRODUCTS": "Зібрати продукти та аналізувати"
+        },
+        "GOODS_GRID_LIST": {
+          "NAME": "Назва",
+          "CATEGORY": "Категорія",
+          "BRAND": "Бренд",
+          "POSITION": "Позиція",
+          "MIN_MAX": "Мін / Макс",
+          "YOUR_PRICE": "Ваша ціна",
+          "LAST_CHECK": "Остання перевірка",
+          "LAST_PRICE_CHANGE": "Остання зміна ціни",
+          "ACTIONS": "Дії"
+        },
+        "MODAL_DELETE_PRODUCTS": {
+          "TITLE": "Підтвердити видалення",
+          "DESCRIPTION": "Ви впевнені, що хочете видалити <value> вибраних продуктів?"
+        }
+      }
+    },
+    "COMPETITORS_PRODUCTS": {
+      "BACK_TO_PRODUCTS": "Назад до продуктів",
+      "ADD_COMPETITOR_LINK": "Додати посилання конкурента",
+      "PRODUCT_ID": "ID продукту",
+      "POSITION": "Позиція",
+      "COMPETITOR": "Конкурент",
+      "PRICE": "Ціна",
+      "DIFFERENCE": "Різниця",
+      "AVAILABLE": "Доступний",
+      "LAST_UPDATE": "Останнє оновлення",
+      "ACTIONS": "Дії",
+      "YOU": "Ви",
+      "AVERAGE": "Середнє",
+      "PRODUCT_CARD": {
+        "PRODUCT_DETAILS": "Деталі продукту",
+        "YOUR_POSITION": "Ваша позиція",
+        "YOUR_PRICE": "Останнє оновлення",
+        "ACTIONS": "Дії",
+        "PRODUCT_IS_NOT_AVAILABLE": "Ваш продукт недоступний",
+        "MIN_MAX": "Мін / Макс",
+        "AVERAGE": "Середнє",
+        "MIN": "Мін",
+        "MAX": "Макс"
+      }
+    },
+    "ANALYTICS": {
+      "TITLE": "Аналітика"
+    },
+    "MY_STORES": {
+      "TITLE": "Мої Магазини",
+      "ADD_STORE_BTN": "Додати Магазин",
+      "REMOVAL_MESSAGE": "Ви впевнені, що хочете видалити цей магазин і всі пов'язані продукти?",
+      "TABLE_HEADERS": {
+        "STORE": "Магазин",
+        "NUMBER_OF_PRODUCTS": "Кількість продуктів",
+        "SYNCHRONIZATION": "Синхронізація",
+        "LAST_CHECK": "Остання перевірка",
+        "ACTIONS": "Дії"
+      },
+      "MODAL_ADD_STORE": {
+        "TITLE": "ДОДАВАННЯ МОГО МАГАЗИНУ",
+        "DESCRIPTION": "Введіть посилання на ваш магазин",
+        "ADD_STORE": "Додати магазин"
+      },
+      "MODAL_MANAGING_STORE": {
+        "MANAGING": "УПРАВЛІННЯ",
+        "COMPETITOR": "КОНКУРЕНТ",
+        "STORE": "МАГАЗИН",
+        "SYNCHRONIZATION": "Синхронізація",
+        "SYNCHRONIZATION_FREQ": "Частота синхронізації, кожні:",
+        "UPDATE": "Оновити"
+      }
+    },
+    "COMPETITORS": {
+      "TITLE": "Конкуренти",
+      "ADD_COMPETITOR_BTN": "Додати Конкурента",
+      "REMOVAL_MESSAGE": "Ви впевнені, що хочете видалити цього конкурента і всі пов'язані продукти?",
+      "TABLE_HEADERS": {
+        "COMPETITOR": "Конкурент",
+        "NUMBER_OF_PRODUCTS": "Кількість продуктів",
+        "SYNCHRONIZATION": "Синхронізація",
+        "LAST_CHECK": "Остання перевірка",
+        "ACTIONS": "Дії"
+      },
+      "MODAL_ADD_COMPETITOR": {
+        "TITLE": "ДОДАВАННЯ КОНКУРЕНТА",
+        "MANUALLY": "ВРУЧНУ",
+        "AUTOMATICALLY": "АВТОМАТИЧНО",
+        "IF_YOU_DONT_KNOW": "Якщо ви не знаєте, хто ваші конкуренти, перейдіть на вкладку «АВТОМАТИЧНО», і система вибере ваших конкурентів за вашими продуктами.",
+        "ENTER_LINK": "Введіть посилання на веб-сайт конкурента",
+        "ADD_COMPETITOR": "Додати конкурента",
+        "THE_FEATURE": "Функція в розробці, дуже скоро вона буде доступна!",
+        "ERROR_MSG": "* Виникла помилка під час додавання магазину. Будь ласка, спробуйте ще раз."
+      }
+    },
+    "CATEGORIES_BRANDS": {
+      "TITLE": "Категорії та Бренди",
+      "CATEGORIES": "Категорії",
+      "BRANDS": "Бренди",
+      "SEARCH": "Пошук",
+      "ADD_CATEGORY": "Додати категорію",
+      "ADD_BRAND": "Додати бренд",
+      "MODAL_ADD_CAT_BRAND": {
+        "NAME_OF_CATEGORY": "Назва категорії",
+        "NAME_OF_BRAND": "Назва бренду",
+        "COLOR_OF_CATEGORY": "Колір категорії",
+        "COLOR_OF_BRAND": "Колір бренду",
+        "ADDING": {
+          "CATEGORY": "ДОДАВАННЯ КАТЕГОРІЇ",
+          "BRAND": "ДОДАВАННЯ БРЕНДУ",
+          "CATEGORY_SM": "Додати категорію",
+          "BRAND_SM": "Додати бренд",
+          "CATEGORY_SM_AND_ASS": "Додати категорію та призначити продукти",
+          "BRAND_SM_AND_ASS": "Додати бренд та призначити продукти"
+        },
+        "EDITING": {
+          "CATEGORY": "РЕДАГУВАННЯ КАТЕГОРІЇ",
+          "BRAND": "РЕДАГУВАННЯ БРЕНДУ",
+          "CATEGORY_SM": "Оновити категорію",
+          "BRAND_SM": "Оновити бренд",
+          "CATEGORY_SM_AND_ASS": "Оновити категорію та призначити продукти",
+          "BRAND_SM_AND_ASS": "Оновити бренд та призначити продукти"
+        }
+      },
+      "MODAL_ASSIGN_PRODUCTS": {
+        "CAT_TITLE": "ПРИЗНАЧЕННЯ ПРОДУКТІВ ДО КАТЕГОРІЇ",
+        "BRAND_TITLE": "ПРИЗНАЧЕННЯ ПРОДУКТІВ ДО БРЕНДУ",
+        "SAVE_CHANGES": "Зберегти зміни"
+      }
+    },
+    "SUPPORT": {
+      "TITLE": "Підтримка"
+    },
+    "SETTINGS": {
+      "TITLE": "Налаштування",
+      "SELECT_LANGUAGE": "Виберіть мову:"
+    }
+  },
+  "COMMON_MODALS": {
+    "CONFIRM": {
+      "CONFIRM_REMOVAL": "Підтвердити видалення",
+      "CANCEL": "Скасувати",
+      "DELETE": "Видалити"
+    }
+  },
+  "MODAL_MANAGE_PROFILES": {
+    "TITLE": "КЕРУВАННЯ ПРОФІЛЯМИ",
+    "OK": "Ok",
+    "CREATE_NEW_PROFILE": "Створити новий профіль",
+    "MODAL_ADD_EDIT_PROFILE": {
+      "TITLE_EDIT": "РЕДАГУВАННЯ ПРОФІЛЮ",
+      "TITLE_ADD": "ДОДАВАННЯ ПРОФІЛЮ",
+      "NAME_OF_PROFILE": "Назва профілю:",
+      "SELECT_HOURS": "Виберіть години, коли сканування почнеться кожного дня:",
+      "SELECTED_SCANS": "Вибрані сканування на день",
+      "MAXIMUM_IS": "Максимум",
+      "YOU_CAN": "Ви можете",
+      "UPGRADE": "оновити",
+      "YOUR_TARIFF": "ваш тариф.",
+      "BTN_ADD": "Додати",
+      "BTN_SAVE": "Зберегти",
+      "BTN_CANCEL": "Скасувати"
+    }
+  },
+  "SEARCH": "Пошук"
+}

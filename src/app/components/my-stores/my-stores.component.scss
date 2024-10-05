@@ -27,7 +27,7 @@
   padding-left: 40px;
   padding-right: 10px;
   color: black;
-  font-family: Baloo2;
+  font-family: Baloo2, "Roboto";
   font-size: 16px;
   font-style: normal;
   font-weight: 400;
@@ -45,7 +45,7 @@ input.search-box:focus {
 
 .search-box::placeholder {
   color: #7f736e;
-  font-family: Baloo2;
+  font-family: Baloo2, "Roboto";
   font-size: 16px;
   font-style: normal;
   font-weight: 400;
@@ -73,7 +73,7 @@ input.search-box:focus {
 
 .manage-button-text {
   color: #f09204;
-  font-family: "Baloo2";
+  font-family: "Baloo2", "Roboto";
   font-size: 16px;
   font-style: normal;
   font-weight: 600;
@@ -88,7 +88,7 @@ input.search-box:focus {
   overflow-y: auto;
   overflow-x: auto;
   background-color: #fff;
-  font-family: "Baloo2-SemiBold";
+  font-family: "Baloo2-SemiBold", "Roboto";
   font-size: 14px;
   margin-top: 10px;
 }

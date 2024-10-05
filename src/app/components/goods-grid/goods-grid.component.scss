@@ -50,7 +50,7 @@
   left: -21px;
   position: relative;
   top: -5px;
-  font-family: "Baloo2";
+  font-family: "Baloo2", "Roboto";
   font-size: 14px;
   font-weight: 500;
   color: white;
@@ -67,7 +67,7 @@
   display: flex;
   justify-content: center;
   color: #7a7a7a;
-  font-family: "Baloo2";
+  font-family: "Baloo2", "Roboto";
   font-size: 14px;
   font-style: normal;
   font-weight: 600;
@@ -153,15 +153,16 @@
   justify-content: end;
 }
 
-.empty_box{
+.empty_box {
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   margin-top: 15%;
-  filter: brightness(0) saturate(100%) invert(76%) sepia(0%) saturate(1193%) hue-rotate(217deg) brightness(92%) contrast(78%);
+  filter: brightness(0) saturate(100%) invert(76%) sepia(0%) saturate(1193%)
+    hue-rotate(217deg) brightness(92%) contrast(78%);
 
-  img{
+  img {
     width: 50%;
     height: 50%;
   }

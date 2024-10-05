@@ -3,14 +3,16 @@
      [class.menu-collapsed]="isMenuCollapsed()">
   <div class="control_buttons">
     <a role="button"
-       class="back-to-products"
+       [className]="'back-to-products ' + selectedLanguage()"
        (click)="backToProducts()">
-      <div class="back-to-products-text">{{ 'PAGES.COMPETITORS_PRODUCTS.BACK_TO_PRODUCTS' | translate }}</div>
+      <div [className]="'back-to-products-text ' + selectedLanguage()">{{ 'PAGES.COMPETITORS_PRODUCTS.BACK_TO_PRODUCTS'
+        | translate }}</div>
     </a>
     <a role="button"
-       class="add-comp-link-button"
+       [className]="'add-comp-link-button ' + selectedLanguage()"
        (click)="openAddCompLinksModal()">
-      <div class="add-comp-link-button-text">{{ 'PAGES.COMPETITORS_PRODUCTS.ADD_COMPETITOR_LINK' | translate }}</div>
+      <div [className]="'add-comp-link-button-text ' + selectedLanguage()">{{
+        'PAGES.COMPETITORS_PRODUCTS.ADD_COMPETITOR_LINK' | translate }}</div>
     </a>
   </div>
   <div class="product_id_block">
@@ -67,10 +69,12 @@
            target="_blank">{{ item.competitorName }}</a></div>
       <div class="row-item row-item-vertical">
         <div class="competitor-previous-price">
-          {{ item.previousPrice | currency:'USD':'symbol':'1.2-2':'en-US' }}
+          {{ item.previousPrice }}
+          <!-- {{ item.previousPrice | currency: currencyCode():'symbol':'1.2-2':locale() }} -->
         </div>
         <div class="competitor-current-price">
-          {{ item.currentPrice | currency:'USD':'symbol':'1.2-2':'en-US' }}
+          {{ item.currentPrice }}
+          <!-- {{ item.currentPrice | currency: currencyCode():'symbol':'1.2-2':locale() }} -->
         </div>
         <div class="last-changes">
           {{ item.lastPriceChanged | dateDifference }}
@@ -114,8 +118,9 @@
       <!-- <div class="row-item"></div>{{ item.lastCheck | dateCustomFormat }} / {{ item.lastPriceChanged | dateCustomFormat }}</div> -->
       <div class="row-item row-item-right">
         <!-- Placeholder for actions (e.g., buttons, menus) -->
-        <div class="button-actions"><span class="action-dot">.</span><span class="action-dot">.</span><span
-                class="action-dot">.</span></div>
+        <div class="button-actions"
+             (click)="openContextMenu($event, item.id)"><span class="action-dot">.</span><span
+                class="action-dot">.</span><span class="action-dot">.</span></div>
         <!-- <button (click)="performAction(item)">...</button> -->
       </div>
     </div>
@@ -124,3 +129,6 @@
                   class="good-tall-card"></good-card-tall>
   <!-- to hide card <good-card-tall [@dumbParent] *ngIf="isCardVisible" [goodId]="id" class="good-tall-card"></good-card-tall> -->
 </div>
+<context-menu #contextMenu
+              [menuItems]="menuItems"
+              (onClose)="onCloseContextMenu()"></context-menu>

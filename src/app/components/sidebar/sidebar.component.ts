@@ -55,6 +55,7 @@ export class SidebarComponent implements OnInit {
   private isToggleInProgress = false;
   private profikitProfiles = this.userStore.profiles;
   @ViewChild(DropdownComponent) dropdownComponent!: DropdownComponent;
+  selectedLanguage = this.store.selectedLanguage;
   profilesToSelect = computed(() => {
     const profiles = this.profikitProfiles();
     if (profiles === undefined) {

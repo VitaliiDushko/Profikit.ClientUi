@@ -1,7 +1,7 @@
 /* custom-dropdown.component.css */
 .dropdown-container {
   position: relative;
-  font-family: "Baloo2-SemiBold";
+  font-family: "Baloo2-SemiBold", "Roboto";
   display: flex;
   width: 210px;
   font-size: 16px;
@@ -22,7 +22,7 @@
   cursor: pointer;
   border-radius: 10px;
   height: 42px;
-  width: 100%;  
+  width: 100%;
 }
 
 .selected-option.hidden {
@@ -63,7 +63,7 @@
   height: 130px;
   background-color: #f1f1f1;
   overflow-y: auto;
-  border-radius:0px  0px 10px 10px;
+  border-radius: 0px 0px 10px 10px;
   z-index: 1001;
 }
 

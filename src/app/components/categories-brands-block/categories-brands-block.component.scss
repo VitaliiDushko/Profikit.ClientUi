@@ -1,17 +1,17 @@
-.panel{
+.panel {
   display: flex;
   justify-content: space-between;
 }
 
-.search{
+.search {
   width: 232px;
 }
 
 .search-box-icon {
-   position: relative;
-   z-index: 101;
-   left: 10px;
-   top: 35px;
+  position: relative;
+  z-index: 101;
+  left: 10px;
+  top: 35px;
 }
 
 .search-box {
@@ -23,7 +23,7 @@
   padding-left: 40px;
   padding-right: 10px;
   color: black;
-  font-family: Baloo2;
+  font-family: Baloo2, "Roboto";
   font-size: 16px;
   font-style: normal;
   font-weight: 400;
@@ -41,23 +41,23 @@ input.search-box:focus {
 
 .search-box::placeholder {
   color: #7f736e;
-  font-family: Baloo2;
+  font-family: Baloo2, "Roboto";
   font-size: 16px;
   font-style: normal;
   font-weight: 400;
   line-height: normal;
 }
-.add_button{
-margin-top: 25px;
+.add_button {
+  margin-top: 25px;
 }
 .add-item-button {
   width: 161px;
   height: 40px;
   border-radius: 10px;
-  background: #FFF1DC;
+  background: #fff1dc;
   display: flex;
   justify-content: start;
-  align-items: center; 
+  align-items: center;
   cursor: pointer;
   transition: filter 0.2s ease;
 }
@@ -67,8 +67,8 @@ margin-top: 25px;
 }
 
 .add-item-button-text {
-  color: #F09204;
-  font-family: "Baloo2";
+  color: #f09204;
+  font-family: "Baloo2", "Roboto";
   font-size: 16px;
   font-style: normal;
   font-weight: 600;
@@ -76,7 +76,7 @@ margin-top: 25px;
   margin: auto;
 }
 
-.items{
+.items {
   padding-top: 30px;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));

@@ -34,6 +34,7 @@ export class GoodsBtnBarComponent {
   totalPages = this.appStateStore.productsTotalPages;
   isSelectMode = this.appStateStore.isProductsSelectMode;
   totalSelected = this.productsStore.selectedCounter;
+  selectedLanguage = this.appStateStore.selectedLanguage;
   searchSig = signal<string>('');
   searchSigToObserve = toObservable(this.searchSig).pipe(
     debounceTime(300),

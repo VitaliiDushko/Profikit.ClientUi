@@ -37,7 +37,6 @@
   justify-content: start;
   min-width: 387px;
   margin-left: 20px;
-
 }
 
 .buttons-and-search.row-view {
@@ -56,11 +55,10 @@
   transition: filter 0.2s ease;
 
   .funnel-dot {
-    filter: brightness(0) saturate(100%) invert(48%) sepia(88%) saturate(5234%) hue-rotate(3deg) brightness(98%) contrast(98%);
+    filter: brightness(0) saturate(100%) invert(48%) sepia(88%) saturate(5234%)
+      hue-rotate(3deg) brightness(98%) contrast(98%);
   }
 }
-
-
 
 .view-switcher .square-pnl-btn img {
   height: 25px;
@@ -70,7 +68,8 @@
   background: #d8dbff;
 
   img {
-    filter: brightness(0) saturate(100%) invert(16%) sepia(31%) saturate(0%) hue-rotate(149deg) brightness(101%) contrast(90%);
+    filter: brightness(0) saturate(100%) invert(16%) sepia(31%) saturate(0%)
+      hue-rotate(149deg) brightness(101%) contrast(90%);
   }
 }
 
@@ -111,7 +110,7 @@
   padding-right: 10px;
 
   color: black;
-  font-family: Baloo2;
+  font-family: Baloo2, "Roboto";
   font-size: 16px;
   font-style: normal;
   font-weight: 400;
@@ -132,7 +131,7 @@ input.search-box:focus {
 
 .search-box::placeholder {
   color: #7f736e;
-  font-family: Baloo2;
+  font-family: Baloo2, "Roboto";
   font-size: 16px;
   font-style: normal;
   font-weight: 400;
@@ -221,12 +220,18 @@ input.search-box:focus {
 
 .add-product-button-text {
   color: #f04e04;
-  font-family: "Baloo2";
+  font-family: "Baloo2", "Roboto";
   font-size: 16px;
   font-style: normal;
   font-weight: 600;
   line-height: normal;
   margin: auto;
+}
+
+.add-product-button-text.bg,
+.add-product-button-text.ru,
+.add-product-button-text.bg {
+  font-weight: 500;
 }
 
 .left-select-btns {
@@ -246,7 +251,7 @@ input.search-box:focus {
 
 .paginator {
   margin-left: 20px;
-  font-family: "Baloo2-SemiBold";
+  font-family: "Baloo2-SemiBold", "Roboto";
   font-size: 16px;
   color: #343434;
   min-width: 480px;
@@ -282,7 +287,7 @@ input.search-box:focus {
   display: flex;
   justify-content: center;
   align-items: center;
-  font-family: "Baloo2-SemiBold";
+  font-family: "Baloo2-SemiBold", "Roboto";
   font-size: 16px;
   color: #343434;
   margin-right: 20px;

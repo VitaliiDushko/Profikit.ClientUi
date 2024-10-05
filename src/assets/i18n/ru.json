@@ -1,0 +1,227 @@
+{
+  "SIDEBAR": {
+    "MENU": {
+      "ANALYTICS": "Аналитика",
+      "PRODUCTS": "Продукты",
+      "MY_STORES": "Мои Магазины",
+      "COMPETITORS": "Конкуренты",
+      "CATEGORIES_BRANDS": "Категории и Бренды",
+      "SUPPORT": "Поддержка",
+      "SETTINGS": "Настройки",
+      "LOGOUT": "Выйти",
+      "MANAGE_PROFILES": "Управление Профилями"
+    }
+  },
+  "NEXT_CHECK_AT": "Следующая проверка в",
+  "DATE_CUSTOM_FORMAT_PIPE": {
+    "SECONDS_AGO": "секунд назад",
+    "MINUTES_AGO": "минут назад",
+    "HOURS_AGO": "часов назад",
+    "DAYS_AGO": "дней назад",
+    "SECOND_AGO": "секунду назад",
+    "MINUTE_AGO": "минуту назад",
+    "HOUR_AGO": "час назад",
+    "DAY_AGO": "день назад"
+  },
+  "CONTEXT_MENU": {
+    "MANAGE": "Управлять",
+    "DELETE": "Удалить"
+  },
+  "PAGES": {
+    "PRODUCTS": {
+      "TITLE": "Продукты",
+      "COMPONENTS": {
+        "GOOD_CARD": {
+          "MIN_MAX": "Мин / Макс",
+          "YOUR_PRICE": "Ваша цена",
+          "LAST_CHECK": "Последняя проверка",
+          "LAST_PRICE_CHANGE": "Последнее изменение цены"
+        },
+        "PAGINATOR": {
+          "TOTAL": "всего",
+          "PRODUCTS": "продукты",
+          "ITEMS": "предметы",
+          "ON_PAGE": "на странице"
+        },
+        "GOODS_BTN_BAR": {
+          "ADD_PRODUCT": "Добавить продукт",
+          "SELECTED": "выбрано",
+          "SEARCH": "Поиск"
+        },
+        "MODAL_ADD_PRODUCT": {
+          "TITLE": "ДОБАВЛЕНИЕ ПРОДУКТОВ",
+          "TAB_MANUALLY": "ВРУЧНУЮ",
+          "TAB_AUTO": "АВТОМАТИЧЕСКИ",
+          "TYPE_IN_COMPETITOR": "Введите ссылки конкурентов по одной на строку",
+          "ADD_PR_AND_PARSE": "Добавить продукты и анализировать",
+          "IF_YOU_HAVE": "Если у вас есть веб-сайт и вы хотите автоматически собрать с него все продукты, эта функция для вас.",
+          "YOU_CAN_SCAN": "Вы можете сканировать",
+          "ONE_WEB_SITE": "1 веб-сайт за 24 часа",
+          "IF_YOU_NEED": "Если вам нужно больше возможностей, пожалуйста, свяжитесь с нами по адресу",
+          "SUPPORT": "поддержка",
+          "ENTER_LINK": "Введите ссылку на ваш веб-сайт",
+          "SCRAPE_PRODUCTS": "Собрать продукты и анализировать"
+        },
+        "GOODS_GRID_LIST": {
+          "NAME": "Название",
+          "CATEGORY": "Категория",
+          "BRAND": "Бренд",
+          "POSITION": "Позиция",
+          "MIN_MAX": "Мин / Макс",
+          "YOUR_PRICE": "Ваша цена",
+          "LAST_CHECK": "Последняя проверка",
+          "LAST_PRICE_CHANGE": "Последнее изменение цены",
+          "ACTIONS": "Действия"
+        },
+        "MODAL_DELETE_PRODUCTS": {
+          "TITLE": "Подтвердите удаление",
+          "DESCRIPTION": "Вы уверены, что хотите удалить <value> выбранных продуктов?"
+        }
+      }
+    },
+    "COMPETITORS_PRODUCTS": {
+      "BACK_TO_PRODUCTS": "Назад к продуктам",
+      "ADD_COMPETITOR_LINK": "Добавить ссылку конкурента",
+      "PRODUCT_ID": "ID продукта",
+      "POSITION": "Позиция",
+      "COMPETITOR": "Конкурент",
+      "PRICE": "Цена",
+      "DIFFERENCE": "Разница",
+      "AVAILABLE": "Доступен",
+      "LAST_UPDATE": "Последнее обновление",
+      "ACTIONS": "Действия",
+      "YOU": "Вы",
+      "AVERAGE": "Среднее",
+      "PRODUCT_CARD": {
+        "PRODUCT_DETAILS": "Детали продукта",
+        "YOUR_POSITION": "Ваша позиция",
+        "YOUR_PRICE": "Последнее обновление",
+        "ACTIONS": "Действия",
+        "PRODUCT_IS_NOT_AVAILABLE": "Ваш продукт недоступен",
+        "MIN_MAX": "Мин / Макс",
+        "AVERAGE": "Среднее",
+        "MIN": "Мин",
+        "MAX": "Макс"
+      }
+    },
+    "ANALYTICS": {
+      "TITLE": "Аналитика"
+    },
+    "MY_STORES": {
+      "TITLE": "Мои Магазины",
+      "ADD_STORE_BTN": "Добавить Магазин",
+      "REMOVAL_MESSAGE": "Вы уверены, что хотите удалить этот магазин и все связанные продукты?",
+      "TABLE_HEADERS": {
+        "STORE": "Магазин",
+        "NUMBER_OF_PRODUCTS": "Количество продуктов",
+        "SYNCHRONIZATION": "Синхронизация",
+        "LAST_CHECK": "Последняя проверка",
+        "ACTIONS": "Действия"
+      },
+      "MODAL_ADD_STORE": {
+        "TITLE": "ДОБАВЛЕНИЕ МОЕГО МАГАЗИНА",
+        "DESCRIPTION": "Введите ссылку на ваш магазин",
+        "ADD_STORE": "Добавить магазин"
+      },
+      "MODAL_MANAGING_STORE": {
+        "MANAGING": "УПРАВЛЕНИЕ",
+        "COMPETITOR": "КОНКУРЕНТ",
+        "STORE": "МАГАЗИН",
+        "SYNCHRONIZATION": "Синхронизация",
+        "SYNCHRONIZATION_FREQ": "Частота синхронизации, каждые:",
+        "UPDATE": "Обновить"
+      }
+    },
+    "COMPETITORS": {
+      "TITLE": "Конкуренты",
+      "ADD_COMPETITOR_BTN": "Добавить конкурента",
+      "REMOVAL_MESSAGE": "Вы уверены, что хотите удалить этого конкурента и все связанные продукты?",
+      "TABLE_HEADERS": {
+        "COMPETITOR": "Конкурент",
+        "NUMBER_OF_PRODUCTS": "Количество продуктов",
+        "SYNCHRONIZATION": "Синхронизация",
+        "LAST_CHECK": "Последняя проверка",
+        "ACTIONS": "Действия"
+      },
+      "MODAL_ADD_COMPETITOR": {
+        "TITLE": "ДОБАВЛЕНИЕ КОНКУРЕНТА",
+        "MANUALLY": "ВРУЧНУЮ",
+        "AUTOMATICALLY": "АВТОМАТИЧЕСКИ",
+        "IF_YOU_DONT_KNOW": "Если вы не знаете, кто ваши конкуренты, перейдите на вкладку «АВТОМАТИЧЕСКИ», и система выберет ваших конкурентов по вашим продуктам.",
+        "ENTER_LINK": "Введите ссылку на сайт конкурента",
+        "ADD_COMPETITOR": "Добавить конкурента",
+        "THE_FEATURE": "Функция в разработке, скоро она будет доступна!",
+        "ERROR_MSG": "* Произошла ошибка при добавлении магазина. Пожалуйста, попробуйте еще раз."
+      }
+    },
+    "CATEGORIES_BRANDS": {
+      "TITLE": "Категории и Бренды",
+      "CATEGORIES": "Категории",
+      "BRANDS": "Бренды",
+      "SEARCH": "Поиск",
+      "ADD_CATEGORY": "Добавить категорию",
+      "ADD_BRAND": "Добавить бренд",
+      "MODAL_ADD_CAT_BRAND": {
+        "NAME_OF_CATEGORY": "Название категории",
+        "NAME_OF_BRAND": "Название бренда",
+        "COLOR_OF_CATEGORY": "Цвет категории",
+        "COLOR_OF_BRAND": "Цвет бренда",
+        "ADDING": {
+          "CATEGORY": "ДОБАВЛЕНИЕ КАТЕГОРИИ",
+          "BRAND": "ДОБАВЛЕНИЕ БРЕНДА",
+          "CATEGORY_SM": "Добавить категорию",
+          "BRAND_SM": "Добавить бренд",
+          "CATEGORY_SM_AND_ASS": "Добавить категорию и назначить продукты",
+          "BRAND_SM_AND_ASS": "Добавить бренд и назначить продукты"
+        },
+        "EDITING": {
+          "CATEGORY": "РЕДАКТИРОВАНИЕ КАТЕГОРИИ",
+          "BRAND": "РЕДАКТИРОВАНИЕ БРЕНДА",
+          "CATEGORY_SM": "Обновить категорию",
+          "BRAND_SM": "Обновить бренд",
+          "CATEGORY_SM_AND_ASS": "Обновить категорию и назначить продукты",
+          "BRAND_SM_AND_ASS": "Обновить бренд и назначить продукты"
+        }
+      },
+      "MODAL_ASSIGN_PRODUCTS": {
+        "CAT_TITLE": "НАЗНАЧЕНИЕ ПРОДУКТОВ К КАТЕГОРИИ",
+        "BRAND_TITLE": "НАЗНАЧЕНИЕ ПРОДУКТОВ К БРЕНДУ",
+        "SAVE_CHANGES": "Сохранить изменения"
+      }
+    },
+    "SUPPORT": {
+      "TITLE": "Поддержка"
+    },
+    "SETTINGS": {
+      "TITLE": "Настройки",
+      "SELECT_LANGUAGE": "Выберите язык:"
+    }
+  },
+  "COMMON_MODALS": {
+    "CONFIRM": {
+      "CONFIRM_REMOVAL": "Подтвердите удаление",
+      "CANCEL": "Отмена",
+      "DELETE": "Удалить"
+    }
+  },
+  "MODAL_MANAGE_PROFILES": {
+    "TITLE": "УПРАВЛЕНИЕ ПРОФИЛЯМИ",
+    "OK": "Ок",
+    "CREATE_NEW_PROFILE": "Создать новый профиль",
+    "MODAL_ADD_EDIT_PROFILE": {
+      "TITLE_EDIT": "РЕДАКТИРОВАНИЕ ПРОФИЛЯ",
+      "TITLE_ADD": "ДОБАВЛЕНИЕ ПРОФИЛЯ",
+      "NAME_OF_PROFILE": "Название профиля:",
+      "SELECT_HOURS": "Выберите часы, когда сканирование начнется каждый день:",
+      "SELECTED_SCANS": "Выбранные сканирования в день",
+      "MAXIMUM_IS": "Максимум",
+      "YOU_CAN": "Вы можете",
+      "UPGRADE": "обновить",
+      "YOUR_TARIFF": "ваш тариф.",
+      "BTN_ADD": "Добавить",
+      "BTN_SAVE": "Сохранить",
+      "BTN_CANCEL": "Отменить"
+    }
+  },
+  "SEARCH": "Поиск"
+}

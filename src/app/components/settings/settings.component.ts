@@ -56,6 +56,10 @@ export class SettingsComponent {
         return 'Polski';
       case Languages.BG:
         return 'Български';
+      case Languages.UA:
+        return 'Українська';
+      case Languages.RU:
+        return 'Русский';
       default:
         return '';
     }

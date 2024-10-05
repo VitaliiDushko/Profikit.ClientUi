@@ -15,19 +15,19 @@
 
 .title h2 {
   margin: 0;
-  font-family: "Baloo2-SemiBold";
+  font-family: "Baloo2-SemiBold", "Roboto";
   // letter-spacing: 0.5px;
   font-size: 20px;
   color: #343434;
 }
 
 .label {
-  font-family: "Baloo2-SemiBold";
+  font-family: "Baloo2-SemiBold", "Roboto";
   font-size: 16px;
 }
 
 .content {
-  font-family: "Baloo2-Medium";
+  font-family: "Baloo2-Medium", "Roboto";
   font-size: 15px;
   display: flex;
   flex-direction: column;
@@ -42,7 +42,7 @@
   height: 42px;
   width: 452px;
   border-radius: 10px;
-  font-family: "Baloo2-SemiBold";
+  font-family: "Baloo2-SemiBold", "Roboto";
   font-size: 17px;
   font-style: normal;
   transition: filter 0.2s ease;
@@ -98,7 +98,7 @@ input.category-name:focus {
   border-radius: 10px;
   cursor: pointer;
   display: flex;
-  font-family: "Baloo2-SemiBold";
+  font-family: "Baloo2-SemiBold", "Roboto";
   font-size: 16px;
   align-items: center;
   justify-content: center;
@@ -150,7 +150,7 @@ input.category-name:focus {
   padding-left: 40px;
   padding-right: 10px;
   color: black;
-  font-family: Baloo2;
+  font-family: Baloo2, "Roboto";
   font-size: 16px;
   font-style: normal;
   font-weight: 400;
@@ -168,7 +168,7 @@ input.search-box:focus {
 
 .search-box::placeholder {
   color: #7f736e;
-  font-family: Baloo2;
+  font-family: Baloo2, "Roboto";
   font-size: 16px;
   font-style: normal;
   font-weight: 400;

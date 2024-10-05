@@ -64,7 +64,8 @@
     <a role="button"
        class="add-product-button"
        (click)="openAddProductModal()">
-      <div class="add-product-button-text">{{ 'PAGES.PRODUCTS.COMPONENTS.GOODS_BTN_BAR.ADD_PRODUCT' | translate }}</div>
+      <div [className]="'add-product-button-text ' + selectedLanguage()">{{
+        'PAGES.PRODUCTS.COMPONENTS.GOODS_BTN_BAR.ADD_PRODUCT' | translate }}</div>
     </a>
   </div>
 </div>

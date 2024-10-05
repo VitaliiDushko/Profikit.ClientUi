@@ -14,14 +14,14 @@
 
 .title h2 {
   margin: 0;
-  font-family: "Baloo2-SemiBold";
+  font-family: "Baloo2-SemiBold", "Roboto";
   // letter-spacing: 0.5px;
   font-size: 20px;
   color: #343434;
 }
 
 .message {
-  font-family: "Baloo2-SemiBold";
+  font-family: "Baloo2-SemiBold", "Roboto";
   font-size: 18px;
 }
 
@@ -39,7 +39,7 @@
   border-radius: 10px;
   cursor: pointer;
   display: flex;
-  font-family: "Baloo2-SemiBold";
+  font-family: "Baloo2-SemiBold", "Roboto";
   font-size: 16px;
   align-items: center;
   justify-content: center;

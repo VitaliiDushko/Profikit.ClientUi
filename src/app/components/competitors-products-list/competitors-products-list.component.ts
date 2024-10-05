@@ -2,7 +2,9 @@ import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
+  ViewChild,
   WritableSignal,
+  computed,
   effect,
   inject,
   signal,
@@ -28,7 +30,12 @@ import {
   trigger,
 } from '@angular/animations';
 import { UserStore } from '../../store/user.store';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import {
+  getCurrencyByLanguage,
+  getLocaleByLanguage,
+} from '../../services/helper.functions';
+import { ContextMenuComponent } from '../common/context-menu/context-menu.component';
 
 @Component({
   selector: 'app-competitors-products-list',
@@ -39,6 +46,7 @@ import { TranslateModule } from '@ngx-translate/core';
     DateDifferencePipe,
     GoodCardTallComponent,
     SlideSwitcherComponent,
+    ContextMenuComponent,
     TranslateModule,
   ],
   templateUrl: './competitors-products-list.component.html',
@@ -64,14 +72,22 @@ export class CompetitorsProductsListComponent {
   private readonly userStore = inject(UserStore);
   private readonly modalService = inject(ModalService);
   private readonly router = inject(Router);
+  private readonly translator = inject(TranslateService);
+  selectedLanguage = this.appStateStore.selectedLanguage;
 
+  currencyCode = computed(() => getCurrencyByLanguage(this.selectedLanguage()));
+  locale = computed(() => getLocaleByLanguage(this.selectedLanguage()));
   isMenuCollapsed = this.appStateStore.isMenuCollapsed;
   errorIsHappened = this.store.errorIsHappened;
   copyInProgress = false;
 
+  @ViewChild('contextMenu', { static: true })
+  contextMenu!: ContextMenuComponent;
+  menuOpenedForThisId = '';
   id: WritableSignal<string | null> = signal(null);
   showHideLabel: string = 'show card';
   products = this.store.entities;
+  menuItems: any[] = [];
 
   constructor(private cdr: ChangeDetectorRef) {
     effect(() => {
@@ -99,6 +115,28 @@ export class CompetitorsProductsListComponent {
     this.route.paramMap.subscribe((params) => {
       this.id.set(params.get('id'));
     });
+
+    this.translator.get(['CONTEXT_MENU.DELETE']).subscribe((translations) => {
+      this.menuItems = [
+        {
+          label: translations['CONTEXT_MENU.DELETE'],
+          icon: 'assets/icons/red_trash_can_icon.svg',
+          action: () => this.deleteProduct(),
+        },
+      ];
+    });
+  }
+
+  deleteProduct() {}
+
+  openContextMenu($event: any, id: string | undefined) {
+    this.menuOpenedForThisId = id || '';
+    this.contextMenu.open($event);
+  }
+
+  onCloseContextMenu() {
+    console.log('onCloseContextMentu');
+    this.menuOpenedForThisId = '';
   }
 
   backToProducts() {

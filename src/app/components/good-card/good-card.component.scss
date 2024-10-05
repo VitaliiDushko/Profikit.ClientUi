@@ -20,7 +20,7 @@
   background-color: $light-gray-background;
   border-radius: 15px;
   gap: 1px;
-  font-family: Baloo2;
+  font-family: Baloo2, "Roboto";
   height: 215px;
   transition: width 0.5s ease-in-out;
   position: relative;
@@ -43,7 +43,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: #8E98FC;
+  background-color: #8e98fc;
   opacity: 0.2;
   pointer-events: none;
   z-index: 102;
@@ -72,7 +72,6 @@
   overflow: hidden;
 }
 
-
 .good-image {
   grid-area: image;
   width: 65px;
@@ -95,7 +94,7 @@
 .good-title {
   grid-area: title;
   font-size: 15px;
-  font-family: "Baloo2";
+  font-family: "Baloo2", "Roboto";
   margin-top: 0px;
   margin-bottom: 0;
   position: absolute;
@@ -137,7 +136,7 @@
   padding-top: 10px;
   justify-content: start;
   font-size: 16px;
-  font-family: "Baloo2-Medium";
+  font-family: "Baloo2-Medium", "Roboto";
   color: $dark-gray-background;
 }
 
@@ -150,7 +149,7 @@
   align-items: end;
   justify-content: end;
   font-size: 16px;
-  font-family: "Baloo2-SemiBold";
+  font-family: "Baloo2-SemiBold", "Roboto";
   font-weight: 600;
   color: $dark-gray-background;
 }
@@ -202,14 +201,14 @@
 }
 
 .ranking-number-first {
-  font-family: "Baloo2-ExtraBold";
+  font-family: "Baloo2-ExtraBold", "Roboto";
   font-size: 32px;
   margin-top: 3px;
   color: $red-orange;
 }
 
 .ranking-number-delimiter {
-  font-family: "Baloo2-SemiBold";
+  font-family: "Baloo2-SemiBold", "Roboto";
   font-size: 32px;
   background: linear-gradient(to right, $regular-orange, $red-orange);
   margin-top: 22px;
@@ -224,7 +223,7 @@
 }
 
 .ranking-number-second {
-  font-family: "Baloo2-SemiBold";
+  font-family: "Baloo2-SemiBold", "Roboto";
   font-size: 32px;
   margin-top: 40px;
   color: $regular-orange;
@@ -240,7 +239,7 @@
   align-items: center;
   padding-top: 2px;
   font-size: 16px;
-  font-family: "Baloo2-Medium";
+  font-family: "Baloo2-Medium", "Roboto";
   color: $dark-gray-background;
 }
 
@@ -254,7 +253,7 @@
   align-items: center;
   padding-top: 2px;
   font-size: 16px;
-  font-family: "Baloo2-SemiBold";
+  font-family: "Baloo2-SemiBold", "Roboto";
   font-weight: 600;
   color: $regular-scarlet;
 }
@@ -266,7 +265,7 @@
   margin-top: 7px;
   color: $dark-gray-background;
   font-size: 13px;
-  font-family: "Baloo2-Medium";
+  font-family: "Baloo2-Medium", "Roboto";
 }
 
 .good-lastcheckvalue {
@@ -276,14 +275,14 @@
   justify-content: end;
   margin-top: 7px;
   font-size: 13px;
-  font-family: "Baloo2-SemiBold";
+  font-family: "Baloo2-SemiBold", "Roboto";
 }
 
 .good-lastpricech {
   color: $dark-gray-background;
   font-size: 13px;
   width: 250px;
-  font-family: "Baloo2-Medium";
+  font-family: "Baloo2-Medium", "Roboto";
   grid-area: lastpricech;
   // margin-top: 5px;
 }
@@ -293,5 +292,5 @@
   text-align: right;
   // margin-top: 5px;
   font-size: 13px;
-  font-family: "Baloo2-SemiBold";
+  font-family: "Baloo2-SemiBold", "Roboto";
 }

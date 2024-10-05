@@ -28,7 +28,7 @@
       margin: 0;
       font-size: 12px;
       color: #343434;
-      font-family: "Baloo2-Medium";
+      font-family: "Baloo2-Medium", "Roboto";
       margin-left: auto;
       margin-top: -7px;
     }
@@ -53,8 +53,8 @@
       p {
         height: 24px;
         font-size: 20px;
-        font-family: "Baloo2-Medium";
-        color: #7A7A7A;
+        font-family: "Baloo2-Medium", "Roboto";
+        color: #7a7a7a;
         display: inline-block;
         width: 90px;
         white-space: nowrap;
@@ -79,17 +79,29 @@
   transition: filter 0.2s ease;
 }
 
+.add-comp-link-button.ua {
+  width: 260px;
+}
+
+.add-comp-link-button.pl {
+  width: 180px;
+}
+
 .add-comp-link-button:hover {
   filter: brightness(94%);
 }
 
 .add-comp-link-button-text {
   color: #f04e04;
-  font-family: "Baloo2";
+  font-family: "Baloo2", "Roboto";
   font-size: 16px;
   font-style: normal;
   font-weight: 600;
   line-height: normal;
+}
+
+.add-comp-link-button-text.ua {
+  font-weight: 500;
 }
 
 .back-to-products {
@@ -106,17 +118,29 @@
   margin-right: 15px;
 }
 
+.back-to-products.ua {
+  width: 180px;
+}
+
+.back-to-products.pl {
+  width: 176px;
+}
+
 .back-to-products:hover {
   filter: brightness(94%);
 }
 
 .back-to-products-text {
   color: #f09204;
-  font-family: "Baloo2";
+  font-family: "Baloo2", "Roboto";
   font-size: 16px;
   font-style: normal;
   font-weight: 600;
   line-height: normal;
+}
+
+.back-to-products-text.ua {
+  font-weight: 500;
 }
 
 .main-container {
@@ -129,8 +153,8 @@
 .table {
   display: grid;
   grid-template-columns:
-    minmax(55px, 75px) minmax(45px, 60px) minmax(110px, auto) minmax(90px,
-      auto) minmax(120px, auto) minmax(80px, auto) minmax(110px, 170px) minmax(60px, 100px);
+    minmax(55px, 75px) minmax(45px, 60px) minmax(110px, auto) minmax(90px, auto)
+    minmax(120px, auto) minmax(80px, auto) minmax(110px, 170px) minmax(60px, 100px);
   gap: 15px 0px;
   align-items: center;
   width: 100%;
@@ -170,7 +194,6 @@
   width: calc(100% - 145px);
 }
 
-
 .table-header {
   height: 30px;
   align-items: end;
@@ -178,8 +201,8 @@
   background: white;
   display: grid;
   grid-template-columns:
-    minmax(55px, 75px) minmax(45px, 60px) minmax(110px, auto) minmax(90px,
-      auto) minmax(120px, auto) minmax(80px, auto) minmax(110px, 170px) minmax(60px, 100px);
+    minmax(55px, 75px) minmax(45px, 60px) minmax(110px, auto) minmax(90px, auto)
+    minmax(120px, auto) minmax(80px, auto) minmax(110px, 170px) minmax(60px, 100px);
   gap: 15px 0px;
   align-items: center;
 }
@@ -225,7 +248,7 @@
 
 .header-item {
   color: $dark-gray-color;
-  font-family: "Baloo2-SemiBold";
+  font-family: "Baloo2-SemiBold", "Roboto";
   font-size: 14px;
   text-align: center;
 }
@@ -251,13 +274,13 @@
 }
 
 .row-item.row-item-position {
-  font-family: "Baloo2-SemiBold";
+  font-family: "Baloo2-SemiBold", "Roboto";
   color: black;
   font-size: 16px;
 }
 
 .row-item.row-item-competitor-name {
-  font-family: "Baloo2-SemiBold";
+  font-family: "Baloo2-SemiBold", "Roboto";
   color: $font-link-color;
   font-size: 14px;
 
@@ -280,20 +303,20 @@
 }
 
 .row-item .competitor-current-price {
-  font-family: "Baloo2";
+  font-family: "Baloo2", "Roboto";
   color: $competitor-price-current;
   font-size: 18px;
   margin-top: -5px;
 }
 
 .row-item .competitor-previous-price {
-  font-family: "Baloo2";
+  font-family: "Baloo2", "Roboto";
   color: $competitor-price-previous;
   font-size: 13px;
 }
 
 .row-item .last-changes {
-  font-family: "Baloo2";
+  font-family: "Baloo2", "Roboto";
   color: $dark-gray-color;
   font-size: 11px;
   margin-top: -5px;
@@ -306,27 +329,27 @@
 }
 
 .row-item .client-price-difference {
-  font-family: "Baloo2";
+  font-family: "Baloo2", "Roboto";
   color: $competitor-price-previous;
   font-size: 15px;
   float: right;
 }
 
 .row-item .average-price-difference {
-  font-family: "Baloo2";
+  font-family: "Baloo2", "Roboto";
   color: $competitor-price-current;
   font-size: 15px;
   float: right;
 }
 
 .row-item .price-difference-labels {
-  font-family: "Baloo2";
+  font-family: "Baloo2", "Roboto";
   color: $dark-gray-color;
   font-size: 12px;
 }
 
 .row-item .price-last-check {
-  font-family: "Baloo2";
+  font-family: "Baloo2", "Roboto";
   color: $dark-gray-color;
   font-size: 13px;
 }
@@ -344,7 +367,7 @@
 }
 
 .row-item .price-last-changed {
-  font-family: "Baloo2";
+  font-family: "Baloo2", "Roboto";
   color: $dark-gray-color;
   font-size: 13px;
   margin-top: 4px;
@@ -429,7 +452,7 @@
 }
 
 .button-actions {
-  font-family: Baloo2;
+  font-family: Baloo2, "Roboto";
   font-weight: 900;
   font-size: 40px;
   margin-right: 6px;

@@ -67,7 +67,7 @@
 }
 
 .id-section {
-  font-family: "Baloo2-Bold";
+  font-family: "Baloo2-Bold", "Roboto";
   margin-top: 20px;
   font-size: 16px;
   display: flex;
@@ -92,7 +92,7 @@
 }
 
 .logo-text {
-  font-family: "Baloo2-ExtraBold";
+  font-family: "Baloo2-ExtraBold", "Roboto";
   font-size: 32px;
   margin-left: 6px;
   color: $black-menu-items;
@@ -153,14 +153,14 @@
   margin-left: 10px;
 }
 
-.menu-block-small{
+.menu-block-small {
   width: 60px;
 }
 
 .dropdown-open {
   background-color: #f1f1f1;
   color: white;
-  border-radius:  10px 10px 0px  0px !important;
+  border-radius: 10px 10px 0px 0px !important;
 }
 
 .menu-name {
@@ -181,7 +181,7 @@
   display: flex;
   align-items: center;
   color: $black-menu-items;
-  font-family: "Baloo2";
+  font-family: "Baloo2", "Roboto";
   font-size: 16px;
   font-weight: 600;
   line-height: 25.63px;
@@ -189,6 +189,12 @@
   text-decoration: none;
   padding: 0;
   margin-left: 10px;
+}
+
+.nav-menu li a.menu-anchor.bg,
+.nav-menu li a.menu-anchor.ru,
+.nav-menu li a.menu-anchor.ua {
+  font-weight: 500;
 }
 
 .nav-menu li a.menu-anchor .menu-block img {
@@ -256,7 +262,7 @@
 
 .create-profile-button {
   border: none;
-  font-family: "Baloo2-SemiBold";
+  font-family: "Baloo2-SemiBold", "Roboto";
   display: flex;
   font-size: 16px;
   color: #f04e04;
