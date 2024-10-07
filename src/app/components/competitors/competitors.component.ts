@@ -121,7 +121,7 @@ export class CompetitorsComponent implements OnInit {
     this.modalService.open(
       ModalManagingStoreComponent,
       {
-        noCloseOnBackgroundClick: false,
+        noCloseOnBackgroundClick: true,
         smallMode: true,
       },
       {

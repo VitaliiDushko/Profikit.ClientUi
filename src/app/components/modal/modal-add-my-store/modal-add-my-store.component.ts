@@ -49,4 +49,7 @@ export class ModalAddMyStoreComponent
       },
     });
   }
+  close() {
+    this.modalService.close();
+  }
 }

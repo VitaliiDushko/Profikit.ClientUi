@@ -114,4 +114,8 @@ export class ModalAddProductComponent
     this.selectedFile = undefined;
     fileInput.value = '';
   }
+
+  closeModal() {
+    this.modalService.close();
+  }
 }

@@ -32,6 +32,7 @@ export class ModalManagingStoreComponent
   private competitorStore = inject(CompetitorsStore);
   private storeStore = inject(StoresStore);
   private readonly translator = inject(TranslateService);
+  private readonly modalService = inject(ModalService);
 
   private storeCompetitorId: string = '';
   domainName: string = '';
@@ -98,5 +99,9 @@ export class ModalManagingStoreComponent
         syncIntervalDays: this.syncFrequency,
       });
     }
+  }
+
+  close() {
+    this.modalService.close();
   }
 }

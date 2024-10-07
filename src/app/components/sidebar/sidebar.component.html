@@ -61,8 +61,7 @@
                          alt="icon">
                </li>
                <li>
-                    <a [class.selected]="isCurrentRoute('/analytics')"
-                       [className]="'menu-anchor ' + selectedLanguage()"
+                    <a [className]="menuCssClass('/analytics')"
                        [routerLink]="['/analytics']">
                          <div class="menu-block"
                               [class.menu-block-small]="isMenuCollapsed()">
@@ -74,8 +73,7 @@
                     </a>
                </li>
                <li>
-                    <a [className]="'menu-anchor ' + selectedLanguage()"
-                       [class.selected]="isCurrentRoute('/products')"
+                    <a [className]="menuCssClass('/products')"
                        [routerLink]="['/products']">
                          <div class="menu-block"
                               [class.menu-block-small]="isMenuCollapsed()">
@@ -87,8 +85,7 @@
                     </a>
                </li>
                <li>
-                    <a [className]="'menu-anchor ' + selectedLanguage()"
-                       [class.selected]="isCurrentRoute('/my-stores')"
+                    <a [className]="menuCssClass('/my-stores')"
                        [routerLink]="['/my-stores']">
                          <div class="menu-block"
                               [class.menu-block-small]="isMenuCollapsed()">
@@ -100,8 +97,7 @@
                     </a>
                </li>
                <li>
-                    <a [className]="'menu-anchor ' + selectedLanguage()"
-                       [class.selected]="isCurrentRoute('/competitors')"
+                    <a [className]="menuCssClass('/competitors')"
                        [routerLink]="['/competitors']">
                          <div class="menu-block"
                               [class.menu-block-small]="isMenuCollapsed()">
@@ -113,8 +109,7 @@
                     </a>
                </li>
                <li>
-                    <a [className]="'menu-anchor ' + selectedLanguage()"
-                       [class.selected]="isCurrentRoute('/categories-brands')"
+                    <a [className]="menuCssClass('/categories-brands')"
                        [routerLink]="['/categories-brands']">
                          <div class="menu-block"
                               [class.menu-block-small]="isMenuCollapsed()">
@@ -128,8 +123,7 @@
                </li>
                <li class="separator"></li>
                <li>
-                    <a [className]="'menu-anchor ' + selectedLanguage()"
-                       [class.selected]="isCurrentRoute('/support')"
+                    <a [className]="menuCssClass('/support')"
                        [routerLink]="['/support']">
                          <div class="menu-block"
                               [class.menu-block-small]="isMenuCollapsed()">
@@ -141,8 +135,7 @@
                     </a>
                </li>
                <li>
-                    <a [className]="'menu-anchor ' + selectedLanguage()"
-                       [class.selected]="isCurrentRoute('/settings')"
+                    <a [className]="menuCssClass('/settings')"
                        [routerLink]="['/settings']">
                          <div class="menu-block"
                               [class.menu-block-small]="isMenuCollapsed()">
@@ -154,7 +147,7 @@
                     </a>
                </li>
                <li>
-                    <a [className]="'menu-anchor ' + selectedLanguage()"
+                    <a [className]="menuCssClass('/logout')"
                        role="button"
                        (click)="logout()">
                          <div class="menu-block"

@@ -140,7 +140,7 @@ export class SidebarComponent implements OnInit {
     this.modalService.open(
       ModalManageProfilesComponent,
       {
-        noCloseOnBackgroundClick: false,
+        noCloseOnBackgroundClick: true,
         middleMode: true,
       },
       {} as ModalManageProfilesModel,
@@ -159,8 +159,10 @@ export class SidebarComponent implements OnInit {
     this.authService.logout();
   }
 
-  isCurrentRoute(route: string) {
-    return this.store.currentPagePath().startsWith(route);
+  menuCssClass(route: string): string {
+    return `menu-anchor ${this.selectedLanguage()} ${
+      this.store.currentPagePath().startsWith(route) ? 'selected' : ''
+    }`;
   }
 
   async getUserProfile(): Promise<string | undefined> {

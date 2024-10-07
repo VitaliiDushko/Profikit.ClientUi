@@ -57,7 +57,7 @@ export class ModalManageProfilesComponent
       this.modalService.open(
         ModalAddEditProfile,
         {
-          noCloseOnBackgroundClick: false,
+          noCloseOnBackgroundClick: true,
           middleMode: true,
         },
         {

@@ -192,4 +192,8 @@ export class ModalAssignProductsToCatBrandComponent
       this.modalService.close();
     }
   }
+
+  close() {
+    this.modalService.close();
+  }
 }

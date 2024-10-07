@@ -172,7 +172,7 @@ export class MyStoresComponent implements OnInit {
     this.modalService.open(
       ModalAddMyStoreComponent,
       {
-        noCloseOnBackgroundClick: false,
+        noCloseOnBackgroundClick: true,
         middleMode: true,
       },
       {} as ModalAddMyStoreModel,

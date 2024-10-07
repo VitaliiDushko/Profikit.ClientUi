@@ -70,7 +70,7 @@ export class CategoriesBrandsBlockComponent implements OnInit {
     this.modalService.open(
       ModalAddCategory,
       {
-        noCloseOnBackgroundClick: false,
+        noCloseOnBackgroundClick: true,
         shortMode: true,
       },
       {

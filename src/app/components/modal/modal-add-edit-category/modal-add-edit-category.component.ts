@@ -133,7 +133,7 @@ export class ModalAddCategory
           this.modalService.open(
             ModalAssignProductsToCatBrandComponent,
             {
-              noCloseOnBackgroundClick: false,
+              noCloseOnBackgroundClick: true,
             },
             {
               isForCategory: this.isForCategory,
@@ -203,5 +203,9 @@ export class ModalAddCategory
   addCatOrBrandAndAssignPdts() {
     this.addCategoryOrBrand(false);
     this.openAssigningModalRequested = true;
+  }
+
+  close() {
+    this.modalService.close();
   }
 }

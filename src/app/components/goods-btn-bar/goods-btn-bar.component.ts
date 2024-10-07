@@ -66,7 +66,7 @@ export class GoodsBtnBarComponent {
     this.modalService.open(
       ModalAddProductComponent,
       {
-        noCloseOnBackgroundClick: false,
+        noCloseOnBackgroundClick: true,
       },
       { data: undefined } as ModalAddProductModel,
       (data: any) => {}

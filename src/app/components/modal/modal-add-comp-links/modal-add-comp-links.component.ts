@@ -61,4 +61,8 @@ export class ModalAddCompLinksComponent
         },
       });
   }
+
+  closeModal() {
+    this.modalService.close();
+  }
 }
