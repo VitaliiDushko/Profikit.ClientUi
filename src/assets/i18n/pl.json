@@ -152,6 +152,11 @@
         "AVERAGE": "Średnia",
         "MIN": "Min",
         "MAX": "Max"
+      },
+      "MODAL_REMOVE": {
+        "MESSAGE_FOR_OWN_1": "Czy na pewno chcesz usunąć produkt z własnego sklepu?",
+        "MESSAGE_FOR_OWN_2": "Wszystkie produkty konkurentów również zostaną usunięte.",
+        "MESSAGE_FOR_COMPETITOR": "Czy na pewno chcesz usunąć produkt u tego konkurenta <value>?"
       }
     },
     "CATEGORIES_BRANDS": {

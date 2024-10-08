@@ -36,6 +36,8 @@ import {
   getLocaleByLanguage,
 } from '../../services/helper.functions';
 import { ContextMenuComponent } from '../common/context-menu/context-menu.component';
+import { ModalConfirm } from '../modal/modal-confirm/modal-confirm.component';
+import { ModalConfirmModel } from '../modal/modal-confirm/modal-confirm.model';
 
 @Component({
   selector: 'app-competitors-products-list',
@@ -84,6 +86,7 @@ export class CompetitorsProductsListComponent {
   @ViewChild('contextMenu', { static: true })
   contextMenu!: ContextMenuComponent;
   menuOpenedForThisId = '';
+  isMenuOpenedForOwnProduct = false;
   id: WritableSignal<string | null> = signal(null);
   showHideLabel: string = 'show card';
   products = this.store.entities;
@@ -109,6 +112,10 @@ export class CompetitorsProductsListComponent {
         this.router.navigate(['/products/all']);
       }
     });
+    // setTimeout(() => {
+    //   const res = this.products();
+    //   debugger;
+    // }, 3000);
   }
 
   ngOnInit() {
@@ -127,10 +134,64 @@ export class CompetitorsProductsListComponent {
     });
   }
 
-  deleteProduct() {}
+  deleteProduct() {
+    this.modalService.open(
+      ModalConfirm,
+      {
+        noCloseOnBackgroundClick: true,
+        smallMode: true,
+      },
+      {
+        title: this.translator.instant(
+          'PAGES.PRODUCTS.COMPONENTS.MODAL_DELETE_PRODUCTS.TITLE'
+        ),
+        message: this.isMenuOpenedForOwnProduct
+          ? this.translator.instant(
+              'PAGES.COMPETITORS_PRODUCTS.MODAL_REMOVE.MESSAGE_FOR_OWN_1'
+            )
+          : this.translator
+              .instant(
+                'PAGES.COMPETITORS_PRODUCTS.MODAL_REMOVE.MESSAGE_FOR_COMPETITOR'
+              )
+              .replace(
+                '<value>',
+                this.products().find((p) => p.id === this.menuOpenedForThisId)
+                  ?.competitorName || ''
+              ),
+        additionalMessage: this.isMenuOpenedForOwnProduct
+          ? this.translator.instant(
+              'PAGES.COMPETITORS_PRODUCTS.MODAL_REMOVE.MESSAGE_FOR_OWN_2'
+            )
+          : undefined,
+      } as ModalConfirmModel,
+      ({ confirmed, data }) => {
+        debugger;
+        if (confirmed) {
+          if (this.isMenuOpenedForOwnProduct) {
+            this.store.removeOwnProduct();
+          } else {
+            this.store.removeProductLink(this.menuOpenedForThisId);
+          }
+        }
+        this.isMenuOpenedForOwnProduct = false;
+        this.menuOpenedForThisId = '';
+      }
+    );
+  }
 
-  openContextMenu($event: any, id: string | undefined) {
-    this.menuOpenedForThisId = id || '';
+  productRemovalConfirmed() {}
+
+  openContextMenuForOwnProduct($event: any) {
+    this.isMenuOpenedForOwnProduct = true;
+    this.contextMenu.open($event);
+  }
+
+  openContextMenu($event: any, id: string | undefined, isOwnProduct: boolean) {
+    if (isOwnProduct) {
+      this.isMenuOpenedForOwnProduct = true;
+    } else {
+      this.menuOpenedForThisId = id || '';
+    }
     this.contextMenu.open($event);
   }
 

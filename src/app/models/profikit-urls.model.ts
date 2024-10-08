@@ -1,5 +1,6 @@
 export interface ProfikitUrls {
   getProducts: string;
+  getProductById: string;
   getReducedProducts: string;
   assignProductsToCategory: string;
   assignProductsToBrand: string;
@@ -18,6 +19,8 @@ export interface ProfikitUrls {
   addBrands: string;
   deleteBrand: string;
   removeProducts: string;
+  removeProduct: string;
+  removeProductLink: string;
   getStores: string;
   getCompetitors: string;
   addMyStore: string;

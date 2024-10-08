@@ -4,7 +4,7 @@ import { Observable, catchError, map, throwError } from 'rxjs';
 import { Good } from '../models/good.model';
 import { ConfigService } from './config.service';
 import { ProfikitUrls } from '../models/profikit-urls.model';
-import { mapCompetitorsProducts, mapGoods } from './mapper.functions';
+import { mapCompetitorsProducts, mapGood, mapGoods } from './mapper.functions';
 import { CompetitorsProduct } from '../models/competitors-product.model';
 import { RemoveProductsModel } from '../models/remove-products.model';
 import { ReducedProduct } from '../models/reduced-product.model';
@@ -59,6 +59,14 @@ export class ProductsService {
     );
   }
 
+  getProductById(id: string): Observable<Good> {
+    return this.http.get(`${this.urls.getProductById}${id}`).pipe(
+      map((res) => {
+        return mapGood(res);
+      })
+    );
+  }
+
   removeProducts(ids: string[]): Observable<boolean> {
     return this.http
       .delete(this.urls.removeProducts, {
@@ -71,6 +79,22 @@ export class ProductsService {
           return true;
         })
       );
+  }
+
+  removeProduct(id: string): Observable<boolean> {
+    return this.http.delete(`${this.urls.removeProduct}${id}`).pipe(
+      map((res) => {
+        return true;
+      })
+    );
+  }
+
+  removeProductLink(id: string): Observable<boolean> {
+    return this.http.delete(`${this.urls.removeProductLink}${id}`).pipe(
+      map((res) => {
+        return true;
+      })
+    );
   }
 
   getCompetitorsProductsList(

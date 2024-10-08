@@ -102,6 +102,11 @@
         "AVERAGE": "Average",
         "MIN": "Min",
         "MAX": "Max"
+      },
+      "MODAL_REMOVE": {
+        "MESSAGE_FOR_OWN_1": "Are you sure you want to remove the product from your own store?",
+        "MESSAGE_FOR_OWN_2": "All competitor's products will be removed as well.",
+        "MESSAGE_FOR_COMPETITOR": "Are you sure you want to remove the product from this competitor <value>?"
       }
     },
     "ANALYTICS": {

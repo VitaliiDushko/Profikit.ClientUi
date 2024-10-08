@@ -1,7 +1,9 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  EventEmitter,
   Input,
+  Output,
   computed,
   inject,
   signal,
@@ -16,7 +18,7 @@ import {
   transition,
   trigger,
 } from '@angular/animations';
-import { GoodsStore } from '../../store/goods.store';
+import { CompetitorsProductsStore } from '../../store/competitors-products.store';
 import { GoodCardTall } from './good-card-tall.model';
 import { TranslateModule } from '@ngx-translate/core';
 
@@ -41,31 +43,34 @@ import { TranslateModule } from '@ngx-translate/core';
 })
 export class GoodCardTallComponent {
   @Input() goodId: string | null = null;
-  readonly store = inject(GoodsStore);
-  goods = this.store.entities;
+  readonly store = inject(CompetitorsProductsStore);
+  ownProduct = this.store.ownProduct;
+  @Output() openMenuForId = new EventEmitter<{
+    event: any;
+  }>();
   good = computed(() => {
-    const foundGood = this.goods().find((g) => g.id === this.goodId);
-    if (foundGood) {
+    const ownProduct = this.ownProduct();
+    if (ownProduct) {
       return {
-        ...foundGood,
+        ...ownProduct,
         minPriceDev: Number(
           (
-            ((foundGood.clientPrice - foundGood.minPrice) /
-              foundGood.minPrice) *
+            ((ownProduct.clientPrice - ownProduct.minPrice) /
+              ownProduct.minPrice) *
             100
           ).toFixed(1)
         ),
         maxPriceDev: Number(
           (
-            ((foundGood.clientPrice - foundGood.maxPrice) /
-              foundGood.maxPrice) *
+            ((ownProduct.clientPrice - ownProduct.maxPrice) /
+              ownProduct.maxPrice) *
             100
           ).toFixed(1)
         ),
         averagePriceDev: Number(
           (
-            ((foundGood.clientPrice - foundGood.averagePrice) /
-              foundGood.averagePrice) *
+            ((ownProduct.clientPrice - ownProduct.averagePrice) /
+              ownProduct.averagePrice) *
             100
           ).toFixed(1)
         ),
@@ -73,4 +78,11 @@ export class GoodCardTallComponent {
     }
     return undefined;
   });
+
+  openMenu($event: any) {
+    debugger;
+    this.openMenuForId.emit({
+      event: $event,
+    });
+  }
 }

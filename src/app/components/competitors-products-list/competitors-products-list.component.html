@@ -119,13 +119,14 @@
       <div class="row-item row-item-right">
         <!-- Placeholder for actions (e.g., buttons, menus) -->
         <div class="button-actions"
-             (click)="openContextMenu($event, item.id)"><span class="action-dot">.</span><span
-                class="action-dot">.</span><span class="action-dot">.</span></div>
+             (click)="openContextMenu($event, item.id, item.isOwn)"><span class="action-dot no-select">.</span><span
+                class="action-dot no-select">.</span><span class="action-dot no-select">.</span></div>
         <!-- <button (click)="performAction(item)">...</button> -->
       </div>
     </div>
   </div>
   <good-card-tall [goodId]="id()"
+                  (openMenuForId)="openContextMenuForOwnProduct($event.event)"
                   class="good-tall-card"></good-card-tall>
   <!-- to hide card <good-card-tall [@dumbParent] *ngIf="isCardVisible" [goodId]="id" class="good-tall-card"></good-card-tall> -->
 </div>

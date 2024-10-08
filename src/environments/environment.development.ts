@@ -19,10 +19,13 @@ export const environment: EnvironmentConfig = {
   } as KeycloakOptions,
   urls: {
     getProducts: '/api/v1/products',
+    getProductById: '/api/v1/products/',
     getReducedProducts: '/api/v1/products/reduced',
     assignProductsToCategory: '/api/v1/assign-to-category',
     assignProductsToBrand: '/api/v1/assign-to-brand',
     removeProducts: '/api/v1/products',
+    removeProduct: '/api/v1/products/',
+    removeProductLink: '/api/v1/products/product-link/',
     getCompetitorsProductsList: '/api/v1/products/competitors-products-list',
     addLinks: '/api/v1/links',
     addCompetitorLinks: '/api/v1/links/competitor-links',

@@ -19,6 +19,7 @@ export class ModalConfirm
 {
   title = '';
   message = '';
+  additionalMessage: string | undefined = undefined;
   data: any = undefined;
   confirmed = false;
   constructor(private modalService: ModalService) {}
@@ -27,6 +28,7 @@ export class ModalConfirm
     this.title = data.title.toUpperCase();
     this.message = data.message;
     this.data = data.data;
+    this.additionalMessage = data.additionalMessage;
   }
 
   getData(): { confirmed: boolean; data?: any } {
