@@ -43,6 +43,7 @@ import { TranslateModule } from '@ngx-translate/core';
 })
 export class HomeComponent implements OnInit, AfterViewInit {
   private readonly store = inject(AppStateStore);
+  private readonly selectedLanguage = this.store.selectedLanguage;
   isLoadingWithSpinner = this.store.isLoadingWithSpinner;
   title = this.store.title;
   subtitle = this.store.subtitle;
@@ -94,5 +95,11 @@ export class HomeComponent implements OnInit, AfterViewInit {
     } catch (err) {
       console.error('Failed to copy text: ', err);
     }
+  }
+
+  statusBarCssClass() {
+    return `status-bar ${
+      this.isMenuCollapsed() ? 'menu-collapsed ' : ' '
+    } ${this.selectedLanguage()}`;
   }
 }

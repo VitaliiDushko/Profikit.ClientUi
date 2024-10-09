@@ -33,6 +33,12 @@
   height: 40px;
 }
 
+.status-bar.bg,
+.status-bar.ua,
+.status-bar.ru {
+  font-weight: 500;
+}
+
 @media (max-width: 1750px) {
   .status-bar {
     width: calc(100% - 240px);

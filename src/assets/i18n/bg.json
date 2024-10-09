@@ -35,7 +35,7 @@
           "MIN_MAX": "Мин / макс",
           "YOUR_PRICE": "Твоята цена",
           "LAST_CHECK": "Последна проверка",
-          "LAST_PRICE_CHANGE": "Последна промяна на цената"
+          "LAST_PRICE_CHANGE": "Последна промяна"
         },
         "PAGINATOR": {
           "TOTAL": "общо",
@@ -145,7 +145,7 @@
       "PRODUCT_CARD": {
         "PRODUCT_DETAILS": "Детайли за продукта",
         "YOUR_POSITION": "Вашата позиция",
-        "YOUR_PRICE": "Последна актуализация",
+        "YOUR_PRICE": "Вашата цена",
         "ACTIONS": "Действия",
         "PRODUCT_IS_NOT_AVAILABLE": "Вашият продукт не е наличен",
         "MIN_MAX": "Мин / Макс",

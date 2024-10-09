@@ -1,8 +1,7 @@
 <sidebar></sidebar>
 <div class="content"
      [class.menu-collapsed]="isMenuCollapsed()">
-  <div class="status-bar"
-       [class.menu-collapsed]="isMenuCollapsed()">
+  <div [className]="statusBarCssClass()">
     <div class="title">
       <div>{{ title() | translate }}</div>
       <div class="subtitle-separator"
