@@ -80,7 +80,6 @@ export class GoodCardTallComponent {
   });
 
   openMenu($event: any) {
-    debugger;
     this.openMenuForId.emit({
       event: $event,
     });

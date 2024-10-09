@@ -107,15 +107,15 @@ export class CompetitorsProductsListComponent {
       },
       { allowSignalWrites: true }
     );
-    effect(() => {
-      if (this.store.errorIsHappened()) {
-        this.router.navigate(['/products/all']);
-      }
-    });
-    // setTimeout(() => {
-    //   const res = this.products();
-    //   debugger;
-    // }, 3000);
+    effect(
+      () => {
+        if (this.store.errorIsHappened() || this.store.noProduct()) {
+          this.store.cleanupStore();
+          this.router.navigate(['/products/all']);
+        }
+      },
+      { allowSignalWrites: true }
+    );
   }
 
   ngOnInit() {
@@ -165,7 +165,6 @@ export class CompetitorsProductsListComponent {
           : undefined,
       } as ModalConfirmModel,
       ({ confirmed, data }) => {
-        debugger;
         if (confirmed) {
           if (this.isMenuOpenedForOwnProduct) {
             this.store.removeOwnProduct();
@@ -195,10 +194,7 @@ export class CompetitorsProductsListComponent {
     this.contextMenu.open($event);
   }
 
-  onCloseContextMenu() {
-    console.log('onCloseContextMentu');
-    this.menuOpenedForThisId = '';
-  }
+  onCloseContextMenu() {}
 
   backToProducts() {
     this.router.navigate(['/products/all'], {

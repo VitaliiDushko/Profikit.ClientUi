@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import { Observable, catchError, map, throwError } from 'rxjs';
+import { Observable, catchError, map, of, throwError } from 'rxjs';
 import { Good } from '../models/good.model';
 import { ConfigService } from './config.service';
 import { ProfikitUrls } from '../models/profikit-urls.model';
@@ -59,10 +59,20 @@ export class ProductsService {
     );
   }
 
-  getProductById(id: string): Observable<Good> {
+  getProductById(id: string): Observable<Good | undefined> {
     return this.http.get(`${this.urls.getProductById}${id}`).pipe(
       map((res) => {
         return mapGood(res);
+      }),
+      catchError((error: HttpErrorResponse) => {
+        if (error.status === 404) {
+          console.error('404 Not Found', error.message);
+        } else if (error.status === 500) {
+          console.error('500 Internal Server Error', error.message);
+        } else {
+          console.error('Something went wrong', error.message);
+        }
+        return of(undefined);
       })
     );
   }
@@ -91,6 +101,16 @@ export class ProductsService {
 
   removeProductLink(id: string): Observable<boolean> {
     return this.http.delete(`${this.urls.removeProductLink}${id}`).pipe(
+      catchError((error: HttpErrorResponse) => {
+        if (error.status === 404) {
+          console.error('404 Not Found', error.message);
+        } else if (error.status === 500) {
+          console.error('500 Internal Server Error', error.message);
+        } else {
+          console.error('Something went wrong', error.message);
+        }
+        return of(false);
+      }),
       map((res) => {
         return true;
       })
