@@ -24,16 +24,25 @@ import { AsyncOperationResult } from '../models/async-operation-result.model';
 import { CompetitorStore } from '../models/competitor.model';
 import { CompetitorsService } from '../services/competitors.service';
 
+export enum OperationType {
+  Load = 'Load',
+  Update = 'Update',
+  Remove = 'Remove',
+  None = 'None',
+}
+
 interface MetadataStoresStore {
   isLoading: boolean;
   asyncOperationResult: AsyncOperationResult;
   storesFilter: string;
+  operationType: OperationType;
 }
 
 const initialState: MetadataStoresStore = {
   isLoading: false,
   storesFilter: '',
   asyncOperationResult: AsyncOperationResult.None,
+  operationType: OperationType.None,
 };
 
 export const CompetitorsStore = signalStore(
@@ -48,6 +57,7 @@ export const CompetitorsStore = signalStore(
           patchState(store, {
             isLoading: true,
             asyncOperationResult: AsyncOperationResult.InProgress,
+            operationType: OperationType.Load,
           })
         ),
         switchMap(() => {
@@ -83,6 +93,7 @@ export const CompetitorsStore = signalStore(
           patchState(store, {
             isLoading: true,
             asyncOperationResult: AsyncOperationResult.InProgress,
+            operationType: OperationType.Update,
           })
         ),
         switchMap((param) => {
@@ -124,6 +135,7 @@ export const CompetitorsStore = signalStore(
           patchState(store, {
             isLoading: true,
             asyncOperationResult: AsyncOperationResult.InProgress,
+            operationType: OperationType.Remove,
           })
         ),
         switchMap((id) => {

@@ -2,6 +2,8 @@ import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
+  OnDestroy,
+  OnInit,
   ViewChild,
   WritableSignal,
   computed,
@@ -66,7 +68,7 @@ import { ModalConfirmModel } from '../modal/modal-confirm/modal-confirm.model';
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class CompetitorsProductsListComponent {
+export class CompetitorsProductsListComponent implements OnInit, OnDestroy {
   private route = inject(ActivatedRoute);
   private readonly appStateStore = inject(AppStateStore);
   private store = inject(CompetitorsProductsStore);
@@ -132,6 +134,10 @@ export class CompetitorsProductsListComponent {
         },
       ];
     });
+  }
+
+  ngOnDestroy() {
+    this.store.cleanupStore();
   }
 
   deleteProduct() {

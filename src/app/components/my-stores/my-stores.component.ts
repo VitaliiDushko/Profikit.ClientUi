@@ -11,7 +11,7 @@ import { ContextMenuComponent } from '../common/context-menu/context-menu.compon
 import { FormsModule } from '@angular/forms';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { debounceTime, distinctUntilChanged } from 'rxjs';
-import { StoresStore } from '../../store/stores.store';
+import { OperationType, StoresStore } from '../../store/stores.store';
 import { UserStore } from '../../store/user.store';
 import { DateCustomFormatPipe } from '../../directives/date-custom-format.pipe';
 import { ModalService } from '../modal/modal.service';
@@ -50,6 +50,7 @@ export class MyStoresComponent implements OnInit {
   contextMenu!: ContextMenuComponent;
   stores = this.storesStore.entities;
   asyncOperationResult = this.storesStore.asyncOperationResult;
+  operationType = this.storesStore.operationType;
   messageForSuccessAsyncOperation = '';
   messageForFailedAsyncOperation = '';
   menuOpenedForThisId = '';
@@ -67,7 +68,10 @@ export class MyStoresComponent implements OnInit {
     });
 
     effect(() => {
-      if (this.asyncOperationResult() === AsyncOperationResult.Error) {
+      if (
+        this.operationType() != OperationType.None &&
+        this.asyncOperationResult() === AsyncOperationResult.Error
+      ) {
         this.modalService.close();
         this.snackBar.open(this.messageForFailedAsyncOperation, 'Close', {
           duration: 5000,
@@ -75,15 +79,17 @@ export class MyStoresComponent implements OnInit {
           horizontalPosition: 'center',
           verticalPosition: 'top',
         });
-      } else if (this.asyncOperationResult() === AsyncOperationResult.Success) {
-        if (this.messageForSuccessAsyncOperation) {
-          this.modalService.close();
-          this.snackBar.open(this.messageForSuccessAsyncOperation, 'Close', {
-            duration: 5000,
-            horizontalPosition: 'center',
-            verticalPosition: 'top',
-          });
-        }
+      } else if (
+        (this.operationType() === OperationType.Update ||
+          this.operationType() === OperationType.Remove) &&
+        this.asyncOperationResult() === AsyncOperationResult.Success
+      ) {
+        this.modalService.close();
+        this.snackBar.open(this.messageForSuccessAsyncOperation, 'Close', {
+          duration: 5000,
+          horizontalPosition: 'center',
+          verticalPosition: 'top',
+        });
       }
     });
   }

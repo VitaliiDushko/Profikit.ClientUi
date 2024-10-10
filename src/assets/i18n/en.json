@@ -107,6 +107,13 @@
         "MESSAGE_FOR_OWN_1": "Are you sure you want to remove the product from your own store?",
         "MESSAGE_FOR_OWN_2": "All competitor's products will be removed as well.",
         "MESSAGE_FOR_COMPETITOR": "Are you sure you want to remove the product from this competitor <value>?"
+      },
+      "MODAL_ADD_COMPETITOR_LINKS": {
+        "TITLE": "ADDING COMPETITOR LINKS",
+        "DESCRIPTION_1": "You can automatically get similar competitor products if you click on the \"Competitors\" tab in",
+        "DESCRIPTION_2": "left menu and customize your competitors",
+        "HINT": "Type in competitor links line by line",
+        "BUTTON": "Add competitor links & parse"
       }
     },
     "ANALYTICS": {

@@ -2,21 +2,22 @@
   <button class="close-button"
           (click)="closeModal()">&times;</button>
   <div class="title">
-    <h2>ADDING COMPETITOR LINKS</h2>
+    <h2>{{ 'PAGES.COMPETITORS_PRODUCTS.MODAL_ADD_COMPETITOR_LINKS.TITLE' | translate }}</h2>
   </div>
   <div class="instruction-text-wrapper">
     <div class="instruction-text">
       <img src="assets/icons/exclamation_mark_yellow_icon.svg"
            class="excl-mark-icon"
-           alt="icon"> You can automatically get similar competitor products if you click on the "Competitors" tab
-      in&nbsp;
+           alt="icon">{{ 'PAGES.COMPETITORS_PRODUCTS.MODAL_ADD_COMPETITOR_LINKS.DESCRIPTION_1' | translate }}&nbsp;
       <a class="competitors-page-link"
-         [routerLink]="['/competitors']">left menu and customize your competitors</a>.
+         [routerLink]="['/competitors']">
+        {{ 'PAGES.COMPETITORS_PRODUCTS.MODAL_ADD_COMPETITOR_LINKS.DESCRIPTION_2' | translate }}
+      </a>.
     </div>
   </div>
   <div class="hint-text-wrapper">
     <div class="hint-text">
-      Type in competitor links line by line</div>
+      {{ 'PAGES.COMPETITORS_PRODUCTS.MODAL_ADD_COMPETITOR_LINKS.HINT' | translate }}</div>
   </div>
   <div class="textarea-wrapper">
     <textarea class="links-textarea"
@@ -24,5 +25,5 @@
   </div>
   <a role="button"
      (click)="parseLinks()"
-     class="btn-add-links">Add competitor links & parse</a>
+     class="btn-add-links">{{ 'PAGES.COMPETITORS_PRODUCTS.MODAL_ADD_COMPETITOR_LINKS.BUTTON' | translate }}</a>
 </div>

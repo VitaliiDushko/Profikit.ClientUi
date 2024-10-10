@@ -59,4 +59,8 @@ export class ModalAddCompetitorComponent
   switchMode(isAuto: boolean) {
     this.isAutoMode = isAuto;
   }
+
+  closeModal() {
+    this.modalService.close();
+  }
 }

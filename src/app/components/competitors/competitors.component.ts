@@ -23,7 +23,7 @@ import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { AsyncOperationResult } from '../../models/async-operation-result.model';
 import { ModalManagingStoreComponent } from '../modal/modal-managing-store/modal-managing-store.component';
 import { ModalManagingStoreModel } from '../modal/modal-managing-store/modal-managing-store.model';
-import { CompetitorsStore } from '../../store/competitors.store';
+import { CompetitorsStore, OperationType } from '../../store/competitors.store';
 import { ModalAddCompetitorModel } from '../modal/modal-add-competitor/modal-add-competitor.model';
 import { ModalAddCompetitorComponent } from '../modal/modal-add-competitor/modal-add-competitor.component';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
@@ -53,6 +53,7 @@ export class CompetitorsComponent implements OnInit {
   contextMenu!: ContextMenuComponent;
   stores = this.competitorsStore.entities;
   asyncOperationResult = this.competitorsStore.asyncOperationResult;
+  operationType = this.competitorsStore.operationType;
   messageForSuccessAsyncOperation = '';
   messageForFailedAsyncOperation = '';
   menuOpenedForThisId = '';
@@ -70,23 +71,31 @@ export class CompetitorsComponent implements OnInit {
     });
 
     effect(() => {
-      if (this.asyncOperationResult() === AsyncOperationResult.Error) {
+      if (
+        this.operationType() != OperationType.None &&
+        this.asyncOperationResult() === AsyncOperationResult.Error
+      ) {
         this.modalService.close();
+        console.log('IN FIRST IF');
         this.snackBar.open(this.messageForFailedAsyncOperation, 'Close', {
           duration: 5000,
           panelClass: ['error-snackbar'],
           horizontalPosition: 'center',
           verticalPosition: 'top',
         });
-      } else if (this.asyncOperationResult() === AsyncOperationResult.Success) {
-        if (this.messageForSuccessAsyncOperation) {
-          this.modalService.close();
-          this.snackBar.open(this.messageForSuccessAsyncOperation, 'Close', {
-            duration: 5000,
-            horizontalPosition: 'center',
-            verticalPosition: 'top',
-          });
-        }
+      } else if (
+        (this.operationType() === OperationType.Update ||
+          this.operationType() === OperationType.Remove) &&
+        this.asyncOperationResult() === AsyncOperationResult.Success
+      ) {
+        debugger;
+        this.modalService.close();
+        console.log('IN SECOND IF');
+        this.snackBar.open(this.messageForSuccessAsyncOperation, 'Close', {
+          duration: 5000,
+          horizontalPosition: 'center',
+          verticalPosition: 'top',
+        });
       }
     });
   }
@@ -175,7 +184,7 @@ export class CompetitorsComponent implements OnInit {
     this.modalService.open(
       ModalAddCompetitorComponent,
       {
-        noCloseOnBackgroundClick: false,
+        noCloseOnBackgroundClick: true,
       },
       { data: undefined } as ModalAddCompetitorModel,
       (added: boolean) => {
@@ -184,18 +193,5 @@ export class CompetitorsComponent implements OnInit {
         }
       }
     );
-    // this.modalService.open(
-    //   ModalAddMyStoreComponent,
-    //   {
-    //     noCloseOnBackgroundClick: false,
-    //     middleMode: true,
-    //   },
-    //   {} as ModalAddMyStoreModel,
-    //   (added: boolean) => {
-    //     if (added && this.userStore.selectedProfileId()) {
-    //       this.competitorsStore.load();
-    //     }
-    //   }
-    // );
   }
 }

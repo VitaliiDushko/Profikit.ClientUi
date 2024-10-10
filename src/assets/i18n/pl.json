@@ -157,6 +157,13 @@
         "MESSAGE_FOR_OWN_1": "Czy na pewno chcesz usunąć produkt z własnego sklepu?",
         "MESSAGE_FOR_OWN_2": "Wszystkie produkty konkurentów również zostaną usunięte.",
         "MESSAGE_FOR_COMPETITOR": "Czy na pewno chcesz usunąć produkt u tego konkurenta <value>?"
+      },
+      "MODAL_ADD_COMPETITOR_LINKS": {
+        "TITLE": "DODAWANIE LINKÓW KONKURENTÓW",
+        "DESCRIPTION_1": "Możesz automatycznie uzyskać podobne produkty konkurentów, klikając na zakładkę \"Konkurenci\" w",
+        "DESCRIPTION_2": "lewym menu i dostosowując swoich konkurentów",
+        "HINT": "Wpisz linki konkurentów linia po linii",
+        "BUTTON": "Dodaj linki konkurentów i analizuj"
       }
     },
     "CATEGORIES_BRANDS": {

@@ -89,7 +89,7 @@ export class GoodsGridComponent implements OnInit {
   filteredGoods = computed(() => {
     const searchValue = this.goodsFilter()?.toLowerCase() || '';
     const filteredGoods = searchValue
-      ? this.goods()?.filter((g) => g.name.toLowerCase().includes(searchValue))
+      ? this.goods()?.filter((g) => g.name?.toLowerCase().includes(searchValue))
       : this.goods();
     if (filteredGoods.length <= this.productsItemsOnPage()) {
       return filteredGoods;

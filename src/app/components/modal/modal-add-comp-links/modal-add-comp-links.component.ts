@@ -7,11 +7,12 @@ import { UserStore } from '../../../store/user.store';
 import { IModal } from '../modal-data.interface';
 import { ModalAddCompLinksModel } from './modal-add-comp-links.model';
 import { RouterLink } from '@angular/router';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'modal-add-comp-links',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule, RouterLink, TranslateModule],
   templateUrl: './modal-add-comp-links.component.html',
   styleUrls: ['./modal-add-comp-links.component.scss'],
 })

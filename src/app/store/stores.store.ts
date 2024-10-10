@@ -23,16 +23,25 @@ import { StoresService } from '../services/stores.service';
 import { ProfikitStore } from '../models/store.model';
 import { AsyncOperationResult } from '../models/async-operation-result.model';
 
+export enum OperationType {
+  Load = 'Load',
+  Update = 'Update',
+  Remove = 'Remove',
+  None = 'None',
+}
+
 interface MetadataStoresStore {
   isLoading: boolean;
   asyncOperationResult: AsyncOperationResult;
   storesFilter: string;
+  operationType: OperationType;
 }
 
 const initialState: MetadataStoresStore = {
   isLoading: false,
   storesFilter: '',
   asyncOperationResult: AsyncOperationResult.None,
+  operationType: OperationType.None,
 };
 
 export const StoresStore = signalStore(
@@ -47,6 +56,7 @@ export const StoresStore = signalStore(
           patchState(store, {
             isLoading: true,
             asyncOperationResult: AsyncOperationResult.InProgress,
+            operationType: OperationType.Load,
           })
         ),
         switchMap(() => {
@@ -82,6 +92,7 @@ export const StoresStore = signalStore(
           patchState(store, {
             isLoading: true,
             asyncOperationResult: AsyncOperationResult.InProgress,
+            operationType: OperationType.Update,
           })
         ),
         switchMap((param) => {
@@ -123,6 +134,7 @@ export const StoresStore = signalStore(
           patchState(store, {
             isLoading: true,
             asyncOperationResult: AsyncOperationResult.InProgress,
+            operationType: OperationType.Remove,
           })
         ),
         switchMap((id) => {
