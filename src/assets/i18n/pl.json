@@ -202,7 +202,9 @@
       }
     },
     "SUPPORT": {
-      "TITLE": "Wsparcie"
+      "TITLE": "Wsparcie",
+      "CONTACTS": "W razie jakichkolwiek pytań prosimy o kontakt z naszym zespołem wsparcia:",
+      "MAIL": "Poczta"
     },
     "SETTINGS": {
       "TITLE": "Ustawienia",

@@ -202,11 +202,13 @@
       }
     },
     "SUPPORT": {
-      "TITLE": "Support"
+      "TITLE": "Support",
+      "CONTACTS": "For any question, please, contact our support team:"
     },
     "SETTINGS": {
       "TITLE": "Settings",
-      "SELECT_LANGUAGE": "Select language:"
+      "SELECT_LANGUAGE": "Select language:",
+      "MAIL": "Mail"
     }
   },
   "COMMON_MODALS": {
