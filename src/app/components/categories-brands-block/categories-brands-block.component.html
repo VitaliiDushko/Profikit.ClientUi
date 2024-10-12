@@ -1,15 +1,5 @@
 <div class="block">
   <div class="panel">
-    <div class="search">
-      <img class="search-box-icon"
-           src="assets/icons/lens.svg"
-           alt="icon">
-      <input type="text"
-             placeholder="{{ 'PAGES.CATEGORIES_BRANDS.SEARCH' | translate }}"
-             [ngModel]="searchSig()"
-             (ngModelChange)="searchSig.set($event)"
-             class="search-box" />
-    </div>
     <div class="add_button">
       <a role="button"
          (click)="openAddCatOrBrandModal()"

@@ -80,6 +80,7 @@
       }
     },
     "COMPETITORS_PRODUCTS": {
+      "TITLE": "Продукты",
       "BACK_TO_PRODUCTS": "Назад к продуктам",
       "ADD_COMPETITOR_LINK": "Добавить ссылку конкурента",
       "PRODUCT_ID": "ID продукта",

@@ -4,7 +4,10 @@ import {
   Component,
   OnInit,
   ViewChild,
+  WritableSignal,
+  effect,
   inject,
+  signal,
 } from '@angular/core';
 import { SharedModule } from '../../shared/shared.module';
 import { KeycloakProfile } from 'keycloak-js';
@@ -22,6 +25,10 @@ import { ModalComponent } from '../modal/modal.component';
 import { ModalService } from '../modal/modal.service';
 import { SpinnerComponent } from '../spinner/spinner.component';
 import { TranslateModule } from '@ngx-translate/core';
+import { FormsModule } from '@angular/forms';
+import { toObservable } from '@angular/core/rxjs-interop';
+import { debounceTime, distinctUntilChanged, Subscription } from 'rxjs';
+import { titlesToHaveSearch } from '../../constants/constants';
 
 @Component({
   selector: 'home',
@@ -30,6 +37,7 @@ import { TranslateModule } from '@ngx-translate/core';
     CommonModule,
     SharedModule,
     TranslateModule,
+    FormsModule,
     SidebarComponent,
     GoodCardComponent,
     TestCompComponent,
@@ -44,6 +52,7 @@ import { TranslateModule } from '@ngx-translate/core';
 export class HomeComponent implements OnInit, AfterViewInit {
   private readonly store = inject(AppStateStore);
   private readonly selectedLanguage = this.store.selectedLanguage;
+  private readonly titlesToHaveSearch = titlesToHaveSearch;
   isLoadingWithSpinner = this.store.isLoadingWithSpinner;
   title = this.store.title;
   subtitle = this.store.subtitle;
@@ -53,12 +62,27 @@ export class HomeComponent implements OnInit, AfterViewInit {
   public isLoggedIn = false;
   public userProfile: KeycloakProfile | null = null;
   @ViewChild(ModalComponent) parentModal!: ModalComponent;
+  searchSig = signal('');
+  searchSigToObserve = toObservable(this.searchSig).pipe(
+    debounceTime(300),
+    distinctUntilChanged()
+  );
+  subscriptions: Subscription[] = [];
+
   constructor(
     private readonly authService: AuthService,
     private readonly modalService: ModalService,
     private readonly pageInfoService: PageInfoService,
     private cdr: ChangeDetectorRef
-  ) {}
+  ) {
+    effect(
+      () => {
+        console.log('filterUpdateTriggered');
+        this.searchSig.set(this.store.getFilterForCurrentPage());
+      },
+      { allowSignalWrites: true }
+    );
+  }
 
   public async ngOnInit() {
     this.isLoggedIn = await this.authService.isLoggedIn();
@@ -68,7 +92,17 @@ export class HomeComponent implements OnInit, AfterViewInit {
     }
 
     var token = await this.authService.getToken();
-    console.log(token);
+    setTimeout(() => {
+      this.subscriptions.push(
+        this.searchSigToObserve.subscribe((res) => {
+          this.store.updateFilter(res);
+        })
+      );
+    }, 300);
+  }
+
+  ngOnDestroy() {
+    this.subscriptions.forEach((s) => s.unsubscribe());
   }
 
   ngAfterViewInit() {
@@ -101,5 +135,9 @@ export class HomeComponent implements OnInit, AfterViewInit {
     return `status-bar ${
       this.isMenuCollapsed() ? 'menu-collapsed ' : ' '
     } ${this.selectedLanguage()}`;
+  }
+
+  isSearchBoxVisible() {
+    return this.titlesToHaveSearch.includes(this.title());
   }
 }

@@ -1,15 +1,5 @@
 <div class="block">
   <div class="panel">
-    <div class="search">
-      <img class="search-box-icon"
-           src="assets/icons/lens.svg"
-           alt="icon">
-      <input type="text"
-             placeholder="{{ 'PAGES.PRODUCTS.COMPONENTS.GOODS_BTN_BAR.SEARCH' | translate }}"
-             [ngModel]="searchSig()"
-             (ngModelChange)="searchSig.set($event)"
-             class="search-box" />
-    </div>
     <div class="manage-button-wrapper">
       <a role="button"
          (click)="openAddStoreModal()"
@@ -33,7 +23,7 @@
         </tr>
       </thead>
       <tbody>
-        <tr *ngFor="let store of stores()">
+        <tr *ngFor="let store of filteredStores()">
           <td class="icon-column">
             <img [src]="store.icon"
                  class="icon-column-image"

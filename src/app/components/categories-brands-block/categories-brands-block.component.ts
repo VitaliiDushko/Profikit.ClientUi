@@ -27,6 +27,7 @@ import { CategoryStore } from '../../store/categories.store';
 import { ContextMenuComponent } from '../common/context-menu/context-menu.component';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { TranslationService } from '../../services/translation.service';
+import { AppStateStore } from '../../store/app-state.store';
 
 @Component({
   selector: 'categories-brands-block',
@@ -49,8 +50,10 @@ export class CategoriesBrandsBlockComponent implements OnInit {
   private readonly modalService = inject(ModalService);
   private userStore = inject(UserStore);
   private brandStore = inject(BrandsStore);
+  private appStateStore = inject(AppStateStore);
   private categoriesStore = inject(CategoryStore);
   private readonly translator = inject(TranslateService);
+  private filter = this.appStateStore.catBrandsFilter;
   private categories = this.categoriesStore.entities as Signal<
     CategoriesBrandsItem[]
   >;
@@ -61,10 +64,6 @@ export class CategoriesBrandsBlockComponent implements OnInit {
       : 'PAGES.CATEGORIES_BRANDS.ADD_BRAND';
   }
   subscriptions: Subscription[] = [];
-  searchSig = signal<string>('');
-  searchSigToObserve = toSignal(
-    toObservable(this.searchSig).pipe(debounceTime(300), distinctUntilChanged())
-  );
   menuItems: any[] = [];
   openAddCatOrBrandModal(id: string | undefined = undefined) {
     this.modalService.open(
@@ -92,7 +91,8 @@ export class CategoriesBrandsBlockComponent implements OnInit {
   }
 
   cbItemsFiltered = computed(() => {
-    const f = this.searchSigToObserve()?.toLowerCase();
+    const f = this.filter();
+    console.log('FILTER CAT_BRANDS', f);
     const cbItems = this.isForCategory() ? this.categories() : this.brands();
     if (f) {
       return cbItems?.filter((g) => g.name.toLowerCase().includes(f));

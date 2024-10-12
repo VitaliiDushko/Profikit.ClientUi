@@ -57,7 +57,7 @@
 <div class="main-container">
   <div class="table">
     <div class="table-row"
-         *ngFor="let item of products(); let i = index;">
+         *ngFor="let item of filteredProducts(); let i = index;">
       <div class="row-item row-item-left"
            [class.marker-light-green]="item.isOwn">
         <img class="good-image"

@@ -27,11 +27,10 @@ export const routes: Routes = [
       {
         path: 'details/:id',
         component: CompetitorsProductsListComponent,
-        data: { title: 'PAGES.PRODUCTS.TITLE', id: ':id' },
+        data: { title: 'PAGES.COMPETITORS_PRODUCTS.TITLE', id: ':id' },
       },
-      // more child routes...
     ],
-  }, // Protect this route
+  },
   {
     path: 'competitors',
     component: HomeComponent,

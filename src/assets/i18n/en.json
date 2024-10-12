@@ -80,6 +80,7 @@
       }
     },
     "COMPETITORS_PRODUCTS": {
+      "TITLE": "Products",
       "BACK_TO_PRODUCTS": "Back to products",
       "ADD_COMPETITOR_LINK": "Add competitor link",
       "PRODUCT_ID": "Product ID",

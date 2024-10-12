@@ -22,16 +22,6 @@
              alt="icon">
       </div>
     </a>
-    <div style="margin-left: -5px;">
-      <img class="search-box-icon"
-           src="assets/icons/lens.svg"
-           alt="icon">
-      <input type="text"
-             [ngModel]="searchSig()"
-             (ngModelChange)="searchSig.set($event)"
-             placeholder="{{ 'PAGES.PRODUCTS.COMPONENTS.GOODS_BTN_BAR.SEARCH' | translate }}"
-             class="search-box" />
-    </div>
   </div>
   <paginator class="paginator"></paginator>
   <div class="view-switcher">

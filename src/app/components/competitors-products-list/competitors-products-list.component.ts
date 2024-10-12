@@ -78,7 +78,7 @@ export class CompetitorsProductsListComponent implements OnInit, OnDestroy {
   private readonly router = inject(Router);
   private readonly translator = inject(TranslateService);
   selectedLanguage = this.appStateStore.selectedLanguage;
-
+  filter = this.appStateStore.competitorsProductFilter;
   currencyCode = computed(() => getCurrencyByLanguage(this.selectedLanguage()));
   locale = computed(() => getLocaleByLanguage(this.selectedLanguage()));
   isMenuCollapsed = this.appStateStore.isMenuCollapsed;
@@ -93,6 +93,21 @@ export class CompetitorsProductsListComponent implements OnInit, OnDestroy {
   showHideLabel: string = 'show card';
   products = this.store.entities;
   menuItems: any[] = [];
+
+  filteredProducts = computed(() => {
+    const f = this.filter();
+    console.log('FILTER COMPETITORS_PRODUCTS', f);
+    if (f) {
+      return this.products()?.filter((g) => {
+        console.log(
+          'FILTERING COMPETITORS_PRODUCTS DETAils',
+          g.competitorName.toLowerCase()
+        );
+        return g.competitorName.toLowerCase().includes(f);
+      });
+    }
+    return this.products();
+  });
 
   constructor(private cdr: ChangeDetectorRef) {
     effect(() => {

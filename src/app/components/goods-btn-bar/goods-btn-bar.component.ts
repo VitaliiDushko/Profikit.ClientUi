@@ -35,20 +35,9 @@ export class GoodsBtnBarComponent {
   isSelectMode = this.appStateStore.isProductsSelectMode;
   totalSelected = this.productsStore.selectedCounter;
   selectedLanguage = this.appStateStore.selectedLanguage;
-  searchSig = signal<string>('');
-  searchSigToObserve = toObservable(this.searchSig).pipe(
-    debounceTime(300),
-    distinctUntilChanged()
-  );
   subscriptions: Subscription[] = [];
 
-  ngOnInit() {
-    this.subscriptions.push(
-      this.searchSigToObserve.subscribe((res) =>
-        this.appStateStore.updateProductsFilter(res)
-      )
-    );
-  }
+  ngOnInit() {}
 
   ngOnDestroy() {
     this.subscriptions.forEach((s) => s.unsubscribe());

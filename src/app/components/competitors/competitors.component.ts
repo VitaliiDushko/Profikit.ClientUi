@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import {
   Component,
+  computed,
   effect,
   inject,
   OnInit,
@@ -27,6 +28,7 @@ import { CompetitorsStore, OperationType } from '../../store/competitors.store';
 import { ModalAddCompetitorModel } from '../modal/modal-add-competitor/modal-add-competitor.model';
 import { ModalAddCompetitorComponent } from '../modal/modal-add-competitor/modal-add-competitor.component';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { AppStateStore } from '../../store/app-state.store';
 
 @Component({
   selector: 'competitors',
@@ -48,6 +50,8 @@ export class CompetitorsComponent implements OnInit {
   private readonly modalService = inject(ModalService);
   private readonly snackBar = inject(MatSnackBar);
   private readonly translator = inject(TranslateService);
+  private readonly appStateStore = inject(AppStateStore);
+  filter = this.appStateStore.competitorsFilter;
 
   @ViewChild('contextMenu', { static: true })
   contextMenu!: ContextMenuComponent;
@@ -62,6 +66,22 @@ export class CompetitorsComponent implements OnInit {
     toObservable(this.searchSig).pipe(debounceTime(300), distinctUntilChanged())
   );
   menuItems: any[] = [];
+
+  filteredStores = computed(() => {
+    const f = this.filter();
+    console.log('FILTER Competitor stores', f);
+    if (f) {
+      return this.stores()?.filter((g) => {
+        console.log(
+          'FILTERING Competitor stores DETAils',
+          g.domain.toLowerCase()
+        );
+        return g.domain.toLowerCase().includes(f);
+      });
+    }
+    return this.stores();
+  });
+
   constructor() {
     this.competitorsStore.emptyStore();
     effect(() => {
@@ -88,7 +108,6 @@ export class CompetitorsComponent implements OnInit {
           this.operationType() === OperationType.Remove) &&
         this.asyncOperationResult() === AsyncOperationResult.Success
       ) {
-        debugger;
         this.modalService.close();
         console.log('IN SECOND IF');
         this.snackBar.open(this.messageForSuccessAsyncOperation, 'Close', {
