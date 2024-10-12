@@ -138,6 +138,7 @@
     white-space: nowrap;
     overflow: hidden;
     height: 30px;
+    max-width: 30vw;
   }
 
   img {
@@ -152,6 +153,57 @@
       transition: opacity 0.2s ease;
     }
   }
+}
+
+.search-box-wrapper {
+  margin-left: -8px;
+  margin-right: auto;
+}
+
+.search-box {
+  width: 232px;
+  height: 40px;
+  border-radius: 10px;
+  border: none;
+  background: #f5f5f5;
+  padding: 0;
+  padding-left: 40px;
+  padding-right: 10px;
+
+  color: black;
+  font-family: Baloo2, "Roboto";
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  transition: filter 0.2s ease;
+}
+
+.search-box-icon {
+  z-index: 101;
+  position: relative;
+  left: 30px;
+  top: 5px;
+}
+
+input.search-box:hover {
+  filter: brightness(94%);
+}
+
+input.search-box:focus {
+  //outline: none; /* This removes the outline */
+  outline-color: #a7a7a7;
+  //border: 1px solid #4CAF50; /* You can define a custom border */
+  // box-shadow: 0 0 5px #4CAF50; /* Optional: Add a glow effect */
+}
+
+.search-box::placeholder {
+  color: #7f736e;
+  font-family: Baloo2, "Roboto";
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
 }
 
 // .spinner-container {

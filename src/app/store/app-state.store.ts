@@ -1,3 +1,4 @@
+import { Signal } from '@angular/core';
 import {
   patchState,
   signalStore,
@@ -16,6 +17,10 @@ export type AppState = {
   productsCurrentPage: number;
   productsTotalPages: number;
   productsItemsOnPage: number;
+  catBrandsFilter: string;
+  myStoresFilter: string;
+  competitorsFilter: string;
+  competitorsProductFilter: string;
   isProductsSelectMode: boolean;
   isMenuCollapsed: boolean;
   isProductList: boolean;
@@ -40,6 +45,10 @@ const initialState: AppState = {
   productsCurrentPage: 1,
   productsTotalPages: 1,
   productsItemsOnPage: 0,
+  catBrandsFilter: '',
+  myStoresFilter: '',
+  competitorsFilter: '',
+  competitorsProductFilter: '',
   isProductsSelectMode: false,
   isMenuCollapsed: false,
   isProductList: false,
@@ -52,6 +61,30 @@ export const AppStateStore = signalStore(
   { providedIn: 'root' },
   withState(initialState),
   withMethods((store) => ({
+    getFilterForCurrentPage(): string {
+      const pageTitle = store.title();
+      let filter = '';
+      switch (pageTitle) {
+        case 'PAGES.PRODUCTS.TITLE':
+          filter = store.productsFilter();
+          break;
+        case 'PAGES.CATEGORIES_BRANDS.TITLE':
+          filter = store.catBrandsFilter();
+          break;
+        case 'PAGES.MY_STORES.TITLE':
+          filter = store.myStoresFilter();
+          break;
+        case 'PAGES.COMPETITORS.TITLE':
+          filter = store.competitorsFilter();
+          break;
+        case 'PAGES.COMPETITORS_PRODUCTS.TITLE':
+          filter = store.competitorsProductFilter();
+          break;
+        default:
+          filter = '';
+      }
+      return filter;
+    },
     updateCurrentPage(pageTitle: string, currentPagePath: string): void {
       patchState(store, (state) => ({
         ...state,
@@ -60,11 +93,47 @@ export const AppStateStore = signalStore(
         currentPagePath: currentPagePath,
       }));
     },
-    updateProductsFilter(filter: string): void {
-      patchState(store, (state) => ({
-        ...state,
-        productsFilter: filter,
-      }));
+    updateFilter(filter: string): void {
+      console.log('updateFilter:', filter);
+      filter = filter.trim().toLowerCase();
+      const pageTitle = store.title();
+      switch (pageTitle) {
+        case 'PAGES.PRODUCTS.TITLE':
+          console.log('updateFilter FOR PRODUCTS:', filter);
+          patchState(store, (state) => ({
+            ...state,
+            productsFilter: filter,
+          }));
+          break;
+        case 'PAGES.CATEGORIES_BRANDS.TITLE':
+          console.log('updateFilter FOR CATEGORIES_BRANDS:', filter);
+          patchState(store, (state) => ({
+            ...state,
+            catBrandsFilter: filter,
+          }));
+          break;
+        case 'PAGES.MY_STORES.TITLE':
+          patchState(store, (state) => ({
+            ...state,
+            myStoresFilter: filter,
+          }));
+          break;
+        case 'PAGES.COMPETITORS.TITLE':
+          patchState(store, (state) => ({
+            ...state,
+            competitorsFilter: filter,
+          }));
+          break;
+        case 'PAGES.COMPETITORS_PRODUCTS.TITLE':
+          patchState(store, (state) => ({
+            ...state,
+            competitorsProductFilter: filter,
+          }));
+          break;
+        default:
+          patchState(store, (state) => ({ ...state }));
+          break;
+      }
     },
     updateProductsSelectMode(isSelectable: boolean): void {
       patchState(store, (state) => ({

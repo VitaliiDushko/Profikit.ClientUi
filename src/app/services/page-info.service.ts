@@ -32,11 +32,7 @@ export class PageInfoService {
       )
       .subscribe(({ title, id, path }) => {
         // Use id if it's available
-        if (id) {
-          this.store.updateCurrentPage(`${title}`, path);
-        } else {
-          this.store.updateCurrentPage(title, path);
-        }
+        this.store.updateCurrentPage(title, path);
       });
   }
 

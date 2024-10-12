@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import {
   Component,
+  computed,
   effect,
   inject,
   OnInit,
@@ -24,6 +25,7 @@ import { AsyncOperationResult } from '../../models/async-operation-result.model'
 import { ModalManagingStoreComponent } from '../modal/modal-managing-store/modal-managing-store.component';
 import { ModalManagingStoreModel } from '../modal/modal-managing-store/modal-managing-store.model';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { AppStateStore } from '../../store/app-state.store';
 
 @Component({
   selector: 'my-stores',
@@ -45,6 +47,8 @@ export class MyStoresComponent implements OnInit {
   private readonly modalService = inject(ModalService);
   private readonly snackBar = inject(MatSnackBar);
   private readonly translator = inject(TranslateService);
+  private readonly appStateStore = inject(AppStateStore);
+  filter = this.appStateStore.myStoresFilter;
 
   @ViewChild('contextMenu', { static: true })
   contextMenu!: ContextMenuComponent;
@@ -59,6 +63,18 @@ export class MyStoresComponent implements OnInit {
     toObservable(this.searchSig).pipe(debounceTime(300), distinctUntilChanged())
   );
   menuItems: any[] = [];
+  filteredStores = computed(() => {
+    const f = this.filter();
+    console.log('FILTER My stores', f);
+    if (f) {
+      return this.stores()?.filter((g) => {
+        console.log('FILTERING My stores DETAils', g.domain.toLowerCase());
+        return g.domain.toLowerCase().includes(f);
+      });
+    }
+    return this.stores();
+  });
+
   constructor() {
     this.storesStore.emptyStore();
     effect(() => {
