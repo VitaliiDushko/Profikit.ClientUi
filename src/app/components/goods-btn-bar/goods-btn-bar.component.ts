@@ -12,6 +12,8 @@ import { GoodsStore } from '../../store/goods.store';
 import { AppStateStore } from '../../store/app-state.store';
 import { PaginatorComponent } from '../paginator/paginator.component';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { ModalAutoSearchComponent } from '../modal/modal-auto-search/modal-auto-search.component';
+import { ModalAutoSearchModel } from '../modal/modal-auto-search/modal-auto-search.model';
 
 @Component({
   selector: 'goods-btn-bar',
@@ -83,6 +85,20 @@ export class GoodsBtnBarComponent {
         if (confirmed) {
           this.productsStore.removeSelectedProducts();
         }
+      }
+    );
+  }
+
+  openAutoSearchModal() {
+    this.modalService.open(
+      ModalAutoSearchComponent,
+      {
+        noCloseOnBackgroundClick: true,
+        tallMode: true,
+      },
+      {} as ModalAutoSearchModel,
+      () => {
+        console.log('Auto search modal closed');
       }
     );
   }

@@ -27,6 +27,12 @@
   min-width: 40vw;
 }
 
+.modal-content.tall-mode {
+  aspect-ratio: 52 / 60;
+  min-width: 24vw;
+  max-width: 24vw;
+}
+
 @media (min-width: 1901px) {
   .modal-content {
     min-width: 60vw;

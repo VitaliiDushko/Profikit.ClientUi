@@ -3,10 +3,13 @@
   position: relative;
   font-family: "Baloo2-SemiBold", "Roboto";
   display: flex;
-  width: 215px;
+  flex-direction: column;
+  width: 300px;
   font-size: 16px;
   color: #343434;
+  background: #f5f5f5;
   z-index: 1001;
+  border-radius: 10px;
 }
 
 .selected-option {
@@ -35,7 +38,7 @@
 .arrow {
   flex-shrink: 0;
   margin-left: auto;
-  margin-right: 20px;
+  margin-right: 10px;
   font-size: 20px;
   margin-top: 3px;
 }
@@ -45,35 +48,26 @@
   overflow: hidden;
   text-overflow: ellipsis;
   max-width: 100%;
-  margin-right: 10px;
+  margin-left: 10px;
 }
 
 .options-container {
-  position: absolute;
   overflow: hidden;
-  top: 100%;
-  left: -47px;
-  width: 261px;
-  height: 130px;
-  background-color: #f1f1f1;
+  background-color: #f5f5f5;
   overflow-y: auto;
   border-radius: 0px 0px 10px 10px;
+  width: calc(100% - 10px);
   z-index: 1001;
-}
-
-@media (max-width: 1750px) {
-  .options-container {
-    width: 215px;
-  }
 }
 
 .option {
   display: flex;
   align-items: center;
-  padding: 5px;
+  padding: 5px 5px 5px 2px;
   padding-top: 10px;
-  padding-left: 10px;
+  margin-left: 10px;
   cursor: pointer;
+  border-radius: 5px;
   background: transparent;
 }
 

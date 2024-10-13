@@ -1,0 +1,45 @@
+<div class="modal-container">
+  <button class="close-button"
+          style="right: 20px; top: 20px;"
+          (click)="close()">&times;</button>
+  <div class="title">
+    <h2>{{title | translate}}</h2>
+  </div>
+  <div class="content">
+    <div class="dropdown-wrapper">
+      <span class="dropdown-label">
+        {{ 'MODAL_AUTO_SEARCH.SEARCH_COUNTRY_LABEL' | translate }}
+      </span>
+      <simple-dropdown [width]="'300px'"
+                       [height]="'200px'">
+      </simple-dropdown>
+    </div>
+    <div class="dropdown-wrapper">
+      <span class="dropdown-label">
+        {{ 'MODAL_AUTO_SEARCH.MAX_COMPETITORS_LABEL' | translate }}
+      </span>
+      <simple-dropdown [width]="'300px'"
+                       [height]="'200px'">
+      </simple-dropdown>
+    </div>
+    <div class="checkbox-container">
+      <input type="checkbox"
+             id="addonly-checkbox"
+             [(ngModel)]="addOnlyIfInList" />
+      <label for="addonly-checkbox"
+             class="checkbox-label">
+        <span class="custom-checkbox"></span>
+        {{ 'MODAL_AUTO_SEARCH.ADD_ONLY_CHECKBOX' | translate}}
+      </label>
+    </div>
+  </div>
+  <div class="btns-wrapper">
+    <a role="button"
+       class="btn"
+       (click)="close()">
+      <div>
+        {{'MODAL_AUTO_SEARCH.START_SEARCH_BTN' | translate}}
+      </div>
+    </a>
+  </div>
+</div>

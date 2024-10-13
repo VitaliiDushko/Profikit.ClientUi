@@ -18,16 +18,14 @@ import {
 })
 export class SimpleDropdownComponent implements OnInit {
   @Input() isOpen = false;
-  @Input() marginLeft = '40px';
+  @Input() height = '200px';
+  @Input() width = '300px';
   @Output() itemSelected = new EventEmitter<{ id: string; value: string }>();
   @Input() items: Array<{ id: string; value: string }> = [];
   @Input() isMenuCollapsed = false;
   @Input() selectedItem: { id: string; value: string } =
     this.items.length > 0 ? this.items[0] : { id: '', value: '' };
-  get heightForOptions() {
-    const height = this.items.length * 41 + 'px';
-    return height;
-  }
+
   @Output() closed = new EventEmitter<void>();
 
   constructor(private eRef: ElementRef) {}

@@ -238,5 +238,14 @@
       "BTN_CANCEL": "Cancel"
     }
   },
+  "MODAL_AUTO_SEARCH": {
+    "TITLE": "AUTO-SEARCH FOR COMPETITORS' PRODUCTS",
+    "SEARCH_COUNTRY_LABEL": "Search country:",
+    "MAX_COMPETITORS_LABEL": "Max competitors per one product:",
+    "ADD_ONLY_CHECKBOX": "Do not add if a site is not in the priority list",
+    "ENTER_LINK_LABEL": "Enter a link to priority list",
+    "ADD_BTN": "Add",
+    "START_SEARCH_BTN": "Start search"
+  },
   "SEARCH": "Search"
 }

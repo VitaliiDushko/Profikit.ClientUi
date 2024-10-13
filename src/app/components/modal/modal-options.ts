@@ -13,5 +13,6 @@ export interface ModalOptions {
   smallMode?: boolean;
   middleMode?: boolean;
   shortMode?: boolean;
+  tallMode?: boolean;
   noCloseOnBackgroundClick?: boolean;
 }

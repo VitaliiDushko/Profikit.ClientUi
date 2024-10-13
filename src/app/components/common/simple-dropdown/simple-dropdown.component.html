@@ -1,4 +1,5 @@
-<div class="dropdown-container">
+<div class="dropdown-container"
+     [style.width]="width">
     <div class="selected-option no-select"
          [class.hidden]="isMenuCollapsed"
          (click)="toggleDropdown()">
@@ -12,8 +13,7 @@
         </div>
     </div>
     <div class="options-container"
-         [style.height]="heightForOptions"
-         [style.margin-left]="marginLeft"
+         [style.height]="height"
          *ngIf="isOpen">
         <div class="option no-select"
              *ngFor="let item of items"
