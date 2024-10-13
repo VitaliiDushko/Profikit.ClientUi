@@ -242,8 +242,8 @@
     "TITLE": "AUTOMATYCZNE WYSZUKIWANIE PRODUKTÓW KONKURENCJI",
     "SEARCH_COUNTRY_LABEL": "Kraj wyszukiwania:",
     "MAX_COMPETITORS_LABEL": "Maksymalna liczba konkurentów na jeden produkt:",
-    "ADD_ONLY_CHECKBOX": "Nie dodawaj, jeśli witryna nie jest na liście priorytetów",
-    "ENTER_LINK_LABEL": "Wprowadź link do listy priorytetów",
+    "ADD_ONLY_CHECKBOX": "Dodaj tylko, jeśli witryna jest na liście priorytetów",
+    "ENTER_LINK_LABEL": "Wprowadź link, aby dodać do listy priorytetów",
     "ADD_BTN": "Dodaj",
     "START_SEARCH_BTN": "Rozpocznij wyszukiwanie"
   },

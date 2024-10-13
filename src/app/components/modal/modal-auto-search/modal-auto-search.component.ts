@@ -28,6 +28,9 @@ export class ModalAutoSearchComponent
     return `MODAL_AUTO_SEARCH.TITLE`;
   }
 
+  links: string[] = [];
+  enteredLink: string = '';
+
   addOnlyIfInList: boolean = false;
   // get btnText(): string {
   //   return `MODAL_MANAGE_PROFILES.MODAL_ADD_EDIT_PROFILE.${
@@ -47,6 +50,14 @@ export class ModalAutoSearchComponent
 
   getData(): boolean {
     return true;
+  }
+
+  addLink() {
+    this.links.push(this.enteredLink);
+  }
+
+  removeLink(link: string) {
+    this.links = this.links.filter((l) => l !== link);
   }
 
   close() {

@@ -52,35 +52,6 @@ input.search-box:focus {
   line-height: normal;
 }
 
-.manage-button-wrapper {
-  margin-top: 25px;
-}
-.manage-button {
-  width: 161px;
-  height: 40px;
-  border-radius: 10px;
-  background: #fff1dc;
-  display: flex;
-  justify-content: start;
-  align-items: center;
-  cursor: pointer;
-  transition: filter 0.2s ease;
-}
-
-.manage-button:hover {
-  filter: brightness(94%);
-}
-
-.manage-button-text {
-  color: #f09204;
-  font-family: "Baloo2", "Roboto";
-  font-size: 16px;
-  font-style: normal;
-  font-weight: 600;
-  line-height: normal;
-  margin: auto;
-}
-
 .table-container {
   width: 100%;
   max-height: calc(100vh - 180px);

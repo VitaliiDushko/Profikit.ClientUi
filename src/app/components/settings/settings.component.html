@@ -4,8 +4,9 @@
     </span>
     <div style="cursor: pointer;">
         <simple-dropdown [items]="languagesToSelect()"
-                         [width]="'300px'"
-                         [height]="'200px'"
+                         [width]="'500px'"
+                         [height]="'100px'"
+                         style="justify-content: start;"
                          [isOpen]="isLanguageDropdownOpen"
                          [selectedItem]="selectedLanguageObj()"
                          (itemSelected)="onLanguageSelected($event)">

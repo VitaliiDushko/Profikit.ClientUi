@@ -18,8 +18,9 @@ import {
 })
 export class SimpleDropdownComponent implements OnInit {
   @Input() isOpen = false;
-  @Input() height = '200px';
-  @Input() width = '300px';
+  @Input() height = '';
+  @Input() width = '';
+  @Input() label: string | undefined = undefined;
   @Output() itemSelected = new EventEmitter<{ id: string; value: string }>();
   @Input() items: Array<{ id: string; value: string }> = [];
   @Input() isMenuCollapsed = false;
