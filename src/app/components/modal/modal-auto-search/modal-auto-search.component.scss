@@ -179,3 +179,33 @@ input.profile-name:focus {
   align-items: center;
   align-self: center;
 }
+
+.minus-icon {
+  margin-right: 0px;
+}
+
+.link-wrapper {
+  width: calc(100% - 74px);
+  margin-left: 31px;
+  overflow-y: auto;
+  height: 125px;
+}
+
+.link-from-list {
+  font-size: 14px;
+  font-family: "Baloo2-Medium", "Roboto";
+  display: flex;
+  align-items: center;
+  align-self: center;
+  justify-content: space-between;
+  margin-top: 10px;
+  margin-right: 5px;
+}
+
+.error-message {
+  color: red;
+  font-size: 14px;
+  margin-left: 22px;
+  background: transparent;
+  margin-bottom: -20px;
+}

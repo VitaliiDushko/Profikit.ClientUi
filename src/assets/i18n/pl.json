@@ -245,7 +245,11 @@
     "ADD_ONLY_CHECKBOX": "Dodaj tylko, jeśli witryna jest na liście priorytetów",
     "ENTER_LINK_LABEL": "Wprowadź link, aby dodać do listy priorytetów",
     "ADD_BTN": "Dodaj",
-    "START_SEARCH_BTN": "Rozpocznij wyszukiwanie"
+    "START_SEARCH_BTN": "Rozpocznij wyszukiwanie",
+    "ERRORS": {
+      "EMPTY_LINK": "*pole linku jest puste",
+      "INVALID_LINK": "*nieprawidłowy link"
+    }
   },
   "SEARCH": "Szukaj"
 }

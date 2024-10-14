@@ -24,12 +24,15 @@ import { SimpleDropdownComponent } from '../../common/simple-dropdown/simple-dro
 export class ModalAutoSearchComponent
   implements IModal<ModalAutoSearchModel, boolean>
 {
+  private readonly urlPattern = /^(http:\/\/|https:\/\/)/i;
+
   get title(): string {
     return `MODAL_AUTO_SEARCH.TITLE`;
   }
 
   links: string[] = [];
   enteredLink: string = '';
+  errorMessage = '';
 
   addOnlyIfInList: boolean = false;
   // get btnText(): string {
@@ -53,7 +56,19 @@ export class ModalAutoSearchComponent
   }
 
   addLink() {
+    if (!this.enteredLink) {
+      this.errorMessage = 'MODAL_AUTO_SEARCH.ERRORS.EMPTY_LINK';
+      return;
+    }
+
+    if (!this.urlPattern.test(this.enteredLink)) {
+      this.errorMessage = 'MODAL_AUTO_SEARCH.ERRORS.INVALID_LINK';
+      return;
+    }
+
     this.links.push(this.enteredLink);
+    this.enteredLink = '';
+    this.errorMessage = ''; // Clear any previous error message
   }
 
   removeLink(link: string) {

@@ -45,16 +45,21 @@
         </a>
       </div>
     </div>
-    <div *ngFor="let link of links; let i = index;"
-         [ngStyle]="{'margin-top': i === 0 ? '25px' : '0'}"
-         style="width: calc(100% - 30px); height: 40px; flex-shrink: 0; display: flex; justify-content: start;">
-      <div>
-        {{ link }}
+    <div *ngIf="!!errorMessage"
+         class="error-message">
+      {{ errorMessage | translate }}
+    </div>
+    <div class="link-wrapper">
+      <div *ngFor="let link of links; let i = index;"
+           class="link-from-list">
+        <div>
+          {{ link }}
+        </div>
+        <img class="minus-icon"
+             (click)="removeLink(link)"
+             src="assets/icons/red_minus_icon.svg"
+             alt="icon">
       </div>
-      <img class="minus-icon"
-           (click)="removeLink(link)"
-           src="assets/icons/red_minus_icon.svg"
-           alt="icon">
     </div>
   </div>
   <div class="btns-wrapper">
