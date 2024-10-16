@@ -1,4 +1,4 @@
-import { Component, effect, inject, signal } from '@angular/core';
+import { Component, effect, inject, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ModalService } from '../modal.service';
@@ -7,6 +7,7 @@ import { ModalAutoSearchModel } from './modal-auto-search.model';
 import { RouterLink } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import { SimpleDropdownComponent } from '../../common/simple-dropdown/simple-dropdown.component';
+import { SettingsService } from '../../../services/settings.service';
 
 @Component({
   selector: 'modal-auto-search',
@@ -22,8 +23,14 @@ import { SimpleDropdownComponent } from '../../common/simple-dropdown/simple-dro
   styleUrls: ['./modal-auto-search.component.scss'],
 })
 export class ModalAutoSearchComponent
-  implements IModal<ModalAutoSearchModel, boolean>
+  implements IModal<ModalAutoSearchModel, boolean>, OnInit
 {
+  // languagesToSelect = computed(() => {
+  //   return this.languages().map((language) => ({
+  //     id: language,
+  //     value: this.getLanguageFullName(language),
+  //   }));
+  // });
   private readonly urlPattern = /^(http:\/\/|https:\/\/)/i;
 
   get title(): string {
@@ -33,20 +40,27 @@ export class ModalAutoSearchComponent
   links: string[] = [];
   enteredLink: string = '';
   errorMessage = '';
-
   addOnlyIfInList: boolean = false;
+  countries: Array<{ id: string; value: string }> = [];
   // get btnText(): string {
   //   return `MODAL_MANAGE_PROFILES.MODAL_ADD_EDIT_PROFILE.${
   //     !this.existingId ? 'BTN_ADD' : 'BTN_SAVE'
   //   }`;
   // }
 
-  constructor(private modalService: ModalService) {
+  constructor(
+    private modalService: ModalService,
+    private settingsService: SettingsService
+  ) {
     // effect(
     //   () => {
     //   },
     //   { allowSignalWrites: true }
     // );
+  }
+
+  ngOnInit() {
+    this.settingsService.getSettings().subscribe((settings) => {});
   }
 
   setData(data: ModalAutoSearchModel): void {}
