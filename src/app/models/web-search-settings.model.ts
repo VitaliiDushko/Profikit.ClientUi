@@ -4,6 +4,6 @@ export interface WebSearchSettings {
 }
 
 export interface Country {
-  id: number;
+  id: string;
   name: string;
 }

@@ -14,7 +14,6 @@
   font-size: 16px;
   color: #343434;
   background: #f5f5f5;
-  z-index: 1001;
   border-radius: 10px;
 }
 
@@ -57,6 +56,10 @@
   margin-left: 10px;
 }
 
+.text-container.placeholder {
+  filter: brightness(3);
+}
+
 .options-container {
   overflow: hidden;
   background-color: #f5f5f5;
@@ -95,6 +98,10 @@
 .dropdown-label {
   font-family: "Baloo2-SemiBold", Roboto;
   font-size: 14px;
+}
+
+.dropdown-label.error {
+  color: red;
 }
 
 .dropdown-wrapper {

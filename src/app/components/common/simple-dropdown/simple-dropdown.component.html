@@ -1,15 +1,17 @@
 <div class="dropdown-wrapper"
      [style.width]="width">
     <span *ngIf="label"
+          [class.error]="isError"
           class="dropdown-label">
-        {{ label }}
+        {{isError ? '*': ''}}{{ label }}
     </span>
     <div class="dropdown-container">
         <div class="selected-option no-select"
              [class.hidden]="isMenuCollapsed"
              (click)="toggleDropdown()">
-            <div class="text-container">
-                {{selectedItem.value}}
+            <div class="text-container"
+                 [class.placeholder]="!selectedItem.value">
+                {{selectedItem.value || placeholder }}
             </div>
             <div class="arrow">
                 <img [class.mirror-vertical]="isOpen"
@@ -18,7 +20,7 @@
             </div>
         </div>
         <div class="options-container"
-             [style.height]="height"
+             [style.max-height]="height"
              *ngIf="isOpen">
             <div class="option no-select"
                  *ngFor="let item of items"

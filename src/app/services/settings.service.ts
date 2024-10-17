@@ -16,7 +16,7 @@ export class SettingsService {
   }
 
   getSettings(): Observable<WebSearchSettings> {
-    return this.http.get(this.urls.getProducts).pipe(
+    return this.http.get(this.urls.getSettings).pipe(
       map((res) => {
         return res as WebSearchSettings;
       })

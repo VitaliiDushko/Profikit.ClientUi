@@ -241,6 +241,7 @@
   "MODAL_AUTO_SEARCH": {
     "TITLE": "AUTOMATYCZNE WYSZUKIWANIE PRODUKTÓW KONKURENCJI",
     "SEARCH_COUNTRY_LABEL": "Kraj wyszukiwania:",
+    "SEARCH_COUNTRY_PLACEHOLDER": "Wybierz kraj",
     "MAX_COMPETITORS_LABEL": "Maksymalna liczba konkurentów na jeden produkt:",
     "ADD_ONLY_CHECKBOX": "Dodaj tylko, jeśli witryna jest na liście priorytetów",
     "ENTER_LINK_LABEL": "Wprowadź link, aby dodać do listy priorytetów",
@@ -248,7 +249,9 @@
     "START_SEARCH_BTN": "Rozpocznij wyszukiwanie",
     "ERRORS": {
       "EMPTY_LINK": "*pole linku jest puste",
-      "INVALID_LINK": "*nieprawidłowy link"
+      "INVALID_LINK": "*nieprawidłowy link",
+      "NO_COUNTRY": "*kraj nie został wybrany",
+      "LINK_IS_THERE": "*link jest już na liście"
     }
   },
   "SEARCH": "Szukaj"

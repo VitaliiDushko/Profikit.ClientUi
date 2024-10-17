@@ -9,11 +9,19 @@
     <simple-dropdown style="margin-top: 30px;"
                      [label]="'MODAL_AUTO_SEARCH.SEARCH_COUNTRY_LABEL' | translate"
                      [width]="'calc(100% - 40px)'"
+                     [items]="countries"
+                     [isError]="countryIsNotSelected"
+                     [selectedItem]="selectedCountry"
+                     [placeholder]="'MODAL_AUTO_SEARCH.SEARCH_COUNTRY_PLACEHOLDER' | translate"
+                     (itemSelected)="onCountrySelected($event)"
                      [height]="'200px'">
     </simple-dropdown>
     <simple-dropdown style="margin-top: 20px;"
                      [label]="'MODAL_AUTO_SEARCH.MAX_COMPETITORS_LABEL' | translate"
                      [width]="'calc(100% - 40px)'"
+                     [items]="listOfCompetitorsNumber"
+                     [selectedItem]="selectedCompetitorsNumber"
+                     (itemSelected)="onMaxCompetitorsSelected($event)"
                      [height]="'200px'">
     </simple-dropdown>
     <div class="checkbox-container auto-search">
@@ -65,7 +73,7 @@
   <div class="btns-wrapper">
     <a role="button"
        class="btn"
-       (click)="close()">
+       (click)="startSearch()">
       <div>
         {{'MODAL_AUTO_SEARCH.START_SEARCH_BTN' | translate}}
       </div>

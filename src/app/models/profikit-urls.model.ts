@@ -1,6 +1,7 @@
 export interface ProfikitUrls {
   getProducts: string;
   getSettings: string;
+  startWebSearch: string;
   getProductById: string;
   getReducedProducts: string;
   assignProductsToCategory: string;
