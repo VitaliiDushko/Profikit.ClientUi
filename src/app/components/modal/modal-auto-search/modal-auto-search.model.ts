@@ -1,1 +1,3 @@
-export interface ModalAutoSearchModel {}
+export interface ModalAutoSearchModel {
+  productIds: string[] | undefined;
+}

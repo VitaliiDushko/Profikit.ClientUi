@@ -14,6 +14,20 @@
       <div [className]="'add-comp-link-button-text ' + selectedLanguage()">{{
         'PAGES.COMPETITORS_PRODUCTS.ADD_COMPETITOR_LINK' | translate }}</div>
     </a>
+    <a role="button"
+       [className]="'find-competitors ' + selectedLanguage()"
+       (click)="openAutoSearchModal()">
+      <div [className]="'find-competitors-text ' + selectedLanguage()">
+        <div>
+          {{ 'PAGES.COMPETITORS_PRODUCTS.FIND_COMPETITORS' | translate }}
+        </div>
+        <div style="display: flex;">
+          <img style="width: 20px;"
+               src="assets/icons/magic_stick_icon.svg"
+               alt="icon">
+        </div>
+      </div>
+    </a>
   </div>
   <div class="product_id_block">
     <p>{{ 'PAGES.COMPETITORS_PRODUCTS.PRODUCT_ID' | translate }}</p>

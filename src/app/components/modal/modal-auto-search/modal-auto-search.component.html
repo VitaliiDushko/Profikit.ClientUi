@@ -53,11 +53,11 @@
         </a>
       </div>
     </div>
-    <div *ngIf="!!errorMessage"
-         class="error-message">
-      {{ errorMessage | translate }}
-    </div>
     <div class="link-wrapper">
+      <div *ngIf="!!errorMessage"
+           class="error-message">
+        {{ errorMessage | translate }}
+      </div>
       <div *ngFor="let link of links; let i = index;"
            class="link-from-list">
         <div>

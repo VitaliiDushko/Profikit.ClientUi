@@ -83,6 +83,7 @@
       "TITLE": "Products",
       "BACK_TO_PRODUCTS": "Back to products",
       "ADD_COMPETITOR_LINK": "Add competitor link",
+      "FIND_COMPETITORS": "Find competitors",
       "PRODUCT_ID": "Product ID",
       "POSITION": "Position",
       "COMPETITOR": "Competitor",
@@ -250,6 +251,7 @@
     "ERRORS": {
       "EMPTY_LINK": "*link's input is empty",
       "INVALID_LINK": "*link is invalid",
+      "EMPY_PRIORITY_LIST": "*priority list could not be empty if only priority list is used for search",
       "LINK_IS_THERE": "*link is already in the list",
       "NO_COUNTRY": "*country is not selected"
     }

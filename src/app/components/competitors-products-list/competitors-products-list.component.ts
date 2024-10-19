@@ -40,6 +40,8 @@ import {
 import { ContextMenuComponent } from '../common/context-menu/context-menu.component';
 import { ModalConfirm } from '../modal/modal-confirm/modal-confirm.component';
 import { ModalConfirmModel } from '../modal/modal-confirm/modal-confirm.model';
+import { ModalAutoSearchComponent } from '../modal/modal-auto-search/modal-auto-search.component';
+import { ModalAutoSearchModel } from '../modal/modal-auto-search/modal-auto-search.model';
 
 @Component({
   selector: 'app-competitors-products-list',
@@ -149,6 +151,22 @@ export class CompetitorsProductsListComponent implements OnInit, OnDestroy {
         },
       ];
     });
+  }
+
+  openAutoSearchModal() {
+    this.modalService.open(
+      ModalAutoSearchComponent,
+      {
+        noCloseOnBackgroundClick: true,
+        tallMode: true,
+      },
+      {
+        productIds: [this.id()],
+      } as ModalAutoSearchModel,
+      () => {
+        console.log('Auto search modal closed');
+      }
+    );
   }
 
   ngOnDestroy() {

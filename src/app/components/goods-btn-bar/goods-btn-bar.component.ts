@@ -36,6 +36,7 @@ export class GoodsBtnBarComponent {
   totalPages = this.appStateStore.productsTotalPages;
   isSelectMode = this.appStateStore.isProductsSelectMode;
   totalSelected = this.productsStore.selectedCounter;
+  selectedProducts = this.productsStore.selectedGoods;
   selectedLanguage = this.appStateStore.selectedLanguage;
   subscriptions: Subscription[] = [];
 
@@ -89,14 +90,18 @@ export class GoodsBtnBarComponent {
     );
   }
 
-  openAutoSearchModal() {
+  openAutoSearchModal(forWholeProfile: boolean = false) {
     this.modalService.open(
       ModalAutoSearchComponent,
       {
         noCloseOnBackgroundClick: true,
         tallMode: true,
       },
-      {} as ModalAutoSearchModel,
+      {
+        productIds: forWholeProfile
+          ? undefined
+          : Object.keys(this.selectedProducts()),
+      } as ModalAutoSearchModel,
       () => {
         console.log('Auto search modal closed');
       }

@@ -133,6 +133,7 @@
       "TITLE": "Produkty",
       "BACK_TO_PRODUCTS": "Powrót do produktów",
       "ADD_COMPETITOR_LINK": "Dodaj link konkurenta",
+      "FIND_COMPETITORS": "Znajdź konkurentów",
       "PRODUCT_ID": "ID produktu",
       "POSITION": "Pozycja",
       "COMPETITOR": "Konkurent",
@@ -251,6 +252,7 @@
       "EMPTY_LINK": "*pole linku jest puste",
       "INVALID_LINK": "*nieprawidłowy link",
       "NO_COUNTRY": "*kraj nie został wybrany",
+      "EMPY_PRIORITY_LIST": "*lista priorytetów nie może być pusta, jeśli używana jest tylko lista priorytetów",
       "LINK_IS_THERE": "*link jest już na liście"
     }
   },

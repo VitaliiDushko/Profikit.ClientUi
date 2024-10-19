@@ -26,12 +26,6 @@ import { WebSearcherService } from '../../../services/web-searcher.service';
 export class ModalAutoSearchComponent
   implements IModal<ModalAutoSearchModel, boolean>, OnInit
 {
-  // languagesToSelect = computed(() => {
-  //   return this.languages().map((language) => ({
-  //     id: language,
-  //     value: this.getLanguageFullName(language),
-  //   }));
-  // });
   private readonly urlPattern = /^(http:\/\/|https:\/\/)/i;
   private readonly domainPattern = /^(?:https?:\/\/)?((?:[\w-]+\.)+[\w-]+)/i;
 
@@ -42,6 +36,7 @@ export class ModalAutoSearchComponent
   links: string[] = [];
   enteredLink: string = '';
   errorMessage = '';
+  productsIds: string[] | undefined = undefined;
   countryIsNotSelected = false;
   addOnlyIfInList: boolean = false;
   countries: Array<{ id: string; value: string }> = [];
@@ -57,27 +52,15 @@ export class ModalAutoSearchComponent
       value: (i + 1).toString(),
     }));
   }
-  // get btnText(): string {
-  //   return `MODAL_MANAGE_PROFILES.MODAL_ADD_EDIT_PROFILE.${
-  //     !this.existingId ? 'BTN_ADD' : 'BTN_SAVE'
-  //   }`;
-  // }
 
   constructor(
     private modalService: ModalService,
     private settingsService: SettingsService,
     private webSearchService: WebSearcherService
-  ) {
-    // effect(
-    //   () => {
-    //   },
-    //   { allowSignalWrites: true }
-    // );
-  }
+  ) {}
 
   ngOnInit() {
     this.settingsService.getSettings().subscribe((settings) => {
-      debugger;
       this.maxCompetitorsPerProduct = settings.maxCompetitorsPerProduct;
       this.countries = settings.countries.map((country) => ({
         id: country.id,
@@ -87,7 +70,10 @@ export class ModalAutoSearchComponent
     });
   }
 
-  setData(data: ModalAutoSearchModel): void {}
+  setData(data: ModalAutoSearchModel): void {
+    debugger;
+    this.productsIds = data?.productIds;
+  }
 
   getData(): boolean {
     return true;
@@ -129,7 +115,9 @@ export class ModalAutoSearchComponent
           countryId: this.selectedCountry.id,
           maxCompetitors: parseInt(this.selectedCompetitorsNumber.value),
           priorityList: this.links,
-          addOnlyIfInThePriorityList: this.addOnlyIfInList,
+          isPriorityDomainsOnly: this.addOnlyIfInList,
+          productsIds: this.productsIds,
+          forWholeProfile: !this.productsIds,
         })
         .subscribe({
           next: () => {
@@ -162,6 +150,10 @@ export class ModalAutoSearchComponent
       return false;
     }
     this.countryIsNotSelected = false;
+    if (this.addOnlyIfInList && !this.links?.length) {
+      this.errorMessage = 'MODAL_AUTO_SEARCH.ERRORS.EMPY_PRIORITY_LIST';
+      return false;
+    }
     return true;
   }
 }

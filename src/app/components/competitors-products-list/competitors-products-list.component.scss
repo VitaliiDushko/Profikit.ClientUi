@@ -70,6 +70,7 @@
   width: 175px;
   height: 40px;
   border-radius: 10px;
+  margin-right: 15px;
   background: #ffe7dc;
   display: flex;
   justify-content: center;
@@ -105,6 +106,51 @@
 .add-comp-link-button-text.bg,
 .add-comp-link-button-text.ru,
 .add-comp-link-button-text.ua {
+  font-weight: 500;
+}
+
+.find-competitors {
+  width: 190px;
+  height: 40px;
+  border-radius: 10px;
+  background: #ffe7dc;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: filter 0.2s ease;
+}
+
+.find-competitors.ru,
+.find-competitors.ua,
+.find-competitors.pl {
+  width: 210px;
+}
+
+.find-competitors.bg {
+  width: 225px;
+}
+
+.find-competitors:hover {
+  filter: brightness(94%);
+}
+
+.find-competitors-text {
+  color: #f04e04;
+  font-family: "Baloo2", "Roboto";
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 600;
+  display: flex;
+  line-height: normal;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: inherit;
+}
+
+.find-competitors-text.bg,
+.find-competitors-text.ru,
+.find-competitors-text.ua {
   font-weight: 500;
 }
 

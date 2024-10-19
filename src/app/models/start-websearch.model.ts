@@ -1,6 +1,8 @@
 export interface StartWebSearchModel {
   countryId: string; // Using string for Guid
   maxCompetitors: number;
-  addOnlyIfInThePriorityList: boolean;
+  isPriorityDomainsOnly: boolean;
   priorityList: string[];
+  productsIds: string[] | undefined;
+  forWholeProfile: boolean;
 }

@@ -25,7 +25,7 @@
     </a>
     <a role="button"
        class="square-pnl-btn"
-       (click)="openAutoSearchModal()">
+       (click)="openAutoSearchModal(true)">
       <div>
         <img src="assets/icons/magic_stick_icon.svg"
              alt="icon">
@@ -72,16 +72,30 @@
      class="btn-panel">
   <div class="left-select-btns">
     <a role="button"
-       class="square-pnl-btn blue">
+       class="square-pnl-btn">
       <div>
-        <img src="assets/icons/trademark_icon.svg"
+        <img src="assets/icons/funnel.svg"
+             style="margin-left: -2px;"
+             alt="icon">
+        <img style="margin-left: -11px;"
+             class="funnel-dot"
+             src="assets/icons/funnel-circle.svg"
              alt="icon">
       </div>
     </a>
     <a role="button"
-       class="square-pnl-btn blue">
+       class="square-pnl-btn">
       <div>
-        <img src="assets/icons/squares_circle_icon.svg"
+        <img src="assets/icons/sorting-arrows.svg"
+             alt="icon">
+      </div>
+    </a>
+    <a role="button"
+       class="square-pnl-btn"
+       [class.autosearch-disabled]="selectedCounter() === 0"
+       (click)="openAutoSearchModal()">
+      <div>
+        <img src="assets/icons/magic_stick_icon.svg"
              alt="icon">
       </div>
     </a>
@@ -100,6 +114,20 @@
     {{ 'PAGES.PRODUCTS.COMPONENTS.GOODS_BTN_BAR.SELECTED' | translate }}: {{totalSelected()}}
   </div>
   <div class="right-select-btns">
+    <a role="button"
+       class="square-pnl-btn blue">
+      <div>
+        <img src="assets/icons/trademark_icon.svg"
+             alt="icon">
+      </div>
+    </a>
+    <a role="button"
+       class="square-pnl-btn blue">
+      <div>
+        <img src="assets/icons/squares_circle_icon.svg"
+             alt="icon">
+      </div>
+    </a>
     <a role="button"
        class="square-pnl-btn blue"
        (click)="selectAllCardsOnPage()">
