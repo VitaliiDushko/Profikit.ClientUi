@@ -56,23 +56,8 @@ jobs:
           push: true
           build-args: |
             build_env=development
-          tags: registry.dev.profikit.com/profikit-clientui:${{ env.IMAGE_TAG }}
+          tags: registry.dev.profikit.com/profikit-clientui:superlatest
 
       - name: Clean up
         if: always()
         run: docker logout registry.dev.profikit.com
-
-      - name: Set up Kubectl
-        run: |
-          echo "${{ secrets.KUBECONFIG_BASE64 }}" | base64 -d > ${{ github.workspace }}/kubeconfig.yaml
-          echo "KUBECONFIG=${{ github.workspace }}/kubeconfig.yaml" >> $GITHUB_ENV
-
-      - name: Replace Version in Deployment Template
-        run: |
-          sed "s/{{VERSION}}/${{ env.VERSION }}/g" clientui-deployment-dev-template.yaml > clientui-deployment.yaml
-
-      - name: Deploy to Kubernetes
-        run: |
-          kubectl apply -f clientui-deployment.yaml --validate=false
-          kubectl apply -f clientui-service.yaml --validate=false
-          kubectl apply -f clientui-ingress-dev.yaml --validate=false
