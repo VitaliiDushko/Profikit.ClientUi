@@ -71,7 +71,6 @@ export class ModalAutoSearchComponent
   }
 
   setData(data: ModalAutoSearchModel): void {
-    debugger;
     this.productsIds = data?.productIds;
   }
 

@@ -35,12 +35,10 @@
 .buttons-and-search {
   display: flex;
   justify-content: start;
-  min-width: 387px;
   margin-left: 20px;
 }
 
 .buttons-and-search.row-view {
-  min-width: 387px;
 }
 
 .square-pnl-btn {
@@ -203,14 +201,14 @@
   display: flex;
   justify-content: start;
   align-items: center;
-  gap: 15px;
+  gap: 10px;
   margin-left: 20px;
 }
 
 .right-select-btns {
   display: flex;
   justify-content: end;
-  gap: 15px;
+  gap: 10px;
   align-items: center;
 }
 
@@ -244,7 +242,7 @@
 @media (max-width: 1500px) {
   .paginator {
     gap: 10px;
-    min-width: 350px;
+    min-width: fit-content;
   }
 }
 
@@ -255,5 +253,5 @@
   font-family: "Baloo2-SemiBold", "Roboto";
   font-size: 16px;
   color: #343434;
-  margin-right: 20px;
+  margin-right: 10px;
 }

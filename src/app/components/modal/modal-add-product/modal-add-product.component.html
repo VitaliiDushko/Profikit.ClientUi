@@ -29,7 +29,7 @@
                   [(ngModel)]="rawLinks"></textarea>
       </div>
     </div>
-    <div style="display: flex; flex-direction: column; margin-top: 25px; justify-content: space-between;">
+    <div style="display: flex; flex-direction: column; margin-top: 42px; justify-content: space-between; width: 100%;">
       <div (click)="!selectedFile && fileInput.click()"
            (dragover)="dragOver($event)"
            (dragleave)="dragLeave($event)"
@@ -37,24 +37,12 @@
            class="file-div"
            [class.not-allowed-cursor]="!!selectedFile"
            [class.file-dragged-over]="isFileDraggedOver">
-        <svg width="292"
-             height="292"
-             style="padding-top: 5px;
-                    padding-left: 5px;
-                    padding-right: 5px;"
-             xmlns="http://www.w3.org/2000/svg">
-          <!-- Outer image -->
+        <svg xmlns="http://www.w3.org/2000/svg">
           <image href="assets/icons/upload-links-square.svg"
-                 [class.blured-image-background]="!!selectedFile"
-                 width="292"
-                 height="292" />
-          <!-- Inner image positioned inside the outer one -->
+                 [class.blured-image-background]="!!selectedFile" 
+                 style="width: 100%;"/>
           <image href="assets/icons/upload-file-icon.svg"
-                 [class.blured-image]="!!selectedFile"
-                 x="75"
-                 y="75"
-                 width="152"
-                 height="152" />
+                 [class.blured-image]="!!selectedFile" />
         </svg>
       </div>
       <input type="file"
