@@ -4,10 +4,10 @@
 
 .modal-content {
   border-radius: 4px;
-  aspect-ratio: 90 / 49;
-  min-width: 65vw;
+  aspect-ratio: 62 / 120;
+  min-width: 84vw;
   overflow: hidden;
-  padding: 25px 30px 30px 30px;
+  padding: 10px 10px 10px 10px;
 }
 
 .modal-content.small-mode {
@@ -34,98 +34,115 @@
   padding: 25px;
 }
 
-@media (min-width: 1901px) {
+@media (orientation: landscape) {
   .modal-content {
-    min-width: 60vw;
-  }
-
-  .modal-content.small-mode {
-    min-width: 35vw;
-  }
-
-  .modal-content.short-mode {
-    min-width: 50vw;
-  }
-
-  .modal-content.middle-mode {
-    min-width: 35vw;
-  }
-}
-
-@media (max-width: 1900px) {
-  .modal-content {
-    min-width: 70vw;
-  }
-
-  .modal-content.small-mode {
-    min-width: 35vw;
-  }
-
-  .modal-content.short-mode {
-    min-width: 60vw;
-  }
-
-  .modal-content.middle-mode {
-    min-width: 45vw;
-  }
-  .modal-content.tall-mode{
-    min-width: 24vw;
-    max-width: none;
-    aspect-ratio: 52/70 ;
-  }
-}
-
-@media (max-width: 1600px) {
-  .modal-content {
-    min-width: 75vw;
-  }
-
-  .modal-content.small-mode {
-    min-width: 35vw;
-  }
-
-  .modal-content.short-mode {
-    min-width: 65vw;
-  }
-  .modal-content.middle-mode {
-    min-width: 50vw;
-  }
-}
-
-@media (max-width: 1480px) {
-  .modal-content {
-    min-width: 80vw;
-  }
-
-  .modal-content.small-mode {
-    min-width: 35vw;
-  }
-
-  .modal-content.short-mode {
-    min-width: 70vw;
-  }
-  .modal-content.middle-mode {
-    min-width: 55vw;
-  }
-}
-
-@media (max-width: 1390px) {
-  .modal-content {
+    aspect-ratio: 120 / 60;
     min-width: 85vw;
   }
+}
 
-  .modal-content.small-mode {
-    min-width: 35vw;
-  }
-
-  .modal-content.short-mode {
+@media (min-width: 30rem) {
+  .modal-content {
+    border-radius: 4px;
+    aspect-ratio: 90 / 49;
     min-width: 75vw;
-  }
-
-  .modal-content.middle-mode {
-    min-width: 60vw;
+    overflow: hidden;
+    padding: 25px 30px 30px 30px;
   }
 }
+
+// @media (min-width: 1901px) {
+//   .modal-content {
+//     min-width: 60vw;
+//   }
+
+//   .modal-content.small-mode {
+//     min-width: 35vw;
+//   }
+
+//   .modal-content.short-mode {
+//     min-width: 50vw;
+//   }
+
+//   .modal-content.middle-mode {
+//     min-width: 35vw;
+//   }
+// }
+
+// @media (max-width: 1900px) {
+//   .modal-content {
+//     min-width: 70vw;
+//   }
+
+//   .modal-content.small-mode {
+//     min-width: 35vw;
+//   }
+
+//   .modal-content.short-mode {
+//     min-width: 60vw;
+//   }
+
+//   .modal-content.middle-mode {
+//     min-width: 45vw;
+//   }
+//   .modal-content.tall-mode{
+//     min-width: 24vw;
+//     max-width: none;
+//     aspect-ratio: 52/70 ;
+//   }
+// }
+
+// @media (max-width: 1600px) {
+//   .modal-content {
+//     min-width: 75vw;
+//   }
+
+//   .modal-content.small-mode {
+//     min-width: 35vw;
+//   }
+
+//   .modal-content.short-mode {
+//     min-width: 65vw;
+//   }
+//   .modal-content.middle-mode {
+//     min-width: 50vw;
+//   }
+// }
+
+// @media (max-width: 1480px) {
+//   .modal-content {
+//     min-width: 80vw;
+//   }
+
+//   .modal-content.small-mode {
+//     min-width: 35vw;
+//   }
+
+//   .modal-content.short-mode {
+//     min-width: 70vw;
+//   }
+//   .modal-content.middle-mode {
+//     min-width: 55vw;
+//   }
+// }
+
+// @media (max-width: 1390px) {
+//   .modal-content {
+//     min-width: 85vw;
+//   }
+
+//   .modal-content.small-mode {
+//     min-width: 35vw;
+//   }
+
+//   .modal-content.short-mode {
+//     min-width: 75vw;
+//   }
+
+//   .modal-content.middle-mode {
+//     min-width: 60vw;
+//   }
+// }
 
 .modal-dialog-wrapper {
 }

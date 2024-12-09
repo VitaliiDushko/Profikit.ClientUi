@@ -21,15 +21,14 @@
   <div *ngIf="!isAutoMode"
        class="main-content-area-manually">
     <div class="caption-textarea-wrapper">
-      <div
-           style="font-family: 'Baloo2', 'Roboto'; font-size: 16px; font-weight: 600; margin-top: 16px; margin-bottom: 3px;">
+      <div class="textarea-caption">
         {{ 'PAGES.PRODUCTS.COMPONENTS.MODAL_ADD_PRODUCT.TYPE_IN_COMPETITOR' | translate }}</div>
       <div class="textarea-wrapper">
         <textarea class="links-textarea"
                   [(ngModel)]="rawLinks"></textarea>
       </div>
     </div>
-    <div style="display: flex; flex-direction: column; margin-top: 42px; justify-content: space-between; width: 100%;">
+    <div class="file-selector-wrapper">
       <div (click)="!selectedFile && fileInput.click()"
            (dragover)="dragOver($event)"
            (dragleave)="dragLeave($event)"
@@ -39,8 +38,8 @@
            [class.file-dragged-over]="isFileDraggedOver">
         <svg xmlns="http://www.w3.org/2000/svg">
           <image href="assets/icons/upload-links-square.svg"
-                 [class.blured-image-background]="!!selectedFile" 
-                 style="width: 100%;"/>
+                 [class.blured-image-background]="!!selectedFile"
+                 class="file-img" />
           <image href="assets/icons/upload-file-icon.svg"
                  [class.blured-image]="!!selectedFile" />
         </svg>
