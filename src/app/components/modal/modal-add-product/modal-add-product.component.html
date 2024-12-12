@@ -36,13 +36,8 @@
            class="file-div"
            [class.not-allowed-cursor]="!!selectedFile"
            [class.file-dragged-over]="isFileDraggedOver">
-        <svg xmlns="http://www.w3.org/2000/svg">
-          <image href="assets/icons/upload-links-square.svg"
-                 [class.blured-image-background]="!!selectedFile"
-                 class="file-img" />
-          <image href="assets/icons/upload-file-icon.svg"
-                 [class.blured-image]="!!selectedFile" />
-        </svg>
+        <img src="assets/icons/upload-file-icon.svg"
+             [class.blured-image]="!!selectedFile" />
       </div>
       <input type="file"
              #fileInput
