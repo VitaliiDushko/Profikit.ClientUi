@@ -323,11 +323,11 @@
 }
 
 .auto-text-1 {
-  display: flex;
+  display: inline-block;
 }
 
 .auto-text-2 {
-  display: flex;
+  display: inline-block;
   margin-top: 3px;
 }
 
@@ -352,7 +352,7 @@
   font-family: "Baloo2", "Roboto";
   font-weight: 600;
   font-size: 14px;
-  min-width: 500px;
+  width: 60vw;
 }
 
 .auto-enter-link {
