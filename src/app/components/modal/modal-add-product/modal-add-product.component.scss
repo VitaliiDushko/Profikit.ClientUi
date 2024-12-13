@@ -231,7 +231,7 @@
   margin: auto;
 }
 
-@media (min-width: 30rem) {
+@media (min-width: 30rem) and (orientation: landscape) {
   .modal-container {
     justify-content: start;
   }

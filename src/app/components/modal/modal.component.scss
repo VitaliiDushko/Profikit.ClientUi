@@ -34,6 +34,13 @@
   padding: 25px;
 }
 
+@media (orientation: portrait) {
+  .modal-content {
+    aspect-ratio: 105 / 120 !important;
+    min-width: 80vw !important;
+  }
+}
+
 @media (orientation: landscape) {
   .modal-content {
     aspect-ratio: 120 / 60;
@@ -41,13 +48,55 @@
   }
 }
 
-@media (min-width: 30rem) {
+@media (min-width: 30rem) and (orientation: landscape) {
   .modal-content {
     border-radius: 4px;
     aspect-ratio: 90 / 49;
     min-width: 75vw;
     overflow: hidden;
     padding: 25px 30px 30px 30px;
+  }
+}
+
+@media (max-width: 53rem) and (orientation: portrait) {
+  .modal-content {
+    aspect-ratio: 94 / 120 !important;
+    min-width: 80vw !important;
+  }
+}
+
+@media (max-width: 47.5rem) and (orientation: portrait) {
+  .modal-content {
+    aspect-ratio: 86 / 120 !important;
+    min-width: 83vw !important;
+  }
+}
+
+@media (max-width: 44rem) and (orientation: portrait) {
+  .modal-content {
+    aspect-ratio: 78 / 120 !important;
+  }
+}
+
+@media (max-width: 39rem) and (orientation: portrait) {
+  .modal-content {
+    aspect-ratio: 74 / 120 !important;
+  }
+}
+
+@media (max-width: 35rem) and (orientation: portrait) {
+  .modal-content {
+    min-width: 80vw !important;
+  }
+}
+
+@media (max-width: 30rem) and (orientation: portrait) {
+  .modal-content {
+    border-radius: 4px !important;
+    aspect-ratio: 70 / 130 !important;
+    min-width: 86vw !important;
+    overflow: hidden !important;
+    padding: 10px 10px 10px 10px !important;
   }
 }
 
