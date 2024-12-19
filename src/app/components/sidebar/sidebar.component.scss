@@ -1,22 +1,22 @@
 /* styles.css */
 @import "../../../shared.scss";
 
-.sidebar {
-  width: 290px;
-  padding-top: 25px;
-  position: fixed;
-  transition: width 0.5s ease-in-out;
-  left: 0;
-  top: 0;
-  z-index: 1020;
-  height: 100%;
-  border-right: 1px solid #e7e7e7;
-  overflow: visible;
-}
+// .sidebar {
+//   width: 290px;
+//   padding-top: 25px;
+//   position: fixed;
+//   transition: width 0.5s ease-in-out;
+//   left: 0;
+//   top: 0;
+//   z-index: 1020;
+//   height: 100%;
+//   border-right: 1px solid #e7e7e7;
+//   overflow: visible;
+// }
 
-.sidebar.collapsed {
-  width: 105px;
-}
+// .sidebar.collapsed {
+//   width: 105px;
+// }
 
 @media (max-width: 1750px) {
   .sidebar {
@@ -36,10 +36,16 @@
 }
 
 .collapse-icon {
-  margin-right: -12px;
+  margin-right: -32px;
   cursor: pointer;
   transition: transform 0.2s ease-in-out, margin-right 0.2s ease-in-out;
   /* Apply the transition effect */
+}
+
+@media (min-width: 30rem) {
+  .collapse-icon {
+    margin-right: -14px;
+  }
 }
 
 .collapse-icon.collapsed {
@@ -300,4 +306,50 @@
 .pencil-icon {
   width: 15px;
   margin-left: 10px;
+}
+
+.sidebar {
+  width: 290px;
+  padding-top: 25px;
+  position: fixed;
+  transition: width 0.5s ease-in-out, left 0.5s ease-in-out; /* Add transition for `left` */
+  left: 0;
+  top: 0;
+  z-index: 1020;
+  height: 100%;
+  border-right: 1px solid #e7e7e7;
+  overflow: visible;
+  background-color: white; /* Ensure it's visible over content */
+}
+
+.sidebar.collapsed {
+  width: 105px;
+}
+
+@media (max-width: 768px) {
+  /* Sidebar floating for mobile */
+  .sidebar {
+    left: -290px; /* Hide sidebar by default */
+    z-index: 1050; /* Ensure it floats above other content */
+  }
+
+  .sidebar.floating {
+    left: 0; /* Show sidebar when floating */
+  }
+
+  /* Optional: Add a backdrop to dim the main content */
+  .sidebar-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.5); /* Semi-transparent black */
+    z-index: 1049; /* Behind the sidebar but above content */
+    display: none; /* Hidden by default */
+  }
+
+  .sidebar-backdrop.visible {
+    display: block; /* Show when sidebar is visible */
+  }
 }

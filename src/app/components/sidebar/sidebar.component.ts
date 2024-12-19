@@ -20,6 +20,7 @@ import { ModalAddEditProfileModel } from '../modal/modal-add-edit-profile/modal-
 import { ModalManageProfilesComponent } from '../modal/modal-manage-profiles/modal-manage-profiles.component';
 import { ModalManageProfilesModel } from '../modal/modal-manage-profiles/modal-manage-profiles.model';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 
 @Component({
   selector: 'sidebar',
@@ -84,12 +85,19 @@ export class SidebarComponent implements OnInit {
   firstPartOfEmail: string = '';
   secondPartOfEmail: string = '';
   isProfileDropdownOpen = false;
+  isMobile = false;
   constructor(
     private readonly authService: AuthService,
-    private readonly changeDetectorRef: ChangeDetectorRef
+    private readonly changeDetectorRef: ChangeDetectorRef,
+    private breakpointObserver: BreakpointObserver
   ) {}
 
   async ngOnInit() {
+    this.breakpointObserver
+      .observe([Breakpoints.Handset])
+      .subscribe((result) => {
+        this.isMobile = result.matches;
+      });
     this.userProfile = await this.authService.getUserProfile();
     this.email = this.userProfile?.email || '';
     const temp = this.email.split('@');
@@ -149,10 +157,14 @@ export class SidebarComponent implements OnInit {
   }
 
   toogleSidebar() {
-    if (this.isProfileDropdownOpen) {
-      this.isProfileDropdownOpen = false;
+    if (this.isMobile) {
+      this.toggleFloatingSidebar();
+    } else {
+      if (this.isProfileDropdownOpen) {
+        this.isProfileDropdownOpen = false;
+      }
+      this.store.updateMenuState(!this.isMenuCollapsed());
     }
-    this.store.updateMenuState(!this.isMenuCollapsed());
   }
 
   logout() {
@@ -163,6 +175,22 @@ export class SidebarComponent implements OnInit {
     return `menu-anchor ${this.selectedLanguage()} ${
       this.store.currentPagePath().startsWith(route) ? 'selected' : ''
     }`;
+  }
+
+  toggleFloatingSidebar() {
+    if (this.isMobile) {
+      const sidebarElement = document.querySelector('.sidebar')!;
+      const backdropElement = document.querySelector('.sidebar-backdrop')!;
+      const isVisible = sidebarElement.classList.contains('floating');
+
+      if (isVisible) {
+        sidebarElement.classList.remove('floating');
+        backdropElement.classList.remove('visible');
+      } else {
+        sidebarElement.classList.add('floating');
+        backdropElement.classList.add('visible');
+      }
+    }
   }
 
   async getUserProfile(): Promise<string | undefined> {
