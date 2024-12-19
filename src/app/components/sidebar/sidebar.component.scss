@@ -18,6 +18,24 @@
 //   width: 105px;
 // }
 
+.sidebar {
+  width: 290px;
+  padding-top: 25px;
+  position: fixed;
+  transition: width 0.5s ease-in-out, left 0.5s ease-in-out; /* Add transition for `left` */
+  left: 0;
+  top: 0;
+  z-index: 1020;
+  height: 100%;
+  border-right: 1px solid #e7e7e7;
+  overflow: visible;
+  background-color: white; /* Ensure it's visible over content */
+}
+
+.sidebar.collapsed {
+  width: 105px;
+}
+
 @media (max-width: 1750px) {
   .sidebar {
     width: 240px;
@@ -308,28 +326,23 @@
   margin-left: 10px;
 }
 
-.sidebar {
-  width: 290px;
-  padding-top: 25px;
-  position: fixed;
-  transition: width 0.5s ease-in-out, left 0.5s ease-in-out; /* Add transition for `left` */
-  left: 0;
-  top: 0;
-  z-index: 1020;
-  height: 100%;
-  border-right: 1px solid #e7e7e7;
-  overflow: visible;
-  background-color: white; /* Ensure it's visible over content */
-}
-
-.sidebar.collapsed {
-  width: 105px;
-}
+// .sidebar {
+//   width: 290px;
+//   padding-top: 25px;
+//   position: fixed;
+//   transition: width 0.5s ease-in-out;
+//   left: 0;
+//   top: 0;
+//   z-index: 1020;
+//   height: 100%;
+//   border-right: 1px solid #e7e7e7;
+//   overflow: visible;
+// }
 
 @media (max-width: 768px) {
   /* Sidebar floating for mobile */
   .sidebar {
-    left: -290px; /* Hide sidebar by default */
+    left: -240px; /* Hide sidebar by default */
     z-index: 1050; /* Ensure it floats above other content */
   }
 

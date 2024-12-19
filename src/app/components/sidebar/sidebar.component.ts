@@ -97,6 +97,12 @@ export class SidebarComponent implements OnInit {
       .observe([Breakpoints.Handset])
       .subscribe((result) => {
         this.isMobile = result.matches;
+        if (this.isMobile) {
+          this.toogleSidebar();
+          setTimeout(() => {
+            this.toogleSidebar();
+          });
+        }
       });
     this.userProfile = await this.authService.getUserProfile();
     this.email = this.userProfile?.email || '';
