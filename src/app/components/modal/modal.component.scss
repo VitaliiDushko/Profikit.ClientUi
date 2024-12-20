@@ -28,9 +28,9 @@
 }
 
 .modal-content.tall-mode {
-  aspect-ratio: 52 / 60;
-  min-width: 24vw;
-  max-width: 24vw;
+  max-height: 90vh;
+  min-height: 90vh;
+  aspect-ratio: 50 / 100;
   padding: 25px;
 }
 
