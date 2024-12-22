@@ -94,14 +94,12 @@ export class SidebarComponent implements OnInit {
 
   async ngOnInit() {
     this.breakpointObserver
-      .observe([Breakpoints.Handset])
+      .observe([Breakpoints.Handset, '(max-width: 1160px)']) // Add a custom breakpoint
       .subscribe((result) => {
-        this.isMobile = result.matches;
-        if (this.isMobile) {
+        const breakpoints = result.breakpoints;
+        this.isMobile = breakpoints[Breakpoints.Handset];
+        if (breakpoints['(max-width: 1160px)'] && !this.isMenuCollapsed()) {
           this.toogleSidebar();
-          setTimeout(() => {
-            this.toogleSidebar();
-          });
         }
       });
     this.userProfile = await this.authService.getUserProfile();

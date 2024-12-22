@@ -8,6 +8,12 @@
   position: relative;
 }
 
+@media (max-width: 1020px) {
+  .goods-grid-layout {
+    padding-top: 165px;
+  }
+}
+
 .goods-container {
   padding: 10px;
   padding-top: 0;
