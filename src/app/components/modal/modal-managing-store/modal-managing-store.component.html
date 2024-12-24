@@ -3,7 +3,10 @@
           style="right: 20px; top: 20px;"
           (click)="close()">&times;</button>
   <div class="title">
-    <h2>{{modalName}}&nbsp;&nbsp;'{{domainName}}'</h2>
+    <h2>{{modalName}}</h2>
+    <div>
+      <h2>'{{domainName}}'</h2>
+    </div>
   </div>
   <div class="main-content-area-manually">
     <div></div>
@@ -43,7 +46,7 @@
         {{ errorMessage }}
       </div>
     </div>
-    <div style="margin-bottom: 30px; display: flex;">
+    <div>
       <a role="button"
          (click)="updateCompetitorOrStore()"
          [class.margined]="isLoading"

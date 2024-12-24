@@ -149,7 +149,7 @@
     "COMPETITORS": {
       "TITLE": "Competitors",
       "ADD_COMPETITOR_BTN": "Add Competitor",
-      "REMOVAL_MESSAGE:": "Are you sure you want to remove this competitor and all associated products?",
+      "REMOVAL_MESSAGE": "Are you sure you want to remove this competitor and all associated products?",
       "TABLE_HEADERS": {
         "COMPETITOR": "Competitor",
         "NUMBER_OF_PRODUCTS": "Number of products",

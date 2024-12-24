@@ -8,14 +8,14 @@
 .title {
   display: flex;
   align-items: center;
-  justify-content: center;
+  flex-direction: column;
 }
 
 .title h2 {
   margin: 0;
   font-family: "Baloo2-SemiBold", "Roboto";
   // letter-spacing: 0.5px;
-  font-size: 20px;
+  font-size: 18px;
   color: #343434;
 }
 
@@ -136,7 +136,7 @@
 
 .main-content-area-manually {
   display: flex;
-  flex: 0 0 100%;
+  height: 100%;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
