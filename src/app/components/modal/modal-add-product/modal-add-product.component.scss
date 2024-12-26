@@ -121,6 +121,12 @@
   filter: brightness(94%);
 }
 
+@media (max-width: 1150px) and (orientation: landscape) {
+  .btn-add-products.scrape-products {
+    margin-bottom: 20px;
+  }
+}
+
 .links-textarea {
   width: calc(100% - 40px);
   height: calc(100% - 40px);
@@ -320,6 +326,8 @@
   font-family: "Baloo2", "Roboto";
   font-weight: 600;
   font-size: 16px;
+  display: flex;
+  flex-direction: column;
 }
 
 .auto-text-1 {
