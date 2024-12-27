@@ -23,6 +23,7 @@ export type AppState = {
   competitorsProductFilter: string;
   isProductsSelectMode: boolean;
   isMenuCollapsed: boolean;
+  isMenuCollapsedProgrammatically: boolean;
   isProductList: boolean;
   isLoadingWithSpinner: boolean;
   selectedLanguage: Languages;
@@ -51,6 +52,7 @@ const initialState: AppState = {
   competitorsProductFilter: '',
   isProductsSelectMode: false,
   isMenuCollapsed: false,
+  isMenuCollapsedProgrammatically: false,
   isProductList: false,
   isLoadingWithSpinner: false,
   selectedLanguage: Languages.EN,
@@ -183,12 +185,18 @@ export const AppStateStore = signalStore(
         };
       });
     },
-    updateMenuState(isCollapsed: boolean): void {
+    updateMenuState(
+      isCollapsed: boolean,
+      isProgrammatically: boolean = false
+    ): void {
       console.log('updateMenuState:', isCollapsed);
       patchState(store, (state) => {
         const newState = {
           ...state,
           isMenuCollapsed: isCollapsed,
+          isMenuCollapsedProgrammatically:
+            (isCollapsed && isProgrammatically) ||
+            state.isMenuCollapsedProgrammatically,
         };
         localStorage.setItem(ProfikitAppState, JSON.stringify(newState));
         return newState;

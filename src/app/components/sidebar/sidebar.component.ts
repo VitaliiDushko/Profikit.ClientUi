@@ -84,6 +84,7 @@ export class SidebarComponent implements OnInit {
   isMenuCollapsed = this.store.isMenuCollapsed;
   firstPartOfEmail: string = '';
   secondPartOfEmail: string = '';
+  isMenuCollapsedProgrammatically = this.store.isMenuCollapsedProgrammatically;
   isProfileDropdownOpen = false;
   isMobile = false;
   constructor(
@@ -98,8 +99,12 @@ export class SidebarComponent implements OnInit {
       .subscribe((result) => {
         const breakpoints = result.breakpoints;
         this.isMobile = breakpoints[Breakpoints.Handset];
-        if (breakpoints['(max-width: 1160px)'] && !this.isMenuCollapsed()) {
-          this.toogleSidebar();
+        if (
+          !this.isMenuCollapsedProgrammatically() &&
+          breakpoints['(max-width: 1160px)'] &&
+          !this.isMenuCollapsed()
+        ) {
+          this.toogleSidebar(true);
         }
       });
     this.userProfile = await this.authService.getUserProfile();
@@ -160,14 +165,17 @@ export class SidebarComponent implements OnInit {
     );
   }
 
-  toogleSidebar() {
+  toogleSidebar(toogleProgrammatically: boolean = false) {
     if (this.isMobile) {
       this.toggleFloatingSidebar();
     } else {
       if (this.isProfileDropdownOpen) {
         this.isProfileDropdownOpen = false;
       }
-      this.store.updateMenuState(!this.isMenuCollapsed());
+      this.store.updateMenuState(
+        !this.isMenuCollapsed(),
+        toogleProgrammatically
+      );
     }
   }
 

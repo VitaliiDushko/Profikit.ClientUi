@@ -119,9 +119,10 @@
 
 .title {
   margin-left: 20px;
-  max-width: calc(100% - 350px);
+  max-width: calc(100% - 290px);
   display: flex;
   margin-top: 3px;
+  max-height: 40px;
 }
 
 .subtitle {
@@ -163,7 +164,7 @@
 
 .search-box-wrapper {
   margin-left: -8px;
-  margin-right: auto;
+  // margin-right: auto;
 }
 
 .search-box {
@@ -183,6 +184,12 @@
   font-weight: 400;
   line-height: normal;
   transition: filter 0.2s ease;
+}
+
+@media (max-width: 1130px) {
+  .search-box {
+    width: 190px;
+  }
 }
 
 .search-box-icon {
@@ -210,6 +217,14 @@ input.search-box:focus {
   font-style: normal;
   font-weight: 400;
   line-height: normal;
+}
+
+.title-plus-search {
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  flex-wrap: wrap;
+  width: 100%;
 }
 
 // .spinner-container {
