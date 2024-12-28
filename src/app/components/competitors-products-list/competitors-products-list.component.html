@@ -64,6 +64,7 @@
     </div>
   </div>
   <div class="table-header-filler"
+       [class.no-tall-card]="isMobile"
        [class.menu-collapsed]="isMenuCollapsed()">
 
   </div>
@@ -140,6 +141,7 @@
     </div>
   </div>
   <good-card-tall [goodId]="id()"
+                  *ngIf="!isMobile"
                   (openMenuForId)="openContextMenuForOwnProduct($event.event)"
                   class="good-tall-card"></good-card-tall>
   <!-- to hide card <good-card-tall [@dumbParent] *ngIf="isCardVisible" [goodId]="id" class="good-tall-card"></good-card-tall> -->

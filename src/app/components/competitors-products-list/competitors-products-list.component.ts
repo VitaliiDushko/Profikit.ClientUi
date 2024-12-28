@@ -42,6 +42,7 @@ import { ModalConfirm } from '../modal/modal-confirm/modal-confirm.component';
 import { ModalConfirmModel } from '../modal/modal-confirm/modal-confirm.model';
 import { ModalAutoSearchComponent } from '../modal/modal-auto-search/modal-auto-search.component';
 import { ModalAutoSearchModel } from '../modal/modal-auto-search/modal-auto-search.model';
+import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 
 @Component({
   selector: 'app-competitors-products-list',
@@ -95,7 +96,7 @@ export class CompetitorsProductsListComponent implements OnInit, OnDestroy {
   showHideLabel: string = 'show card';
   products = this.store.entities;
   menuItems: any[] = [];
-
+  isMobile = false;
   filteredProducts = computed(() => {
     const f = this.filter();
     console.log('FILTER COMPETITORS_PRODUCTS', f);
@@ -111,7 +112,10 @@ export class CompetitorsProductsListComponent implements OnInit, OnDestroy {
     return this.products();
   });
 
-  constructor(private cdr: ChangeDetectorRef) {
+  constructor(
+    private cdr: ChangeDetectorRef,
+    private breakpointObserver: BreakpointObserver
+  ) {
     effect(() => {
       const productId = this.id();
       if (productId && this.userStore.selectedProfileId()) {
@@ -138,6 +142,19 @@ export class CompetitorsProductsListComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit() {
+    this.breakpointObserver
+      .observe([Breakpoints.Handset, '(max-width: 1215px)']) // Add a custom breakpoint
+      .subscribe((result) => {
+        console.log('Breakpoints', result.breakpoints);
+        const breakpoints = result.breakpoints;
+        const oldValue = this.isMobile;
+        this.isMobile = breakpoints['(max-width: 1215px)'];
+        if (oldValue !== this.isMobile) {
+          this.cdr.detectChanges();
+        }
+        console.log('isMobile', this.isMobile);
+        console.log('breakpoints', breakpoints['(max-width: 1215px)']);
+      });
     this.route.paramMap.subscribe((params) => {
       this.id.set(params.get('id'));
     });

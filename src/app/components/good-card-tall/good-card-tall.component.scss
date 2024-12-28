@@ -12,6 +12,12 @@
   align-items: center;
 }
 
+@media (max-width: 1350px) {
+  .good-tall-card {
+    width: 249px;
+  }
+}
+
 .good-tcard-header {
   height: 40px;
   background-color: $light-orange;

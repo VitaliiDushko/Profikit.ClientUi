@@ -204,6 +204,10 @@
   padding-top: 160px;
 }
 
+.main-container.no-tall-card {
+  padding-top: 25px;
+}
+
 .table {
   display: grid;
   grid-template-columns:
@@ -222,6 +226,12 @@
   justify-content: end;
   margin-top: -35px;
   z-index: 350;
+}
+
+@media (max-width: 1350px) {
+  .good-tall-card {
+    flex: 1 0 249px;
+  }
 }
 
 .table-header-wrapper2 {
@@ -271,6 +281,12 @@
 .table-header-filler {
   width: 329px;
   transition: width 0.5s ease-in-out;
+}
+
+@media (max-width: 1215px) {
+  .table-header-filler.no-tall-card {
+    width: 20px !important;
+  }
 }
 
 @media (max-width: 1750px) {
