@@ -136,34 +136,38 @@
         </div>
       </div>
       <div class="min-max-average-row">
-        <div class="min-max-average-row-2">
+        <div class="min-max-average-row-2 baloo2-semibold-16">
           <span class="baloo2-medium-16 color-dark-gray">{{ 'PAGES.COMPETITORS_PRODUCTS.PRODUCT_CARD.MIN_MAX' |
             translate }}:</span>
-          <span>{{good()?.minPrice}}/{{good()?.maxPrice}}</span>
+          <span class="color-regular-orange">{{good()?.minPrice}}</span><span
+                class="min-max-price-delimiter">/</span><span class="color-red-orange">{{good()?.maxPrice}}</span>
         </div>
-        <div>
+        <div class="min-max-average-row-2 baloo2-semibold-16">
           <span class="baloo2-medium-16 color-dark-gray">{{ 'PAGES.COMPETITORS_PRODUCTS.PRODUCT_CARD.AVERAGE' |
             translate }}:</span>
-          <span>{{good()?.averagePrice}}</span>
+          <span class="color-regular-orange">{{good()?.averagePrice}}</span>
         </div>
       </div>
       <div class="percentage-deviation-row">
-        <div>
+        <div class="baloo2-semibold-16">
           <span class="baloo2-medium-16 color-dark-gray">{{ 'PAGES.COMPETITORS_PRODUCTS.PRODUCT_CARD.MIN' | translate
             }}:</span>
-          <span>{{ good()?.minPriceDev !== undefined && good()?.minPriceDev! > 0 ? '+' + good()?.minPriceDev :
+          <span class="color-regular-orange">{{ good()?.minPriceDev !== undefined && good()?.minPriceDev! > 0 ? '+' +
+            good()?.minPriceDev :
             good()?.minPriceDev ?? 'N/A' }}%</span>
         </div>
-        <div>
+        <div class="baloo2-semibold-16">
           <span class="baloo2-medium-16 color-dark-gray">{{ 'PAGES.COMPETITORS_PRODUCTS.PRODUCT_CARD.MAX' | translate
             }}:</span>
-          <span>{{ good()?.maxPriceDev !== undefined && good()?.maxPriceDev! > 0 ? '+' + good()?.maxPriceDev :
+          <span class="color-red-orange">{{ good()?.maxPriceDev !== undefined && good()?.maxPriceDev! > 0 ? '+' +
+            good()?.maxPriceDev :
             good()?.maxPriceDev ?? 'N/A' }}%</span>
         </div>
-        <div>
+        <div class="baloo2-semibold-16">
           <span class="baloo2-medium-16 color-dark-gray">{{ 'PAGES.COMPETITORS_PRODUCTS.PRODUCT_CARD.AVERAGE' |
             translate }}:</span>
-          <span>{{ good()?.averagePriceDev !== undefined && good()?.averagePriceDev! > 0 ? '+' + good()?.averagePriceDev
+          <span class="avg-per-row">{{ good()?.averagePriceDev !== undefined && good()?.averagePriceDev! > 0 ?
+            '+' + good()?.averagePriceDev
             : good()?.averagePriceDev ?? 'N/A' }}%</span>
         </div>
       </div>

@@ -220,10 +220,20 @@
 
 .price-info-row {
   margin: 0px 20px 0px 30px;
+  width: calc(100% - 30px);
+  display: flex;
+  justify-content: space-between;
 }
 
 .ranking-info-row {
   margin: 0px 20px 0px 30px;
+  width: calc(100% - 30px);
+  display: flex;
+  justify-content: space-between;
+}
+
+.ranking-info-row span {
+  padding-top: 2px;
 }
 
 .image-container.mobile {
@@ -246,4 +256,20 @@
 }
 
 .min-max-average-row-2 {
+  margin: 0px 20px 0px 30px;
+  width: calc(100% - 30px);
+  display: flex;
+  justify-content: space-between;
+}
+
+.avg-per-row {
+  color: #bb1133;
+}
+
+.percentage-deviation-row {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: start;
+  gap: 3px;
 }
