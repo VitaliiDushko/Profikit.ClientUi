@@ -43,6 +43,7 @@ import { TranslateModule } from '@ngx-translate/core';
 })
 export class GoodCardTallComponent {
   @Input() goodId: string | null = null;
+  @Input() isMobile: boolean = false;
   readonly store = inject(CompetitorsProductsStore);
   ownProduct = this.store.ownProduct;
   @Output() openMenuForId = new EventEmitter<{

@@ -1,5 +1,6 @@
 <div [@fadeInOut]
-     class="good-tall-card">
+     class="good-tall-card"
+     *ngIf="!isMobile">
   <div class="good-tcard-header">
     <span class="good-tcard-header-text">
       {{ 'PAGES.COMPETITORS_PRODUCTS.PRODUCT_CARD.PRODUCT_DETAILS' | translate }}
@@ -98,6 +99,72 @@
         <div class="min-max-average-percentage-cell-number baloo2-semibold-16 color-light-scarlet margin-top-11">
           {{ good()?.averagePriceDev !== undefined && good()?.averagePriceDev! > 0 ? '+' + good()?.averagePriceDev :
           good()?.averagePriceDev }}%
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div *ngIf="isMobile"
+     class="good-row-card">
+  <div class="good-row-content">
+    <div class="image-container mobile">
+      <img [src]="good()?.linkToImage"
+           alt="image">
+    </div>
+    <div class="good-row-details">
+      <div class="brand-category-row">
+        <div class="brand-category mobile">{{good()?.brand}}</div>
+        <div class="brand-category mobile">{{good()?.category}}</div>
+      </div>
+      <div class="price-details-row">
+        <div class="price-info-row">
+          <span class="baloo2-medium-16 color-dark-gray">{{ 'PAGES.COMPETITORS_PRODUCTS.PRODUCT_CARD.YOUR_PRICE' |
+            translate }}:</span>
+          <span class="baloo2-semibold-16 good-clientpricevalue mobile"
+                [ngClass]="{'product-unavailable': good()?.ownProductIsAvailable === false}">
+            <ng-container *ngIf="good()?.ownProductIsAvailable === false">
+              <img src="assets/icons/unavailable-product.svg"
+                   alt="N/A">
+            </ng-container>
+            {{good()?.clientPrice}}
+          </span>
+        </div>
+        <div class="ranking-info-row">
+          <span class="baloo2-medium-16 color-dark-gray">{{
+            'PAGES.COMPETITORS_PRODUCTS.PRODUCT_CARD.YOUR_POSITION' | translate }}:</span>
+          <span class="baloo2-bold-18 color-red-orange">{{good()?.ranking}} of {{good()?.numberOfGoods}}</span>
+        </div>
+      </div>
+      <div class="min-max-average-row">
+        <div class="min-max-average-row-2">
+          <span class="baloo2-medium-16 color-dark-gray">{{ 'PAGES.COMPETITORS_PRODUCTS.PRODUCT_CARD.MIN_MAX' |
+            translate }}:</span>
+          <span>{{good()?.minPrice}}/{{good()?.maxPrice}}</span>
+        </div>
+        <div>
+          <span class="baloo2-medium-16 color-dark-gray">{{ 'PAGES.COMPETITORS_PRODUCTS.PRODUCT_CARD.AVERAGE' |
+            translate }}:</span>
+          <span>{{good()?.averagePrice}}</span>
+        </div>
+      </div>
+      <div class="percentage-deviation-row">
+        <div>
+          <span class="baloo2-medium-16 color-dark-gray">{{ 'PAGES.COMPETITORS_PRODUCTS.PRODUCT_CARD.MIN' | translate
+            }}:</span>
+          <span>{{ good()?.minPriceDev !== undefined && good()?.minPriceDev! > 0 ? '+' + good()?.minPriceDev :
+            good()?.minPriceDev ?? 'N/A' }}%</span>
+        </div>
+        <div>
+          <span class="baloo2-medium-16 color-dark-gray">{{ 'PAGES.COMPETITORS_PRODUCTS.PRODUCT_CARD.MAX' | translate
+            }}:</span>
+          <span>{{ good()?.maxPriceDev !== undefined && good()?.maxPriceDev! > 0 ? '+' + good()?.maxPriceDev :
+            good()?.maxPriceDev ?? 'N/A' }}%</span>
+        </div>
+        <div>
+          <span class="baloo2-medium-16 color-dark-gray">{{ 'PAGES.COMPETITORS_PRODUCTS.PRODUCT_CARD.AVERAGE' |
+            translate }}:</span>
+          <span>{{ good()?.averagePriceDev !== undefined && good()?.averagePriceDev! > 0 ? '+' + good()?.averagePriceDev
+            : good()?.averagePriceDev ?? 'N/A' }}%</span>
         </div>
       </div>
     </div>

@@ -1,5 +1,6 @@
 <div [@fadeInOut]
      class="btn-wrapper"
+     [class.mobile]="isMobile"
      [class.menu-collapsed]="isMenuCollapsed()">
   <div class="control_buttons">
     <a role="button"
@@ -44,33 +45,44 @@
   </div>
 </div>
 <div class="table-header-wrapper"
+     style="display: flex; flex-direction: column;"
      [class.menu-collapsed]="isMenuCollapsed()">
-  <div class="table-header-wrapper2">
-    <div class="table-header">
-      <div class="header-item"></div>
-      <div class="header-item"
-           (click)="sortData('position')">{{ 'PAGES.COMPETITORS_PRODUCTS.POSITION' | translate }}</div>
-      <div class="header-item"
-           (click)="sortData('competitor')">{{ 'PAGES.COMPETITORS_PRODUCTS.COMPETITOR' | translate }}</div>
-      <div class="header-item"
-           (click)="sortData('price')">{{ 'PAGES.COMPETITORS_PRODUCTS.PRICE' | translate }}</div>
-      <div class="header-item"
-           (click)="sortData('difference')">{{ 'PAGES.COMPETITORS_PRODUCTS.DIFFERENCE' | translate }}</div>
-      <div class="header-item"
-           (click)="sortData('available')">{{ 'PAGES.COMPETITORS_PRODUCTS.AVAILABLE' | translate }}</div>
-      <div class="header-item"
-           (click)="sortData('lastUpdate')">{{ 'PAGES.COMPETITORS_PRODUCTS.LAST_UPDATE' | translate }}</div>
-      <div class="header-item">{{ 'PAGES.COMPETITORS_PRODUCTS.ACTIONS' | translate }}</div>
+  <good-card-tall [goodId]="id()"
+                  *ngIf="isMobile"
+                  [isMobile]="isMobile"
+                  class="mobile-good-tall-card"
+                  (openMenuForId)="openContextMenuForOwnProduct($event.event)">
+  </good-card-tall>
+  <div style="display: flex; width: 100%;">
+    <div class="table-header-wrapper2">
+      <div class="table-header">
+        <div class="header-item"></div>
+        <div class="header-item"
+             (click)="sortData('position')">{{ 'PAGES.COMPETITORS_PRODUCTS.POSITION' | translate }}</div>
+        <div class="header-item"
+             (click)="sortData('competitor')">{{ 'PAGES.COMPETITORS_PRODUCTS.COMPETITOR' | translate }}</div>
+        <div class="header-item"
+             (click)="sortData('price')">{{ 'PAGES.COMPETITORS_PRODUCTS.PRICE' | translate }}</div>
+        <div class="header-item"
+             (click)="sortData('difference')">{{ 'PAGES.COMPETITORS_PRODUCTS.DIFFERENCE' | translate }}</div>
+        <div class="header-item"
+             (click)="sortData('available')">{{ 'PAGES.COMPETITORS_PRODUCTS.AVAILABLE' | translate }}</div>
+        <div class="header-item"
+             (click)="sortData('lastUpdate')">{{ 'PAGES.COMPETITORS_PRODUCTS.LAST_UPDATE' | translate }}</div>
+        <div class="header-item">{{ 'PAGES.COMPETITORS_PRODUCTS.ACTIONS' | translate }}</div>
+      </div>
+    </div>
+    <div class="table-header-filler"
+         [class.no-tall-card]="isMobile"
+         [class.menu-collapsed]="isMenuCollapsed()">
+
     </div>
   </div>
-  <div class="table-header-filler"
-       [class.no-tall-card]="isMobile"
-       [class.menu-collapsed]="isMenuCollapsed()">
-
-  </div>
 </div>
-<div class="main-container">
-  <div class="table">
+<div class="main-container"
+     [class.no-tall-card]="isMobile">
+  <div class="table"
+       [class.no-tall-card]="isMobile">
     <div class="table-row"
          *ngFor="let item of filteredProducts(); let i = index;">
       <div class="row-item row-item-left"
