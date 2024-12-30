@@ -21,7 +21,7 @@
   <div *ngIf="!isAutoMode"
        class="main-content-area-manually">
     <div class="caption-textarea-wrapper">
-      <div class="textarea-caption">
+      <div [className]="'textarea-caption ' + selectedLanguage()">
         {{ 'PAGES.PRODUCTS.COMPONENTS.MODAL_ADD_PRODUCT.TYPE_IN_COMPETITOR' | translate }}</div>
       <div class="textarea-wrapper">
         <textarea class="links-textarea"
@@ -59,7 +59,7 @@
   </div>
   <div *ngIf="isAutoMode"
        class="main-content-area-auto">
-    <div class="auto-text-wrapper">
+    <div [className]="'auto-text-wrapper ' + selectedLanguage()">
       <div class="auto-text-1">
         <img src="assets/icons/exclamation_mark_icon.svg"
              class="excl-mark-icon"
@@ -76,7 +76,7 @@
            [routerLink]="['/analytics']">{{ 'PAGES.PRODUCTS.COMPONENTS.MODAL_ADD_PRODUCT.SUPPORT' | translate }}</a>.
       </div>
     </div>
-    <div class="auto-link-and-input">
+    <div [className]="'auto-link-and-input ' + selectedLanguage()">
       <div class="auto-enter-link">
         <img src="assets/icons/chain_icon.svg"
              class="chain-icon"

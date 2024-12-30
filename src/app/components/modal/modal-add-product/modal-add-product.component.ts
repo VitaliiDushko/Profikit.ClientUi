@@ -8,6 +8,7 @@ import { IModal } from '../modal-data.interface';
 import { ModalAddProductModel } from './modal-add-product.model';
 import { RouterLink } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
+import { AppStateStore } from '../../../store/app-state.store';
 
 @Component({
   selector: 'modal-add-product',
@@ -26,7 +27,9 @@ export class ModalAddProductComponent
   links: string[] = [];
   selectedFile: File | undefined = undefined;
   isFileDraggedOver: boolean = false;
-  private userStore = inject(UserStore);
+  private readonly userStore = inject(UserStore);
+  private readonly appStateStore = inject(AppStateStore);
+  selectedLanguage = this.appStateStore.selectedLanguage;
 
   constructor(
     private modalService: ModalService,

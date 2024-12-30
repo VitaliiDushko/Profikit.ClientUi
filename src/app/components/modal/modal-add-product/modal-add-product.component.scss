@@ -226,6 +226,12 @@
   margin-bottom: 3px;
 }
 
+.textarea-caption.ru,
+.textarea-caption.ua,
+.textarea-caption.bg {
+  font-weight: 500;
+}
+
 .main-content-area-manually {
   display: flex;
   flex-direction: column;
@@ -330,6 +336,12 @@
   flex-direction: column;
 }
 
+.auto-text-wrapper.ru,
+.auto-text-wrapper.bg,
+.auto-text-wrapper.ua {
+  font-weight: 500;
+}
+
 .auto-text-1 {
   display: inline-block;
 }
@@ -361,6 +373,12 @@
   font-weight: 600;
   font-size: 14px;
   width: 60vw;
+}
+
+.auto-link-and-input.ru,
+.auto-link-and-input.ua,
+.auto-link-and-input.bg {
+  font-weight: 500;
 }
 
 .auto-enter-link {
