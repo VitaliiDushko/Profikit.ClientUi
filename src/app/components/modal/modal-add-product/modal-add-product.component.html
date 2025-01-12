@@ -87,10 +87,15 @@
              [(ngModel)]="urlToScrape"
              placeholder="https://mywebsite.com" />
     </div>
-    <a role="button"
-       (click)="scrapeAndParseLink()"
-       class="btn-add-products scrape-products">
-      {{ 'PAGES.PRODUCTS.COMPONENTS.MODAL_ADD_PRODUCT.SCRAPE_PRODUCTS' | translate }}
-    </a>
+    <div class="btn-wrapper">
+      <a role="button"
+         (click)="scrapeAndParseLink()"
+         [class.spinner-running]="isLoading"
+         class="btn-add-products scrape-products">
+        {{ 'PAGES.PRODUCTS.COMPONENTS.MODAL_ADD_PRODUCT.SCRAPE_PRODUCTS' | translate }}
+      </a>
+      <div class="spinner"
+           *ngIf="isLoading"></div>
+    </div>
   </div>
 </div>

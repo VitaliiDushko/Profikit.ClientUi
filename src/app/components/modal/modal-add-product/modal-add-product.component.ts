@@ -27,6 +27,7 @@ export class ModalAddProductComponent
   links: string[] = [];
   selectedFile: File | undefined = undefined;
   isFileDraggedOver: boolean = false;
+  isLoading = false;
   private readonly userStore = inject(UserStore);
   private readonly appStateStore = inject(AppStateStore);
   selectedLanguage = this.appStateStore.selectedLanguage;
@@ -64,6 +65,7 @@ export class ModalAddProductComponent
   }
 
   parseLinks() {
+    this.isLoading = true;
     this.links = this.rawLinks.split('\n');
     this.linksService
       .addLinks({
@@ -78,6 +80,7 @@ export class ModalAddProductComponent
           this.fileInput.nativeElement.value = '';
           this.selectedFile = undefined;
           console.log(res);
+          this.isLoading = false;
           this.modalService.close();
         },
         error: (err) => {
@@ -86,12 +89,14 @@ export class ModalAddProductComponent
           this.fileInput.nativeElement.value = '';
           this.selectedFile = undefined;
           console.log(err);
+          this.isLoading = false;
           this.modalService.close();
         },
       });
   }
 
   scrapeAndParseLink() {
+    this.isLoading = true;
     this.linksService
       .scrapeAndParseLink({
         ProfileId: this.userStore.selectedProfileId()!,
@@ -100,10 +105,12 @@ export class ModalAddProductComponent
       .subscribe({
         next: (res) => {
           console.log(res);
+          this.isLoading = false;
           this.modalService.close();
         },
         error: (err) => {
           console.log(err);
+          this.isLoading = false;
           this.modalService.close();
         },
       });
