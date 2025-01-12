@@ -23,13 +23,7 @@ import { StoresService } from '../services/stores.service';
 import { AsyncOperationResult } from '../models/async-operation-result.model';
 import { CompetitorStore } from '../models/competitor.model';
 import { CompetitorsService } from '../services/competitors.service';
-
-export enum OperationType {
-  Load = 'Load',
-  Update = 'Update',
-  Remove = 'Remove',
-  None = 'None',
-}
+import { OperationType } from './stores.store';
 
 interface MetadataStoresStore {
   isLoading: boolean;

@@ -84,6 +84,33 @@ export class GoodsGridComponent implements OnInit {
         this.store.load();
       }
     });
+    effect(() => {
+      if (
+        this.operationType() != OperationType.None &&
+        this.asyncOperationResult() === AsyncOperationResult.Error
+      ) {
+        this.modalService.close();
+        console.log('IN FIRST IF');
+        this.snackBar.open(this.messageForFailedAsyncOperation, 'Close', {
+          duration: 5000,
+          panelClass: ['error-snackbar'],
+          horizontalPosition: 'center',
+          verticalPosition: 'top',
+        });
+      } else if (
+        (this.operationType() === OperationType.Update ||
+          this.operationType() === OperationType.Remove) &&
+        this.asyncOperationResult() === AsyncOperationResult.Success
+      ) {
+        this.modalService.close();
+        console.log('IN SECOND IF');
+        this.snackBar.open(this.messageForSuccessAsyncOperation, 'Close', {
+          duration: 5000,
+          horizontalPosition: 'center',
+          verticalPosition: 'top',
+        });
+      }
+    });
   }
 
   filteredGoods = computed(() => {
