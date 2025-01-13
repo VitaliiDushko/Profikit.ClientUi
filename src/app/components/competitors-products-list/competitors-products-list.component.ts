@@ -100,8 +100,9 @@ export class CompetitorsProductsListComponent implements OnInit, OnDestroy {
   filteredProducts = computed(() => {
     const f = this.filter();
     console.log('FILTER COMPETITORS_PRODUCTS', f);
+    const products = this.products()?.filter((p) => p?.currentPrice > 0);
     if (f) {
-      return this.products()?.filter((g) => {
+      return products?.filter((g) => {
         console.log(
           'FILTERING COMPETITORS_PRODUCTS DETAils',
           g.competitorName.toLowerCase()
@@ -109,7 +110,7 @@ export class CompetitorsProductsListComponent implements OnInit, OnDestroy {
         return g.competitorName.toLowerCase().includes(f);
       });
     }
-    return this.products();
+    return products;
   });
 
   constructor(
