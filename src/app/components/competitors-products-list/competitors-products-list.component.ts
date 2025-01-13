@@ -100,7 +100,20 @@ export class CompetitorsProductsListComponent implements OnInit, OnDestroy {
   filteredProducts = computed(() => {
     const f = this.filter();
     console.log('FILTER COMPETITORS_PRODUCTS', f);
-    const products = this.products()?.filter((p) => p?.currentPrice > 0);
+    let products = this.products()?.filter((p) => p?.currentPrice > 0);
+    if (products?.length > 0) {
+      // Assuming `products` is your array of `CompetitorsProduct`
+      products = products.map((product) => ({ ...product })); // Clone the products
+
+      // Sort the products by position (to ensure sequential adjustment)
+      products.sort((a, b) => a.position - b.position);
+
+      // Start at position 1 and reassign positions without gaps
+      let currentPosition = 1;
+      products.forEach((product) => {
+        product.position = currentPosition++;
+      });
+    }
     if (f) {
       return products?.filter((g) => {
         console.log(
